@@ -5,22 +5,51 @@
   "initial_main_sha": "6a55f51da8b6a76b5d30c189a52ade2adf847449",
   "publication_review": "research/m01/publication_review.json",
   "staged_frozen_hashes_verified": 28,
-  "status": "in_progress",
+  "status": "passed",
   "main_runs": [
     {
       "name": "Project checks",
       "id": 52337560197,
+      "event": "push",
+      "head_sha": "6a55f51da8b6a76b5d30c189a52ade2adf847449",
       "url": "https://github.com/hungtintran89-code/LastestEventSchool/actions/runs/52337560197",
       "conclusion": "success"
     },
     {
       "name": "Application checks",
       "id": 52337560404,
+      "event": "push",
+      "head_sha": "6a55f51da8b6a76b5d30c189a52ade2adf847449",
       "url": "https://github.com/hungtintran89-code/LastestEventSchool/actions/runs/52337560404",
-      "conclusion": null
+      "conclusion": "success"
     }
   ],
-  "pull_request": null,
-  "pr_runs": [],
-  "limits": "Only actual completed GitHub runs can close M01; local test logs are separate evidence. No deployment or Telegram operation."
+  "pull_request": {
+    "number": 5,
+    "url": "https://github.com/hungtintran89-code/LastestEventSchool/pull/5",
+    "verified_head_sha": "3d1bc29e57b5cd0fea4ee918463ad2f30adb84e0",
+    "base": "main",
+    "checks_url": "https://github.com/hungtintran89-code/LastestEventSchool/pull/5/checks"
+  },
+  "pr_runs": [
+    {
+      "name": "Project checks",
+      "id": 52337948924,
+      "event": "pull_request",
+      "head_sha": "3d1bc29e57b5cd0fea4ee918463ad2f30adb84e0",
+      "url": "https://github.com/hungtintran89-code/LastestEventSchool/actions/runs/52337948924",
+      "conclusion": "success"
+    },
+    {
+      "name": "Application checks",
+      "id": 52337949014,
+      "event": "pull_request",
+      "head_sha": "3d1bc29e57b5cd0fea4ee918463ad2f30adb84e0",
+      "url": "https://github.com/hungtintran89-code/LastestEventSchool/actions/runs/52337949014",
+      "conclusion": "success"
+    }
+  ],
+  "limits": "M01 foundation only. No DB/feed/source adapter/hourly sync/Telegram/deploy acceptance. Later documentation and merge runs are visible in the linked PR checks and repository Actions.",
+  "checked_at": "2026-12-28T16:35:48.816392+00:00",
+  "handoff": "M01 accepted on the verified implementation commit; the documentation handoff commit must also pass both workflows before integration."
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:30:40.142280+00:00",
-  "active_milestone": "M01",
-  "next_task": "M01-T03",
+  "updated_at": "2026-12-28T16:35:48.816392+00:00",
+  "active_milestone": "M02",
+  "next_task": "M02-T01",
   "milestones": [
     {
       "id": "M00",
@@ -51,7 +51,7 @@
     {
       "id": "M01",
       "title": "scaffold ứng dụng và CI thật",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "M00"
       ],
@@ -78,10 +78,11 @@
         {
           "id": "M01-T03",
           "title": "thêm test khởi động và CI build frontend/backend/crawler",
-          "status": "in_progress",
+          "status": "done",
           "evidence": [
             "progress/tasks/M01-T03.md",
-            "progress/evidence/M01-validation.json"
+            "progress/evidence/M01-validation.json",
+            "progress/evidence/M01-github-validation.json"
           ]
         },
         {
@@ -408,11 +409,11 @@
     },
     {
       "id": "B-04",
-      "status": "open",
+      "status": "resolved",
       "affects": [
         "M01"
       ],
-      "detail": "đã có repo private https://github.com/hungtintran89-code/LastestEventSchool và quyền push; đang đưa mã đã rà lên và kiểm chứng PR/GitHub Actions để nghiệm thu M01."
+      "detail": "đã nối repo private, push main và kiểm chứng Project checks/Application checks thành công trên main và PR #5; bằng chứng tại progress/evidence/M01-github-validation.json."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # 07 — mô hình thực hiện và cấu trúc dự án
 
-**React/Java foundation M01 đã build/test local; app CI chờ chạy trên GitHub, chưa deploy.** cây dưới thể hiện đích tổ chức mã; contract/schema/adapter/job/UI đầy đủ còn ở milestone sau. [lệnh local](../ops/local/README.md), [kết quả thực tế](../progress/STATUS.md), [roadmap](08_MILESTONES.md). lựa chọn công nghệ ở [tech stack](03_TECHNICAL_PLAN.md).
+**React/Java foundation M01 đã build/test local và GitHub CI trên main/PR; chưa deploy.** cây dưới thể hiện đích tổ chức mã; contract/schema/adapter/job/UI đầy đủ còn ở milestone sau. [lệnh local](../ops/local/README.md), [kết quả thực tế](../progress/STATUS.md), [roadmap](08_MILESTONES.md). lựa chọn công nghệ ở [tech stack](03_TECHNICAL_PLAN.md).
 
 ## 1. sơ đồ phần nào làm gì
 
@@ -165,4 +165,4 @@ public cho nhiều người không đồng nghĩa tự động chịu mọi lư�
 
 ## 6. điều kiện triển khai còn thiếu
 
-đã có Stitch [HTML](../code.html)/[ảnh](../screen.png), chưa chuyển UI đầy đủ ở M06; React M01 là màn hình nền + health. còn máy chạy/cấu hình/thời gian bật; domain/URL API ổn định; bot/kênh và đích nhận; nơi backup ngoài máy; URL repo và đường CD. chưa cần dán secret vào chat. workflow app đã viết, kết quả local/GitHub được tách tại progress; Compose/deploy và port collector vẫn theo milestone tương ứng.
+đã có Stitch [HTML](../code.html)/[ảnh](../screen.png), chưa chuyển UI đầy đủ ở M06; React M01 là màn hình nền + health. repo private và CI đã kiểm chứng; còn máy chạy/cấu hình/thời gian bật, domain/URL API ổn định, bot/kênh và đích nhận, nơi backup ngoài máy và đường CD. chưa cần dán secret vào chat. kết quả local/GitHub được tách tại progress; Compose/deploy và port collector vẫn theo milestone tương ứng.
