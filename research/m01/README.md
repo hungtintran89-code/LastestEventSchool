@@ -12,3 +12,9 @@ phạm vi: scaffold React/Java và build tools. không clone/chạy thêm repo F
 checksum, audit và antivirus đều có giới hạn. chưa rà thủ công từng dòng của toàn bộ dependency gián tiếp; chưa có chứng nhận toàn bộ Maven cache không có CVE. `dependency:go-offline` có thể tải plugin/dependency cũ do parent kế thừa dù ứng dụng không dùng; không đánh đồng cache này với runtime jar. Dependabot theo dõi cập nhật sau khi repo có trên GitHub; xử lý advisory theo artifact thực sự bị ảnh hưởng.
 
 `downloads/`, cache và `*.log` được bỏ qua Git; giữ metadata, mã helper và bản tổng hợp trong `progress/evidence/` để review. không dùng lại file staging thay cho tải/checksum của wrapper. các helper nghiên cứu không phải adapter production.
+
+## đưa mã lên GitHub
+
+`review_publish.py` rà file Git sẽ theo dõi, mẫu credential đã biết, file sinh tự động và package thực thi; chỉ báo path/dòng/rule, không in giá trị nghi secret. kết quả ở `publication_review.json`. kiểm tra mẫu có giới hạn, không thay full secret scanner hoặc antivirus. token Apify, cache/dependency, mã cách ly và helper phiên riêng bị Git bỏ qua.
+
+archive/runtime có manifest hash được đặt `-text` để Git giữ nguyên byte; đã đối chiếu 28 blob trong index trước push. nguồn còn lại dùng LF nhất quán để Windows/Linux không lệch Prettier hoặc STATUS. xem [bằng chứng GitHub](../../progress/evidence/M01-github-validation.json) cho SHA và link run/PR.
