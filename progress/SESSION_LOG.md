@@ -19,3 +19,10 @@
 - kết quả: 9 test FE, 3 test health HTTP, 17 guard tests qua; FE format/lint/typecheck/build, Maven reactor offline + lệnh CI java-build, wrapper bootstrap/offline và HTTP integration FE proxy → backend jar đều đạt. không có test bị skip để tạo pass; crawler chưa có test nghiệp vụ.
 - viết Application checks, mở rộng Project checks và Dependabot Maven/npm; thêm hướng dẫn local/profile/env/artifact tại ops/local, cập nhật tài liệu và registry suite. artifact/hash cùng giới hạn ở `progress/evidence/M01-validation.json`.
 - anh trả lời đang tạo repo, chưa có URL. M01-T01/T02/T04 done; **M01-T03 blocked chỉ ở nghiệm thu PR/GitHub Actions thật**. M01 chưa done, checkpoint tiếp tục T03; không push/merge/deploy và chưa bắt đầu M02. khi có repo, đọc task T03 rồi nối và xác minh hai workflow, không scaffold lại.
+
+## 28/12/2026 — nối repo và nghiệm thu GitHub M01
+
+- anh cung cấp lệnh push tới `hungtintran89-code/LastestEventSchool`. đã xác minh repo private/trống, quyền push và default main; giữ README dự án thay vì append heading mẫu GitHub.
+- khởi tạo Git/nối origin; rà tập file có thể đưa lên bằng rule không in giá trị secret. cache, dependency/build, token Apify, repo cách ly và helper phiên riêng bị bỏ qua. đặt LF cho nguồn, giữ byte archive/runtime với `-text`; 28 blob trong index khớp manifest.
+- push foundation lên main `6a55f51`: Project checks và Application checks thành công trên GitHub. tạo PR #5 từ `chore/m01-github-verification`; cả hai workflow pull_request trên `3d1bc29` cũng thành công, bao gồm FE build/tests, Maven wrapper/reactor/health và FE proxy integration.
+- M01-T03 và B-04 được đóng bằng run thật tại `progress/evidence/M01-github-validation.json`; M01 done, checkpoint **M02-T01 planned**. hồ sơ bàn giao được CI kiểm tra lại trước tích hợp về main theo yêu cầu push repo. chưa tự bắt đầu contract/schema hoặc triển khai dịch vụ.

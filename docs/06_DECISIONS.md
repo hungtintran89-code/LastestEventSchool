@@ -20,7 +20,8 @@
 | D-12 | anh chọn Java Spring Boot, PostgreSQL/JPA/migration, Redis, GitHub/Docker Compose/CI/CD; ưu tiên port Java nhưng được giữ Python nếu chưa đạt | [tech stack](03_TECHNICAL_PLAN.md) |
 | D-13 | ngân sách thuê dịch vụ 0đ, ban đầu 1–2 người dùng, FE React/Next.js; tách FE/BE/Ops; phương án cụ thể giao em đề xuất | [tech stack](03_TECHNICAL_PLAN.md) |
 | D-14 | triển khai theo milestone có task/test/bằng chứng, giữ tiến độ giữa conversation; unit ở module, test liên phần và CI ở root tests | [roadmap](08_MILESTONES.md), [progress](../progress/README.md) |
-| D-15 | M01 ghim toolchain/lockfile và builder digest; kiểm chứng local bằng Docker tách khỏi Java/Node host; giữ GitHub CI chưa nghiệm thu tới khi có PR/run thật | [lệnh local/CI](../ops/local/README.md), [toolchains](../ops/toolchains.json), [M01-T03](../progress/tasks/M01-T03.md) |
+| D-15 | M01 ghim toolchain/lockfile và builder digest; kiểm chứng local bằng Docker tách khỏi Java/Node host; đã đạt GitHub CI thật trên main/PR #5 | [lệnh local/CI](../ops/local/README.md), [toolchains](../ops/toolchains.json), [M01-T03](../progress/tasks/M01-T03.md) |
+| D-16 | anh cung cấp repo private `hungtintran89-code/LastestEventSchool` và yêu cầu push main; giữ README dự án, không đổi visibility, không đưa secret/cache/repo cách ly lên Git | [bằng chứng GitHub](../progress/evidence/M01-github-validation.json) |
 
 ## thay thế các ý tưởng cũ
 
@@ -39,7 +40,7 @@
 
 | mã | đầu ra còn thiếu | nơi cập nhật | chặn bước |
 | --- | --- | --- | --- |
-| T-01 | toolchain/lock, scaffold, build/test local và script đã hiện thực M01; còn nghiệm thu workflow trên GitHub thật khi anh tạo repo; đầu vào hạ tầng tiếp tục ở T-05 | [tech stack](03_TECHNICAL_PLAN.md), [M01-T03](../progress/tasks/M01-T03.md) | đóng M01 |
+| T-01 | đã hoàn thiện M01: toolchain/lock, scaffold, script, build/test local và GitHub main/PR; đầu vào hạ tầng tiếp tục ở T-05 | [tech stack](03_TECHNICAL_PLAN.md), [M01-T03](../progress/tasks/M01-T03.md) | đã giải quyết |
 | T-02 | schema/unique/index gồm outbox, thiếu ngày, REST/phân trang/trạng thái FE; chốt hành vi nút Telegram và mốc bật gửi | [tech stack](03_TECHNICAL_PLAN.md), [mô hình](07_ARCHITECTURE.md) | DB/API/FE/Telegram |
 | T-03 | ngân sách đọc bù, điều kiện dừng với feed không tuần tự, tiếp tục khi cursor hết hạn, retry/khóa job | [kỹ thuật](03_TECHNICAL_PLAN.md) | collector production |
 | T-04 | danh mục/selector hoặc endpoint website hiện hành, mức lấy lịch sử ban đầu và bộ mẫu kiểm tra | [kỹ thuật](03_TECHNICAL_PLAN.md) | adapter website |
@@ -50,6 +51,6 @@
 
 `T-01` → M01; `T-02` → M02/M07; `T-03` → M05; `T-04` → M04; `T-05` → M08; `T-06` → M09. milestone chưa done không được dùng để ngầm đóng `T-*`. đã thấy HTML/ảnh Stitch trong workspace; React foundation đã build ở M01, chuyển thiết kế Stitch đầy đủ còn ở M06.
 
-anh đã trả lời bộ câu hỏi stack; kết quả ở [tech stack](03_TECHNICAL_PLAN.md). React/Vite/TypeScript và Maven foundation được hiện thực trong M01; Tailwind/feed REST/Flyway/scheduler/ShedLock theo milestone sau. `T-01` còn gate GitHub, không dùng kết quả local để ghi remote CI đã đạt.
+anh đã trả lời bộ câu hỏi stack; kết quả ở [tech stack](03_TECHNICAL_PLAN.md). React/Vite/TypeScript và Maven foundation/CI đã nghiệm thu trong M01; Tailwind/feed REST/Flyway/scheduler/ShedLock theo milestone sau. `T-01` đã đóng bằng bằng chứng run GitHub thật, không suy kết quả remote từ local.
 
 ghi ngày, mã quyết định, nội dung mới, quyết định bị thay thế, lý do ngắn, file bị ảnh hưởng và tình trạng triển khai. chỉ thêm mục `T-*` khi thật sự phát sinh khoảng trống mới. sau khi giải quyết một mục, giữ dấu vết và chuyển nó sang đã hoàn thiện thay vì xóa lịch sử.

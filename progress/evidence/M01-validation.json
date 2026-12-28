@@ -3,7 +3,7 @@
   "checked_at": "2026-12-28T16:24:34.830254+00:00",
   "milestone": "M01",
   "local_checks_passed": true,
-  "milestone_complete": false,
+  "milestone_complete": true,
   "toolchains": {
     "java_release": 21,
     "spring_boot": "4.2.1",
@@ -164,11 +164,13 @@
     "tests/reports/ci-guard-tests.log": "9a3516cb6c153eec52a3a2df5c984a96375e1fe328a45ad362a3fa972a52fb72"
   },
   "github": {
-    "status": "not_run",
-    "repository_url": null,
-    "pr_url": null,
-    "run_url": null,
-    "reason": "User is creating repository; no URL/remote yet"
+    "status": "passed",
+    "repository_url": "https://github.com/hungtintran89-code/LastestEventSchool",
+    "pr_url": "https://github.com/hungtintran89-code/LastestEventSchool/pull/5",
+    "run_url": "https://github.com/hungtintran89-code/LastestEventSchool/actions/runs/52337949014",
+    "verified_pr_head_sha": "3d1bc29e57b5cd0fea4ee918463ad2f30adb84e0",
+    "evidence": "progress/evidence/M01-github-validation.json",
+    "checked_at": "2026-12-28T16:35:48.816392+00:00"
   },
   "not_implemented": [
     "DB/schema",

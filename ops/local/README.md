@@ -55,4 +55,4 @@ mở `http://127.0.0.1:5173`; Vite proxy `/actuator/health` về `http://127.0.0
 
 [Application checks](../../.github/workflows/application-checks.yml) chạy frontend format/lint/test/typecheck/build, Maven reactor/HTTP tests và proxy integration trên push `main`, PR hoặc chạy tay. [Project checks](../../.github/workflows/project-checks.yml) kiểm tra kế hoạch và tài liệu riêng. cả hai dùng runner GitHub-hosted, checkout ghim SHA, quyền đọc, không secret và không auto-merge/deploy.
 
-repo anh cung cấp: [LastestEventSchool](https://github.com/hungtintran89-code/LastestEventSchool), private, nhánh `main`. bước nghiệm thu M01 là đưa bản đã rà lên repo, tạo PR và ghi URL + kết quả workflow vào [M01-T03](../../progress/tasks/M01-T03.md). không ghi CI GitHub đã pass từ kết quả local.
+repo anh cung cấp: [LastestEventSchool](https://github.com/hungtintran89-code/LastestEventSchool), private, nhánh `main`. đã nghiệm thu hai workflow trên main và PR #5; URL/commit/run ở [M01-T03](../../progress/tasks/M01-T03.md) và [evidence](../../progress/evidence/M01-github-validation.json). checkpoint sau M01 là M02-T01; không cần scaffold lại.

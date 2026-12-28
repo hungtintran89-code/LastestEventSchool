@@ -33,9 +33,9 @@ conversation mới bắt đầu ở [STATUS](../progress/STATUS.md). kế hoạc
 | React foundation + Spring Boot health + Maven library | đã scaffold/build/test local trong M01; [lệnh chạy](../ops/local/README.md), [bằng chứng](../progress/STATUS.md) |
 | DB, REST feed, adapter Java/website, UI Stitch đầy đủ | chưa triển khai; theo M02–M06 |
 | lịch tự chạy, máy chủ public, theo dõi nhiều ngày | chưa thiết lập/kiểm chứng |
-| cây thư mục, progress, test và CI | M00/M01 đã hiện thực; workflow GitHub chờ repo/PR thật, chưa auto-merge/deploy |
+| cây thư mục, progress, test và CI | M00/M01 hoàn thành; hai workflow GitHub đã qua trên main và PR #5; [bằng chứng](../progress/evidence/M01-github-validation.json) |
 
-**chưa thể gọi toàn bộ dự án là hoàn thiện.** foundation đã có pin/build/test; còn gate GitHub M01, hợp đồng dữ liệu/API, cấu hình máy đích và các mục `T-01` đến `T-06`. khi các mục này được giải quyết và checklist đạt, người triển khai có thể làm theo hồ sơ mà không cần đọc lại chat.
+**chưa thể gọi toàn bộ dự án là hoàn thiện.** M01 foundation/CI đã nghiệm thu; tiếp theo là hợp đồng dữ liệu/API M02. cấu hình máy đích và các mục `T-02` đến `T-06` tiếp tục theo milestone sở hữu. khi các mục này được giải quyết và checklist đạt, người triển khai có thể làm theo hồ sơ mà không cần đọc lại chat.
 
 ## quy tắc cập nhật sau mỗi buổi bàn
 
