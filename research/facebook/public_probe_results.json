@@ -1,0 +1,825 @@
+{
+  "checked_at_utc": "2026-12-28T02:50:25.745496+00:00",
+  "scope": "Public GET requests and static parsing only; no dependency installs, remote code execution or Actor runs",
+  "repositories": [
+    {
+      "repository": "harshit776/facebook_crawler",
+      "metadata_request": {
+        "requested_url": "https://api.github.com/repos/harshit776/facebook_crawler",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/harshit776/facebook_crawler",
+        "content_type": "application/json; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.296,
+        "bytes_read": 5772
+      },
+      "metadata": {
+        "html_url": "https://github.com/harshit776/facebook_crawler",
+        "archived": false,
+        "disabled": false,
+        "created_at": "2019-08-09T05:17:43Z",
+        "pushed_at": "2019-08-11T17:24:46Z",
+        "updated_at": "2026-10-28T05:49:16Z",
+        "default_branch": "master",
+        "stargazers_count": 32,
+        "open_issues_count": 0
+      },
+      "license": null,
+      "source_request": {
+        "requested_url": "https://raw.githubusercontent.com/harshit776/facebook_crawler/master/crawler.py",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/harshit776/facebook_crawler/master/crawler.py",
+        "content_type": "text/plain; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.126,
+        "bytes_read": 6247
+      },
+      "source_static_signals": {
+        "selenium": true,
+        "cookie_reference": false,
+        "login_reference": true,
+        "mobile_basic_reference": false,
+        "deprecated_selenium_locator_reference": true,
+        "graphql_reference": false
+      },
+      "python3_syntax": {
+        "result": "fails static parse",
+        "line": 62,
+        "reason": "Missing parentheses in call to 'print'. Did you mean print(...)?"
+      }
+    },
+    {
+      "repository": "kevinzg/facebook-scraper",
+      "metadata_request": {
+        "requested_url": "https://api.github.com/repos/kevinzg/facebook-scraper",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/kevinzg/facebook-scraper",
+        "content_type": "application/json; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.321,
+        "bytes_read": 5547
+      },
+      "metadata": {
+        "html_url": "https://github.com/kevinzg/facebook-scraper",
+        "archived": false,
+        "disabled": false,
+        "created_at": "2019-03-15T04:36:14Z",
+        "pushed_at": "2024-06-22T03:47:56Z",
+        "updated_at": "2026-12-27T06:53:39Z",
+        "default_branch": "master",
+        "stargazers_count": 3363,
+        "open_issues_count": 444
+      },
+      "license": "MIT",
+      "source_request": {
+        "requested_url": "https://raw.githubusercontent.com/kevinzg/facebook-scraper/master/facebook_scraper/facebook_scraper.py",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/kevinzg/facebook-scraper/master/facebook_scraper/facebook_scraper.py",
+        "content_type": "text/plain; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.13,
+        "bytes_read": 51259
+      },
+      "source_static_signals": {
+        "selenium": false,
+        "cookie_reference": true,
+        "login_reference": true,
+        "mobile_basic_reference": false,
+        "deprecated_selenium_locator_reference": false,
+        "graphql_reference": false
+      },
+      "python3_syntax": "passes static parse only; not imported or executed"
+    },
+    {
+      "repository": "moda20/facebook-scraper",
+      "metadata_request": {
+        "requested_url": "https://api.github.com/repos/moda20/facebook-scraper",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/moda20/facebook-scraper",
+        "content_type": "application/json; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.33,
+        "bytes_read": 16369
+      },
+      "metadata": {
+        "html_url": "https://github.com/moda20/facebook-scraper",
+        "archived": false,
+        "disabled": false,
+        "created_at": "2023-11-25T14:56:32Z",
+        "pushed_at": "2024-06-14T21:15:18Z",
+        "updated_at": "2026-10-02T23:20:04Z",
+        "default_branch": "master",
+        "stargazers_count": 113,
+        "open_issues_count": 30
+      },
+      "license": "MIT",
+      "source_request": {
+        "requested_url": "https://raw.githubusercontent.com/moda20/facebook-scraper/master/facebook_scraper/facebook_scraper.py",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/moda20/facebook-scraper/master/facebook_scraper/facebook_scraper.py",
+        "content_type": "text/plain; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.147,
+        "bytes_read": 50014
+      },
+      "source_static_signals": {
+        "selenium": false,
+        "cookie_reference": true,
+        "login_reference": true,
+        "mobile_basic_reference": false,
+        "deprecated_selenium_locator_reference": false,
+        "graphql_reference": false
+      },
+      "python3_syntax": "passes static parse only; not imported or executed"
+    },
+    {
+      "repository": "FaustRen/facebook-graphql-scraper",
+      "metadata_request": {
+        "requested_url": "https://api.github.com/repos/FaustRen/facebook-graphql-scraper",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/FaustRen/facebook-graphql-scraper",
+        "content_type": "application/json; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.304,
+        "bytes_read": 6110
+      },
+      "metadata": {
+        "html_url": "https://github.com/FaustRen/facebook-graphql-scraper",
+        "archived": false,
+        "disabled": false,
+        "created_at": "2024-04-03T12:39:29Z",
+        "pushed_at": "2026-12-08T03:55:50Z",
+        "updated_at": "2026-12-24T01:23:38Z",
+        "default_branch": "main",
+        "stargazers_count": 108,
+        "open_issues_count": 9
+      },
+      "license": "MIT",
+      "source_request": {
+        "requested_url": "https://raw.githubusercontent.com/FaustRen/facebook-graphql-scraper/main/README.md",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/FaustRen/facebook-graphql-scraper/main/README.md",
+        "content_type": "text/plain; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.094,
+        "bytes_read": 10176
+      },
+      "source_static_signals": {
+        "selenium": true,
+        "cookie_reference": false,
+        "login_reference": false,
+        "mobile_basic_reference": false,
+        "deprecated_selenium_locator_reference": false,
+        "graphql_reference": true
+      }
+    },
+    {
+      "repository": "pb2106/facebook-scraper",
+      "metadata_request": {
+        "requested_url": "https://api.github.com/repos/pb2106/facebook-scraper",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/pb2106/facebook-scraper",
+        "content_type": "application/json; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.619,
+        "bytes_read": 16362
+      },
+      "metadata": {
+        "html_url": "https://github.com/pb2106/facebook-scraper",
+        "archived": false,
+        "disabled": false,
+        "created_at": "2026-11-21T10:39:35Z",
+        "pushed_at": "2026-11-21T11:53:33Z",
+        "updated_at": "2026-12-02T23:30:08Z",
+        "default_branch": "master",
+        "stargazers_count": 1,
+        "open_issues_count": 0
+      },
+      "license": "MIT",
+      "source_request": {
+        "requested_url": "https://raw.githubusercontent.com/pb2106/facebook-scraper/master/README.md",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/pb2106/facebook-scraper/master/README.md",
+        "content_type": "text/plain; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.525,
+        "bytes_read": 17588
+      },
+      "source_static_signals": {
+        "selenium": true,
+        "cookie_reference": true,
+        "login_reference": true,
+        "mobile_basic_reference": true,
+        "deprecated_selenium_locator_reference": false,
+        "graphql_reference": true
+      }
+    },
+    {
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "metadata_request": {
+        "requested_url": "https://api.github.com/repos/mohdtalal3/facebook_post_comment_scraper",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/mohdtalal3/facebook_post_comment_scraper",
+        "content_type": "application/json; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.496,
+        "bytes_read": 6552
+      },
+      "metadata": {
+        "html_url": "https://github.com/mohdtalal3/facebook_post_comment_scraper",
+        "archived": false,
+        "disabled": false,
+        "created_at": "2026-02-02T20:20:58Z",
+        "pushed_at": "2026-11-15T15:49:59Z",
+        "updated_at": "2026-12-20T10:47:37Z",
+        "default_branch": "main",
+        "stargazers_count": 55,
+        "open_issues_count": 0
+      },
+      "license": "MIT",
+      "source_request": {
+        "requested_url": "https://raw.githubusercontent.com/mohdtalal3/facebook_post_comment_scraper/main/README.md",
+        "status": 200,
+        "final_url": "https://raw.githubusercontent.com/mohdtalal3/facebook_post_comment_scraper/main/README.md",
+        "content_type": "text/plain; charset=utf-8",
+        "truncated": false,
+        "seconds": 0.625,
+        "bytes_read": 6793
+      },
+      "source_static_signals": {
+        "selenium": false,
+        "cookie_reference": true,
+        "login_reference": false,
+        "mobile_basic_reference": false,
+        "deprecated_selenium_locator_reference": false,
+        "graphql_reference": true
+      }
+    }
+  ],
+  "apify": {
+    "actor": "apify/facebook-posts-scraper",
+    "metadata_request": {
+      "requested_url": "https://api.apify.com/v2/acts/apify~facebook-posts-scraper",
+      "status": 200,
+      "final_url": "https://api.apify.com/v2/acts/apify~facebook-posts-scraper",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "seconds": 1.222,
+      "bytes_read": 16150
+    },
+    "metadata": {
+      "id": "KoJrdxJCTtpon81KY",
+      "name": "facebook-posts-scraper",
+      "username": "apify",
+      "modifiedAt": "2026-12-23T23:58:20.092Z",
+      "pricingInfos": [
+        {
+          "pricingModel": "FLAT_PRICE_PER_MONTH",
+          "pricePerUnitUsd": 35,
+          "trialMinutes": 10080,
+          "createdAt": "2022-12-21T13:40:26.412Z",
+          "startedAt": "2022-12-21T13:40:26.412Z",
+          "apifyMarginPercentage": 0
+        },
+        {
+          "minimalMaxTotalChargeUsd": null,
+          "pricingModel": "PAY_PER_EVENT",
+          "startedAt": "2025-07-31T00:00:00.000Z",
+          "pricingPerEvent": {
+            "actorChargeEvents": {
+              "actor-start": {
+                "eventTitle": "Actor start",
+                "eventDescription": "Flat charge for starting an Actor run.",
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.006
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.003
+                  }
+                }
+              },
+              "post": {
+                "eventTitle": "Post",
+                "eventDescription": "Each post written to the dataset.",
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0033
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0026
+                  }
+                },
+                "isPrimaryEvent": true
+              },
+              "filter-applied": {
+                "eventTitle": "Add-on: Date filter",
+                "eventDescription": "Extra cost per post scraped with a date filter.",
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.002
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0008
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0006
+                  }
+                }
+              }
+            }
+          },
+          "createdAt": "2025-07-17T14:46:24.081Z",
+          "apifyMarginPercentage": 0,
+          "notifiedAboutFutureChangeAt": "2025-07-16T14:46:44.178Z",
+          "notifiedAboutChangeAt": "2025-07-16T14:46:44.178Z"
+        },
+        {
+          "minimalMaxTotalChargeUsd": 0.0062,
+          "pricingModel": "PAY_PER_EVENT",
+          "isPriceChangeNotificationSuppressed": true,
+          "pricingPerEvent": {
+            "actorChargeEvents": {
+              "actor-start": {
+                "eventTitle": "Actor start",
+                "eventDescription": "Flat charge for starting an Actor run.",
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.006
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.003
+                  }
+                },
+                "isOneTimeEvent": true
+              },
+              "post": {
+                "eventTitle": "Post",
+                "eventDescription": "Each post written to the dataset.",
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0033
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0026
+                  }
+                },
+                "isPrimaryEvent": true
+              },
+              "filter-applied": {
+                "eventTitle": "Add-on: Date filter",
+                "eventDescription": "Extra cost per post scraped with a date filter.",
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.002
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0008
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0006
+                  }
+                }
+              }
+            }
+          },
+          "createdAt": "2025-07-31T09:38:52.740Z",
+          "startedAt": "2025-07-31T09:38:52.740Z",
+          "apifyMarginPercentage": 0.2
+        },
+        {
+          "minimalMaxTotalChargeUsd": 0.0062,
+          "pricingModel": "PAY_PER_EVENT",
+          "isPriceChangeNotificationSuppressed": true,
+          "pricingPerEvent": {
+            "actorChargeEvents": {
+              "actor-start": {
+                "eventTitle": "Actor start",
+                "eventDescription": "Flat charge for starting an Actor run.",
+                "isOneTimeEvent": true,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.006
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.003
+                  }
+                }
+              },
+              "post": {
+                "eventTitle": "Post",
+                "eventDescription": "Each post written to the dataset.",
+                "isOneTimeEvent": false,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0033
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0026
+                  }
+                },
+                "isPrimaryEvent": true
+              },
+              "filter-applied": {
+                "eventTitle": "Add-on: Date filter",
+                "eventDescription": "Extra cost per post scraped with a date filter.",
+                "isOneTimeEvent": false,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.002
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0008
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0006
+                  }
+                }
+              }
+            }
+          },
+          "createdAt": "2026-02-20T12:24:25.051Z",
+          "startedAt": "2026-02-20T12:24:25.051Z",
+          "apifyMarginPercentage": 0.2
+        },
+        {
+          "minimalMaxTotalChargeUsd": 0.0062,
+          "pricingModel": "PAY_PER_EVENT",
+          "isPriceChangeNotificationSuppressed": true,
+          "pricingPerEvent": {
+            "actorChargeEvents": {
+              "post": {
+                "eventTitle": "Post",
+                "eventDescription": "Each post written to the dataset.",
+                "isOneTimeEvent": false,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0033
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0026
+                  }
+                },
+                "isPrimaryEvent": true
+              },
+              "actor-start": {
+                "eventTitle": "Actor start",
+                "eventDescription": "Flat charge for starting an Actor run.",
+                "isOneTimeEvent": true,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.001
+                  }
+                }
+              },
+              "filter-applied": {
+                "eventTitle": "Add-on: Date filter",
+                "eventDescription": "Extra cost per post scraped with a date filter.",
+                "isOneTimeEvent": false,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.002
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0008
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0006
+                  }
+                }
+              }
+            }
+          },
+          "createdAt": "2026-03-04T11:08:57.982Z",
+          "startedAt": "2026-03-04T11:08:57.982Z",
+          "apifyMarginPercentage": 0.2
+        },
+        {
+          "minimalMaxTotalChargeUsd": 0.0062,
+          "pricingModel": "PAY_PER_EVENT",
+          "isPriceChangeNotificationSuppressed": true,
+          "pricingPerEvent": {
+            "actorChargeEvents": {
+              "post": {
+                "eventTitle": "Post",
+                "eventDescription": "Each post written to the dataset.",
+                "isOneTimeEvent": false,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.005
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.004
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0025
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.002
+                  }
+                },
+                "isPrimaryEvent": true
+              },
+              "actor-start": {
+                "eventTitle": "Actor start",
+                "eventDescription": "Flat charge for starting an Actor run.",
+                "isOneTimeEvent": true,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.001
+                  }
+                }
+              },
+              "filter-applied": {
+                "eventTitle": "Add-on: Date filter",
+                "eventDescription": "Extra cost per post scraped with a date filter.",
+                "isOneTimeEvent": false,
+                "eventTieredPricingUsd": {
+                  "FREE": {
+                    "tieredEventPriceUsd": 0.002
+                  },
+                  "BRONZE": {
+                    "tieredEventPriceUsd": 0.001
+                  },
+                  "SILVER": {
+                    "tieredEventPriceUsd": 0.0008
+                  },
+                  "GOLD": {
+                    "tieredEventPriceUsd": 0.0006
+                  }
+                }
+              }
+            }
+          },
+          "createdAt": "2026-03-11T14:56:37.208Z",
+          "startedAt": "2026-03-11T14:56:37.208Z",
+          "apifyMarginPercentage": 0.2
+        }
+      ],
+      "stats": {
+        "totalBuilds": 2332,
+        "totalRuns": 64078229,
+        "totalUsers": 165529,
+        "totalUsers7Days": 10574,
+        "totalUsers30Days": 21357,
+        "totalUsers90Days": 37942,
+        "lastRunStartedAt": "2026-12-28T02:50:27.013Z",
+        "publicActorRunStats30Days": {
+          "ABORTED": 4277,
+          "FAILED": 126,
+          "SUCCEEDED": 5693938,
+          "TIMED-OUT": 19704,
+          "TOTAL": 5718045
+        },
+        "totalMetamorphs": 3,
+        "actorReviewCount": 237,
+        "actorReviewRating": 4.700394735229694,
+        "bookmarkCount": 1182
+      },
+      "taggedBuilds": {
+        "latest": {
+          "buildId": "rp0Ef8eVIxOvu3FrR",
+          "finishedAt": "2026-12-21T09:34:06.721Z",
+          "buildNumberInt": 442,
+          "buildNumber": "0.0.442"
+        }
+      }
+    },
+    "schema_request": {
+      "requested_url": "https://api.apify.com/v2/acts/apify~facebook-posts-scraper/builds/default",
+      "status": 200,
+      "final_url": "https://api.apify.com/v2/acts/apify~facebook-posts-scraper/builds/default",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "seconds": 1.801,
+      "bytes_read": 102917
+    },
+    "build_request": {
+      "requested_url": "https://api.apify.com/v2/acts/apify~facebook-posts-scraper/builds/default",
+      "status": 200,
+      "final_url": "https://api.apify.com/v2/acts/apify~facebook-posts-scraper/builds/default",
+      "content_type": "application/json; charset=utf-8",
+      "truncated": false,
+      "seconds": 1.801,
+      "bytes_read": 102917
+    },
+    "build_metadata": {
+      "id": "rp0Ef8eVIxOvu3FrR",
+      "buildNumber": "0.0.442",
+      "status": "SUCCEEDED",
+      "keys": [
+        "actId",
+        "actVersion",
+        "actorDefinition",
+        "buildNumber",
+        "changelog",
+        "finishedAt",
+        "id",
+        "inputSchema",
+        "meta",
+        "readme",
+        "startedAt",
+        "status",
+        "userId"
+      ],
+      "actorDefinitionKeys": [
+        "actorSpecification",
+        "changelog",
+        "description",
+        "dockerContextDir",
+        "dockerfile",
+        "input",
+        "maxMemoryMbytes",
+        "minMemoryMbytes",
+        "name",
+        "output",
+        "readme",
+        "storages",
+        "title",
+        "version"
+      ]
+    },
+    "schema_keys": [
+      "captionText",
+      "onlyPostsNewerThan",
+      "onlyPostsOlderThan",
+      "resultsLimit",
+      "startUrls"
+    ],
+    "onlyNewPosts_in_retrieved_schema": false,
+    "input_properties": {
+      "startUrls": {
+        "title": "Facebook URLs",
+        "type": "array",
+        "description": "Enter a valid Facebook page URL, e.g. <code>https://www.facebook.com/humansofnewyork/</code>. Note that you can only scrape public pages with this Actor, not personal profiles.",
+        "editor": "requestListSources",
+        "prefill": [
+          {
+            "url": "https://www.facebook.com/humansofnewyork/"
+          }
+        ],
+        "example": [
+          {
+            "url": "https://www.facebook.com/humansofnewyork/"
+          }
+        ]
+      },
+      "resultsLimit": {
+        "title": "Results amount",
+        "type": "integer",
+        "description": "Set how many posts should be scraped per page. For example, if set to 5, the scraper will extract up to 5 posts from each page. This setting is ignored when scraping direct post URLs. If this limit is not set, as many results as possible are returned.",
+        "editor": "number",
+        "prefill": 20,
+        "minimum": 1,
+        "example": 20
+      },
+      "captionText": {
+        "title": "Include video transcript",
+        "description": "Extract video transcript (if available).",
+        "default": false,
+        "type": "boolean",
+        "editor": "checkbox",
+        "example": false
+      },
+      "onlyPostsNewerThan": {
+        "title": "Posts newer than",
+        "type": "string",
+        "description": "Scrape posts from the provided date to the present day (or date set in 'Older than'). The date should be in YYYY-MM-DD absolute format or in relative format, e.g., 1 day, 2 months, 3 years. The JSON input also supports adding time units (UTC timezone): Full or partial ISO timestamp (e.g., `2025-09-23T10:02:01`) as absolute time and relative time, e.g., `1 hour` or `2 minutes`.",
+        "dateType": "absoluteOrRelative",
+        "editor": "datepicker",
+        "sectionCaption": "Time frame",
+        "sectionDescription": "Use this if you only want to scrape posts from a specific period of time.",
+        "pattern": "^(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])(T[0-2]\\d:[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?Z?)?$|^(\\d+) (minute|hour|day|week|month|year)s?$",
+        "example": "2024-01-01"
+      },
+      "onlyPostsOlderThan": {
+        "title": "Posts older than",
+        "type": "string",
+        "description": "Scrape posts from the provided date to the past (or date set in 'Newer than'). The date should be in YYYY-MM-DD or full ISO absolute format or in relative format e.g. 1 days, 2 months, 3 years. The JSON input also supports adding time units (UTC timezone): Full or partial ISO timestamp (e.g., `2025-09-23T10:02:01`) as absolute time and relative time, e.g., `1 hour` or `2 minutes`.\n\n",
+        "dateType": "absoluteOrRelative",
+        "editor": "datepicker",
+        "pattern": "^(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])(T[0-2]\\d:[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?Z?)?$|^(\\d+) (minute|hour|day|week|month|year)s?$",
+        "example": "2024-12-31"
+      }
+    },
+    "run_started": false
+  },
+  "facebook_pages": [
+    {
+      "request": {
+        "requested_url": "https://web.facebook.com/TruongDaihocSaiGon.SGU",
+        "status": 200,
+        "final_url": "https://www.facebook.com/TruongDaihocSaiGon.SGU?_rdc=1&_rdr",
+        "content_type": "text/html; charset=\"utf-8\"",
+        "truncated": false,
+        "seconds": 1.094,
+        "bytes_read": 521961
+      },
+      "title": "Trường Đại học Sài Gòn | Ho Chi Minh City",
+      "signals_only_not_a_post_count": {
+        "login_text": true,
+        "checkpoint_text": true,
+        "post_url_pattern": false,
+        "pfbid_reference": false,
+        "comet_feed_story_reference": true,
+        "post_id_reference": false
+      },
+      "usable_posts_extracted": false,
+      "cookies_credentials_proxies_or_bypass_used": false
+    },
+    {
+      "request": {
+        "requested_url": "https://web.facebook.com/TuoitrekhoaCongngheThongtinSGU",
+        "status": 200,
+        "final_url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU?_rdc=1&_rdr",
+        "content_type": "text/html; charset=\"utf-8\"",
+        "truncated": false,
+        "seconds": 1.247,
+        "bytes_read": 522057
+      },
+      "title": "Tuổi trẻ Khoa Công nghệ Thông tin SGU | Ho Chi Minh City",
+      "signals_only_not_a_post_count": {
+        "login_text": true,
+        "checkpoint_text": true,
+        "post_url_pattern": false,
+        "pfbid_reference": false,
+        "comet_feed_story_reference": true,
+        "post_id_reference": false
+      },
+      "usable_posts_extracted": false,
+      "cookies_credentials_proxies_or_bypass_used": false
+    }
+  ]
+}

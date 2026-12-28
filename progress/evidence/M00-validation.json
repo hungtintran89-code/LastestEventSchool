@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-12-28T15:26:05.626834+00:00",
+  "milestone": "M00",
+  "guard_tests": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "project plan and baseline CI guards only"
+  },
+  "project_checks": {
+    "checks_passed": true,
+    "errors": [],
+    "milestones": 10,
+    "tasks": 40,
+    "active_milestone": "M01",
+    "next_task": "M01-T01",
+    "active_suites": [
+      "project-structure",
+      "project-guard-tests",
+      "documentation"
+    ],
+    "scope": "plan/status/test registry and baseline workflow policy; not application build or GitHub execution"
+  },
+  "documentation": {
+    "checked_at": "2026-12-28T15:26:58.271172+00:00",
+    "markdown_files_checked": 74,
+    "local_links_checked": 311,
+    "broken_links": [],
+    "links_outside_workspace": [],
+    "archived_documents_checked": 14,
+    "changed_archive_documents": [],
+    "changed_runtime_files": [],
+    "checks_passed": true,
+    "scope": "Documentation links, archive hashes and unchanged reviewed runtime; no network, scraper execution or application tests",
+    "build_readiness": "Pending T-01 through T-06; this check does not certify specification completeness"
+  },
+  "github_actions_executed": false,
+  "java_react_build": "not built",
+  "legacy_collector_executed_this_session": false,
+  "scope": "Planning/folders/progress/stdlib CI guards; no application implementation, installation, live scrape, Telegram or deploy"
+}

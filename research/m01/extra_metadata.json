@@ -1,0 +1,37 @@
+{
+  "enforcer": "3.8.0",
+  "spotless": "3.12.0",
+  "google-java-format": "2.0.0",
+  "node24": {
+    "version": "v24.24.0",
+    "date": "2026-12-07",
+    "files": [
+      "aix-ppc64",
+      "headers",
+      "linux-arm64",
+      "linux-ppc64le",
+      "linux-s390x",
+      "linux-x64",
+      "linux-x64-musl",
+      "osx-arm64-tar",
+      "osx-x64-pkg",
+      "osx-x64-tar",
+      "src",
+      "win-arm64-7z",
+      "win-arm64-zip",
+      "win-x64-7z",
+      "win-x64-exe",
+      "win-x64-msi",
+      "win-x64-zip"
+    ],
+    "npm": "11.21.3",
+    "v8": "13.6.233.17",
+    "uv": "1.52.1",
+    "zlib": "1.4",
+    "openssl": "3.5.10",
+    "modules": "137",
+    "lts": "Krypton",
+    "security": true
+  },
+  "types-node": "24.19.5"
+}

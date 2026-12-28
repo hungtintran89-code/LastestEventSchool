@@ -1,0 +1,40 @@
+name: Application checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: application-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout reviewed revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Review locked npm origins and integrity
+        run: python3 -B research/m01/review_npm_lock.py
+      - name: Install frontend without lifecycle scripts
+        run: python3 -B ops/local/foundation.py frontend-install
+      - name: Check npm advisories
+        run: python3 -B ops/local/foundation.py frontend-audit
+      - name: Check formatting, lint, component tests and production build
+        run: python3 -B ops/local/foundation.py frontend-check
+      - name: Verify checksum-pinned Maven wrapper bootstrap
+        run: python3 -B ops/local/foundation.py wrapper-bootstrap
+      - name: Verify wrapper works without network
+        run: python3 -B ops/local/foundation.py wrapper-check
+      - name: Build Maven reactor and run real HTTP health tests
+        run: python3 -B ops/local/foundation.py java-build
+      - name: Test frontend proxy to packaged backend on internal network
+        run: python3 -B tests/integration/foundation_smoke.py

@@ -1,0 +1,1735 @@
+{
+  "checked_at_utc": "2026-12-28T03:04:22.648120+00:00",
+  "scope": "Immutable source download, path checks, file hashes and static inventory; not malware-free certification",
+  "repositories": [
+    {
+      "repository": "FaustRen/facebook-graphql-scraper",
+      "requested_branch": "main",
+      "commit": "d1b5115f35736948db4dead4d60227a63b72e5e3",
+      "commit_url": "https://github.com/FaustRen/facebook-graphql-scraper/commit/d1b5115f35736948db4dead4d60227a63b72e5e3",
+      "archive_url": "https://codeload.github.com/FaustRen/facebook-graphql-scraper/zip/d1b5115f35736948db4dead4d60227a63b72e5e3",
+      "archive_sha256": "480779ef8f589b234249c48bbd93be990e3603878d7ec36e5974acf4cd7d6cc4",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\quarantine\\FaustRen__facebook-graphql-scraper\\d1b5115f35736948db4dead4d60227a63b72e5e3",
+      "inventory": [
+        {
+          "path": ".gitignore",
+          "bytes": 106,
+          "sha256": "8809d554b0aacd7de8c88d869ad59a98e71124ce5adb3f0e66448c7b7768a2ed",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "bytes": 13558,
+          "sha256": "94d5a842e80a1125b5bbf76238d7af3c88b570870f1101476a07223b530613db",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1055,
+          "sha256": "904044c85d33ca6b70491d18531d67023a02f99ab46996187b38dbb5c2adc5b3",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "MANIFEST.in",
+          "bytes": 122,
+          "sha256": "edcf06803a2d618f77f214d4fc832f31a0d25abd218161dcebea18bdf8978524",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "README.md",
+          "bytes": 10176,
+          "sha256": "13c05f39eb6aabbea94b1a87e2ba9d559b6e7b23cf8e15c5cbd9dec492fa7e7e",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/base/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/base/base_page.py",
+          "bytes": 1245,
+          "sha256": "b4f77e688a57477a7f540989ee1de1d0161b7450133d0cdd6476f1ca74213a25",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/docs/turbo.md",
+          "bytes": 10534,
+          "sha256": "ef7479d88e274f02a1d3e20e3a75eca085b2e1945038777703813cea813375f5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/example.py",
+          "bytes": 3975,
+          "sha256": "5e7a729608ee7160c41195553afd11a3e7b2547d6f64313f102829a03117530d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/facebook_graphql_scraper.py",
+          "bytes": 24083,
+          "sha256": "de648e3cf06ebd5f77c75d7f05c3d2893abe34d28676c7609c525f51bb69b58a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/pages/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/pages/page_optional.py",
+          "bytes": 5372,
+          "sha256": "c5252f82f440230f390745cb3a763f20af0a946b14e1f3062dff63966f8cc5c7",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/profile_lookup.py",
+          "bytes": 4800,
+          "sha256": "0dbfd22abfcf498af89739667120340e1c5041e3d633143036b36f32003a3fbc",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/tests/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/tests/fixtures/sample_graphql_response.json",
+          "bytes": 1555,
+          "sha256": "cb06585fc535ea102330b6ca555a97a3010348baae26c4a561ecfd705f7083a1",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/tests/test_parser.py",
+          "bytes": 6151,
+          "sha256": "751700ef450f9ab53e66ec64b033c56694d3a44f89caf0fadb4febafa1f5f3b5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/tests/test_scraper.py",
+          "bytes": 12435,
+          "sha256": "b85b3d36c227e69dd3e03c16e2e91ac4e675edc44c23b804d46cd56b56467c91",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/tests/test_turbo.py",
+          "bytes": 27365,
+          "sha256": "7cd8ec0a5b24040ac8d03a4c0c8dadf0192b65bfc83188033b0a818e68c7f5c5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/tests/test_utils.py",
+          "bytes": 8203,
+          "sha256": "8077c9a1bc8dd511f2f2b72b07f2a6af86ed8921c8592878ee0fbdc54d7c41a6",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/__init__.py",
+          "bytes": 196,
+          "sha256": "c92b22e68da3cd2eb345313d7a4ccc5d0b62ce4244f3d065938c80b4bf811786",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/browser.py",
+          "bytes": 3911,
+          "sha256": "b4d72e3d07b0481867339243c1e61b0583f462708140d05f3fd399808a519e50",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/__init__.py",
+          "bytes": 342,
+          "sha256": "27e6e2f9bb4026854734e5a12d1d165dc46ca591b6493d316e98f6e64f370145",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/aggregator.py",
+          "bytes": 1580,
+          "sha256": "3315ffb3e675a7ffc79f1fd3f77098a8f2a1be1daa5ccc63e51e7b6816871721",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/engine.py",
+          "bytes": 5323,
+          "sha256": "603ee432ce8fa32d50232b6c3e6d1359b422c640ac64e402fe01b339278a933d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/estimators.py",
+          "bytes": 987,
+          "sha256": "83f2f8972a50b28a637fefb96a4502f254d495e5fe90b20c43b58cb674bfcc05",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/events.py",
+          "bytes": 740,
+          "sha256": "53bf2d9c90d62cbdf96f5e13ac9f9c820e2a8a4bf4b42ec3df7be20c01bdb3b4",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/metrics.py",
+          "bytes": 1271,
+          "sha256": "d87fbdec24b229444c067fc1157c2e0d413b2f56e99d12f6bbef96fa0beb62b7",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/models.py",
+          "bytes": 1900,
+          "sha256": "1e1cac6ff087094ac10fff370d0324ab8132ac84361425a77f4c0954469c4eea",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/partitioner.py",
+          "bytes": 4318,
+          "sha256": "76d999d835d17e850d2568f9523d1ad00684e19bdf7f3ce29a48b03cce7bbd43",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/protocols.py",
+          "bytes": 846,
+          "sha256": "03b21b89fc3694353cc2e2f3048764e8cd6d688541099f0d32656e0c91076584",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/scheduler.py",
+          "bytes": 3516,
+          "sha256": "a7193c893aa127c52fd9cf22d36b8b7ecb623fdeb79267ec94a364b4a638de61",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/strategies.py",
+          "bytes": 4166,
+          "sha256": "f2327fd1e35bfdb54174690774758419117963eb8de61d303dd56604d1cd7a64",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/pagination/worker_pool.py",
+          "bytes": 2857,
+          "sha256": "a47aed208e1a6ece3ecd7dbdaba5f34626de56b569aa21ea428ed666c5fd8435",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/runner.py",
+          "bytes": 6636,
+          "sha256": "722642cc61b4c05374af8afe4f6935863ef46555095fe14edd40a37fe7e802fd",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/standalone.py",
+          "bytes": 1208,
+          "sha256": "5339047babd5f19c5e280ae9a56891c886a93394ce4f0b60be9a81266d4e6f92",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/transport.py",
+          "bytes": 9347,
+          "sha256": "fc600438a1539c243205cac34099bbaa1702d28265c77b11533d099bf519553a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/utils/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/utils/locator.py",
+          "bytes": 2883,
+          "sha256": "a5ebe985e88b93793f72d8b2ba06f2120f59606037b202dab8a158aa1617d0ea",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/utils/parser.py",
+          "bytes": 4346,
+          "sha256": "402377035574f9a84b7bae1cc2b66b3d7da8a5e802098abd333f44210f8d4d77",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "fb_graphql_scraper/utils/utils.py",
+          "bytes": 18252,
+          "sha256": "ebf5ec71f883aa05575d78538b862d32baeefae8d79d1955b7434cb38b97b090",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 1781,
+          "sha256": "bc365a9649ce33e258c01c49486ae9495fc59ae0c3a51e6b3aa9cfcaf323355a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 73,
+          "sha256": "d2768a15190125b3fa17090c6ab437cd1d0320939b8d9e0d3967815d086841d5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 113,
+          "sha256": "7aa1252614b1cdcf651180d2ae800515864df44f7e05c276889cacaa0ffaba6d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/benchmark.py",
+          "bytes": 1696,
+          "sha256": "4bdcd301918fb823c568c9615c225a16999bb4ed64144442cac4ce852c7658f0",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/datasets.py",
+          "bytes": 3329,
+          "sha256": "15aa9ddd99030cfb5d6f9ef0aea5055b955dbae7424085be7ed0f67425aa3fe4",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/mock_api.py",
+          "bytes": 7440,
+          "sha256": "a1273f1d46c5806fd6682e6108035cc6f2808f66e41af0ade0c3f852abee63ab",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/test_completeness.py",
+          "bytes": 2577,
+          "sha256": "00996a8f7b18fb9898757189b692c99417e21a8b830fe5e51970e2f5f2e7953d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/test_edge_cases.py",
+          "bytes": 3390,
+          "sha256": "4f55f2083db47d29794f71cf84933caaf70a0066fcd2008b976a42036e21fe83",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/test_partitioner.py",
+          "bytes": 3154,
+          "sha256": "783fc57fd1c7e667f18495b1b4cb22a90b37a416e8dd4b3ce52af3a39160ee62",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/pagination/test_scheduler.py",
+          "bytes": 2678,
+          "sha256": "acdced8dfbe2b40c4c8d4118f78cb520cdb40761f0daa4be3036399611a67d68",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/test_release_example.py",
+          "bytes": 3762,
+          "sha256": "bfd1d17dfa7600e395b49578f51928c8eb02e7d5ff8fff70ea64a8318a133436",
+          "status": "text_staged_for_review_only"
+        }
+      ],
+      "review_hits": [
+        {
+          "path": "fb_graphql_scraper/tests/test_turbo.py",
+          "line": 371,
+          "terms": [
+            "os.environ"
+          ]
+        },
+        {
+          "path": "fb_graphql_scraper/tests/test_turbo.py",
+          "line": 378,
+          "terms": [
+            "os.environ"
+          ]
+        },
+        {
+          "path": "fb_graphql_scraper/tests/test_turbo.py",
+          "line": 383,
+          "terms": [
+            "os.environ"
+          ]
+        },
+        {
+          "path": "fb_graphql_scraper/turbo/runner.py",
+          "line": 35,
+          "terms": [
+            "unlink"
+          ]
+        },
+        {
+          "path": "fb_graphql_scraper/utils/utils.py",
+          "line": 367,
+          "terms": [
+            "compile"
+          ]
+        }
+      ],
+      "source_domains": [
+        "127.0.0.1",
+        "example.com",
+        "github.com",
+        "scontent",
+        "scontent.fbcdn.net",
+        "scontent.xx.fbcdn.net",
+        "static.xx.fbcdn.net",
+        "www.facebook.com"
+      ],
+      "syntax_errors": [],
+      "verdict": "NOT_EXECUTED; requires manual source/dependency review and containment"
+    },
+    {
+      "repository": "pb2106/facebook-scraper",
+      "requested_branch": "master",
+      "commit": "0714d809ab129eca9055e5ddb12887126e0477fe",
+      "commit_url": "https://github.com/pb2106/facebook-scraper/commit/0714d809ab129eca9055e5ddb12887126e0477fe",
+      "archive_url": "https://codeload.github.com/pb2106/facebook-scraper/zip/0714d809ab129eca9055e5ddb12887126e0477fe",
+      "archive_sha256": "17238c1dad08803c7db9b73feba907c01c0ea9f70a2da9861eb8d7ba9518d4ee",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\quarantine\\pb2106__facebook-scraper\\0714d809ab129eca9055e5ddb12887126e0477fe",
+      "inventory": [
+        {
+          "path": ".flake8",
+          "bytes": 94,
+          "sha256": "5f9b3aeb083e4f17c8cc9ee36023a94f4bc4534041e76dff930623341f351466",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": ".gitignore",
+          "bytes": 1404,
+          "sha256": "da74178874bb0882f6bcf9cea70aa7f57ac8822419def76fad57e7c1ef62f9d2",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1071,
+          "sha256": "93cb0c90e5984c3d7354e1f6b81a9ede683f94c3ca997b76587187b46f2d97af",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "README.md",
+          "bytes": 17588,
+          "sha256": "51f6f1d279fdaf1bb38ea8a3edb70e94a27e8628e17d7922313d2d83b47f92a5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "bytes": 20243,
+          "sha256": "e6423aeade5d2ccfc952add10f7b3e4a7d9a9a438b539ad830642704e21e89b9",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/__main__.py",
+          "bytes": 6624,
+          "sha256": "c9093cc8995038e05527ccf754f6df43c76a596d3a849f5b72921f4faf716293",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/constants.py",
+          "bytes": 405,
+          "sha256": "43dbdcbdfd32493a2b0d55ec7158b6f483a73e1730f4e46ea784060fcbd504cc",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/exceptions.py",
+          "bytes": 636,
+          "sha256": "4e838c9e812cfa96401d09794ae06ef3d52d817d8541b2c5060a1dda3725cc93",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "bytes": 62658,
+          "sha256": "cad774cf9f37b8572146d31ff47285452b68575a4bb91b31ed2a3c5d0359f973",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/facebook_scraper.py",
+          "bytes": 54815,
+          "sha256": "4710bc0d4791e9ca73eb687fbdddf6ea45005e00b3a9a5644c92056bd97ecc89",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/fb_types.py",
+          "bytes": 340,
+          "sha256": "5e242104c61b571effdeaad854bfc9251386174a3c13cfbad7763b8426ffca74",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "bytes": 13419,
+          "sha256": "e043c0de77dd93ff7e24cc5231de65913e980c71dec248bb2f62e5f662a4649c",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/relay.py",
+          "bytes": 42850,
+          "sha256": "354c0ecf32eb2d02238d6af79b167c3c27da4bf823402e7c4d8c11a3f4d2251c",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "bytes": 14155,
+          "sha256": "f35a664b5505cd3d5337f8fc6e82e9ada4ccfcbb08bb2ee5407b365a198e3ac6",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "poetry.lock",
+          "bytes": 121894,
+          "sha256": "3416df527fec8d8c89c55aeeee4bc596d838f4a3193934dc1c5d6c713d83405d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 1048,
+          "sha256": "8e1b95923d934668a878f2e44de0c825f53bab312fb7ea1f981b62f67fac0f7d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "requirements-dev.txt",
+          "bytes": 34221,
+          "sha256": "688f5c39579830ffce5992b228e4b4795e911f7d98578d63231593a1096109f8",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 17553,
+          "sha256": "f330bea6e0a4f52cc5ef1330f1469c8adc2ab3fc8a5312aa1c4ce4d70f71e8f0",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetGroupPosts.test_get_group_posts.yaml",
+          "bytes": 275714,
+          "sha256": "5f75f3e70ad15ebaea3e8a88a4f06050524f151a334c93fcb0d1ff1eb7ae862f",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetGroupPosts.test_smoketest.yaml",
+          "bytes": 5747473,
+          "sha256": "0a5bde77330462199d8e2a6c7531fbf4e7f4144eaefbf267a97c956518546b07",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPhotos.test_smoketest.yaml",
+          "bytes": 5359945,
+          "sha256": "8d5d0d177fd65597f1a3699b6e2fbfa0444b49984c5f3409d4ef4cb659d07f16",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts.yaml",
+          "bytes": 404301,
+          "sha256": "ef0811e418e32bc1655ac668c496a0bf5eff1185076a80b8f9fc032fa7ed657c",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts_fields_presence.yaml",
+          "bytes": 1348904,
+          "sha256": "2d442b61137f1e5cfa142412f0783c367255038dd2f6460b3eb76dd4da7fed1a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts_with_extra_info.yaml",
+          "bytes": 608464,
+          "sha256": "77bf9ec2eaecdcedfeadafd40ae5973ec51856d616467ecc20286d7ee3a81623",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts_with_extra_info_fields_presence.yaml",
+          "bytes": 1660332,
+          "sha256": "914756341b864ed25283775b52a8d07177ac3319b4c77125b51fb38d87e106f0",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_smoketest.yaml",
+          "bytes": 952218,
+          "sha256": "e181319fa8f693fcb5dfff955a95a3018ec50072305882db69a5b10a518bf650",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/test_get_posts.py",
+          "bytes": 18239,
+          "sha256": "e286812a0f1f8cbb4ef2bcb7030d5ec311ccce5d0ee0d5637f5c8da0ade840f7",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/test_parse_date.py",
+          "bytes": 1339,
+          "sha256": "c1f22972768d2c108d9db8c2fc90094ef2dafe1c1f8f99d8971048a75a359f3a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/test_parse_duration.py",
+          "bytes": 394,
+          "sha256": "748156619174f7e60741d4fe2b3940de8c33fc68558866d7adad4b7b08c48788",
+          "status": "text_staged_for_review_only"
+        }
+      ],
+      "review_hits": [
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 8,
+          "terms": [
+            "pickle"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 32,
+          "terms": [
+            "browser_cookie3"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 34,
+          "terms": [
+            "browser_cookie3"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 37,
+          "terms": [
+            "browser_cookie3"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 536,
+          "terms": [
+            "pickle"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 551,
+          "terms": [
+            "pickle"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 536,
+          "call": "pickle.load"
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 551,
+          "call": "pickle.dump"
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 64,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 67,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 68,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 69,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 71,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 72,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 73,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 77,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 78,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 79,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 80,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 81,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 83,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 87,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 89,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 90,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 91,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 323,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 496,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 996,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 1432,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 1433,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/facebook_scraper.py",
+          "line": 482,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 200,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 201,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 202,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 205,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 305,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 326,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 327,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 345,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 346,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 361,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/relay.py",
+          "line": 15,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/relay.py",
+          "line": 18,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/relay.py",
+          "line": 147,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 119,
+          "terms": [
+            "remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 130,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 173,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 174,
+          "terms": [
+            "compile"
+          ]
+        }
+      ],
+      "source_domains": [
+        "facebook.com",
+        "github.com",
+        "lm.facebook.com",
+        "lsimons.wordpress.com",
+        "lumtest.com",
+        "m.facebook.com",
+        "mbasic.facebook.com",
+        "schema.org",
+        "scontent.fhlz2-1.fna.fbcdn.net",
+        "static",
+        "www.facebook.com",
+        "www.nintendo.com",
+        "www.w3.org"
+      ],
+      "syntax_errors": [],
+      "verdict": "NOT_EXECUTED; requires manual source/dependency review and containment"
+    },
+    {
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "requested_branch": "main",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "commit_url": "https://github.com/mohdtalal3/facebook_post_comment_scraper/commit/0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "archive_url": "https://codeload.github.com/mohdtalal3/facebook_post_comment_scraper/zip/0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "archive_sha256": "104c8e57aa9a3ca368fe502b6d446b35e068796145e1df418454f29c8ad5e61e",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\quarantine\\mohdtalal3__facebook_post_comment_scraper\\0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "inventory": [
+        {
+          "path": ".DS_Store",
+          "bytes": 6148,
+          "sha256": "7272472129795f0c5889a23f0c32c55c8876c362c2a46209291892bfc6fc4a2d",
+          "status": "asset_not_extracted_or_executed"
+        },
+        {
+          "path": ".dockerignore",
+          "bytes": 121,
+          "sha256": "a241f8b307d5282458b74ae82a9a16c990f03330191236f70a1fe03ef8322178",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": ".github/workflows/build.yml",
+          "bytes": 4041,
+          "sha256": "5dd2f811eff0cda86dbb5355593d0a86358f7de38a39379866b28f13b23420b2",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": ".gitignore",
+          "bytes": 258,
+          "sha256": "369bb006d313ea850dfd62cb8189ecd586343562d89226621a4a01e532ab4dbe",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "Dockerfile",
+          "bytes": 504,
+          "sha256": "9512d83ad97debc674cd77e4e691a4296a3ca31dfb387a8f2e845d75e1c94fa4",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1071,
+          "sha256": "673fc3664e8dfe80e3426f8ab0d35e05acf089432de5b5696d971d582505fb4d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "README.md",
+          "bytes": 6793,
+          "sha256": "0f9d54d607298cbf871c7ea28da56f66e5071e6b5aa21803a22f011c1b628246",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "docker-compose.yml",
+          "bytes": 140,
+          "sha256": "86af4e970fdcfdb6da34a9f12505cbc0d19e039e185d671999de03c97035e1e1",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "docs/screenshot-jobs.png",
+          "bytes": 87655,
+          "sha256": "a16a0fc1aa8d72f3bcb0a691004873243488f8c443da77360ec7756d1b452e3b",
+          "status": "asset_not_extracted_or_executed"
+        },
+        {
+          "path": "docs/screenshot-posts.png",
+          "bytes": 206204,
+          "sha256": "b36c88f59c4f9a7cd4f8f19fd19ce3c7aadc2ac2ab012b574313f30dedffe974",
+          "status": "asset_not_extracted_or_executed"
+        },
+        {
+          "path": "docs/screenshot-scrape.png",
+          "bytes": 527524,
+          "sha256": "f9c4e40831f105e361e06e8561a63ecd82e56bb4289e25fde1b554fc41aa1471",
+          "status": "asset_not_extracted_or_executed"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 15,
+          "sha256": "3bfb9f15c118bbd6f452b6aef8f4c0c328b5f953c171a0e298a7cbf52a69d5f1",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "run.py",
+          "bytes": 1668,
+          "sha256": "99ce88fb4a5e0a202b014970801dc1371a92d9708a0fe677afc4ffb6ad1e791e",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/__init__.py",
+          "bytes": 637,
+          "sha256": "1e61461c8a709c09e5dc2630cdfe485d4cfe4c20b06f2d9108df48f2834f2bfc",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/auth.py",
+          "bytes": 1263,
+          "sha256": "27b1e3d7ab715848b55426f355f9ab7e91c4cf3ca0cc602532a4a915ea74cc9a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/comments.py",
+          "bytes": 14175,
+          "sha256": "758bfa6f0f2130ec70b6810980dfb5caf2927f05e679b6ae65507daf0b4cffc5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/config.py",
+          "bytes": 2694,
+          "sha256": "6fb70c56e113cbd58d9fe4b21faff732b7b32da9722d80c24198c7d36564b75c",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/extractors.py",
+          "bytes": 8202,
+          "sha256": "a2460c6ef4a8072044232c513d170abc322721f29ad400287cb9cda5404688eb",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/group_posts.py",
+          "bytes": 7869,
+          "sha256": "892b7f87267627df71118734a59fdb4849e28d47cbe947fc43f738b35c9a5854",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/http.py",
+          "bytes": 4202,
+          "sha256": "9fbcad4cd7358f6437aebee5df2e3bca6ce66d7675e9d50c53edf5224211d0ff",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/logging_utils.py",
+          "bytes": 726,
+          "sha256": "97748ef2e4719cc7983e4e2ac3efdb283bdc6357410dc380e484a1b999d9e66b",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/media.py",
+          "bytes": 7634,
+          "sha256": "1418f793664670bde49e218ed9a11bd06c53922c9beb0084b5fd880005d37117",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/page_posts.py",
+          "bytes": 11528,
+          "sha256": "9ea428abf4b8f40e8f04abb805d47b1f7fd001f4b3b7a34f43f460f5c7fba9ff",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/proxy_utils.py",
+          "bytes": 4048,
+          "sha256": "8411bebb3ed7d259743950b3ed76ee58e64d7a9c779384376b6291ba4d30384e",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/resolvers.py",
+          "bytes": 3685,
+          "sha256": "b77b85a89af5c15f20918eb0c8ad647ff8e12b38d90612584ca880c1493adbb6",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/single_post.py",
+          "bytes": 1847,
+          "sha256": "45d05664c6c50e778faa4ee4f77fd04368a7ff996f383f7318bd668b5b678274",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/storage.py",
+          "bytes": 9826,
+          "sha256": "065e110257203c864a06de3e5978bb55b249766e5abfa610d48a86071ca7c168",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "scraper/tasks.py",
+          "bytes": 5973,
+          "sha256": "fff29c8b8055852554be3053d7fec6735af5593801f25a3940355bcb31ba8fde",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/__init__.py",
+          "bytes": 1003,
+          "sha256": "12abca2d520c37236ecf352411a8233927be4ce3249c39712b7b62ebedb04728",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/jobs.py",
+          "bytes": 5226,
+          "sha256": "1199591ce3c75d37efa120c237487eff9cbd46e36c27bf108b86a46913f1f9f6",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/routes/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/routes/api_jobs.py",
+          "bytes": 965,
+          "sha256": "8dfbf9568cf5a2121404a532d15a3aa9ff6d4512416ec883e9b514ccf19bcdd1",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/routes/api_posts.py",
+          "bytes": 3915,
+          "sha256": "a6a95fcadd32851338551ab37dda3dffc066da5c0a2585fc7f27da9f17c4f1b6",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/routes/api_scrape.py",
+          "bytes": 4310,
+          "sha256": "bd821a858f2bf2eda621b3eb792e784062ec8848f0fb687ef0c36cb50d94f68e",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/routes/api_settings.py",
+          "bytes": 2358,
+          "sha256": "ee08811f5034b66c7b38000029d86c15b61859a00eb40e4f84b70096deb3e3b6",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/routes/views.py",
+          "bytes": 182,
+          "sha256": "16a04b20cf065a2df77fe5b1e8e41bce81ba1aa0af6bf5066e67d9e792b1400e",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/static/css/style.css",
+          "bytes": 10784,
+          "sha256": "11d50425bf5eb34d85e78c4cce9d0378418873f373d53034ee1822848067cb8c",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/static/js/app.js",
+          "bytes": 19023,
+          "sha256": "ccb67848f3f30ae7179ae7f6a2f2dd69f16326c8822af0827ed0e5df6dc225a5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "web/templates/index.html",
+          "bytes": 9532,
+          "sha256": "9e3e0f8d5b4d5f897dba1ce14aa38ee4f178b4ab76a5f650087bdee730e40f6e",
+          "status": "text_staged_for_review_only"
+        }
+      ],
+      "review_hits": [
+        {
+          "path": "run.py",
+          "line": 35,
+          "call": "__import__"
+        },
+        {
+          "path": "scraper/comments.py",
+          "line": 30,
+          "terms": [
+            "b64decode"
+          ]
+        },
+        {
+          "path": "scraper/resolvers.py",
+          "line": 85,
+          "terms": [
+            "b64decode"
+          ]
+        },
+        {
+          "path": "scraper/storage.py",
+          "line": 72,
+          "terms": [
+            "rmtree"
+          ]
+        },
+        {
+          "path": "web/static/js/app.js",
+          "line": 14,
+          "terms": [
+            "remove"
+          ]
+        },
+        {
+          "path": "web/static/js/app.js",
+          "line": 15,
+          "terms": [
+            "remove"
+          ]
+        },
+        {
+          "path": "web/static/js/app.js",
+          "line": 33,
+          "terms": [
+            "remove"
+          ]
+        }
+      ],
+      "source_domains": [
+        "127.0.0.1",
+        "user",
+        "www.facebook.com"
+      ],
+      "syntax_errors": [],
+      "verdict": "NOT_EXECUTED; requires manual source/dependency review and containment"
+    },
+    {
+      "repository": "kevinzg/facebook-scraper",
+      "requested_branch": "master",
+      "commit": "567711fbab3e014504a1d4f33f882c2b29d71584",
+      "commit_url": "https://github.com/kevinzg/facebook-scraper/commit/567711fbab3e014504a1d4f33f882c2b29d71584",
+      "archive_url": "https://codeload.github.com/kevinzg/facebook-scraper/zip/567711fbab3e014504a1d4f33f882c2b29d71584",
+      "archive_sha256": "8eca31e97b7a6e296d7f0318945f9a937b0ab09a9f11f9dae4f9c5f13500dd34",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\quarantine\\kevinzg__facebook-scraper\\567711fbab3e014504a1d4f33f882c2b29d71584",
+      "inventory": [
+        {
+          "path": ".flake8",
+          "bytes": 94,
+          "sha256": "5f9b3aeb083e4f17c8cc9ee36023a94f4bc4534041e76dff930623341f351466",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": ".gitignore",
+          "bytes": 1404,
+          "sha256": "da74178874bb0882f6bcf9cea70aa7f57ac8822419def76fad57e7c1ef62f9d2",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1071,
+          "sha256": "93cb0c90e5984c3d7354e1f6b81a9ede683f94c3ca997b76587187b46f2d97af",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "README.md",
+          "bytes": 15955,
+          "sha256": "c31c82fb88f1cc78135bcb4da5aa0644d39d87e1cfe8db5f7ee77c90675aa1c2",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "bytes": 20243,
+          "sha256": "e6423aeade5d2ccfc952add10f7b3e4a7d9a9a438b539ad830642704e21e89b9",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/__main__.py",
+          "bytes": 6624,
+          "sha256": "c9093cc8995038e05527ccf754f6df43c76a596d3a849f5b72921f4faf716293",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/constants.py",
+          "bytes": 285,
+          "sha256": "359803e47fb0a1308b91a4dc91b1ce887256c2f5d06eccb1e54ba817bd7e38e4",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/exceptions.py",
+          "bytes": 636,
+          "sha256": "4e838c9e812cfa96401d09794ae06ef3d52d817d8541b2c5060a1dda3725cc93",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "bytes": 62499,
+          "sha256": "416ce5b7cf0f141413550a3c7438c338f04b2e9f744ca5427cbed6ce44b4e482",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/facebook_scraper.py",
+          "bytes": 51259,
+          "sha256": "304ba6badf98358ce3cf6307626cff7f1a0ccf30d3807b7ab4c2462833923714",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/fb_types.py",
+          "bytes": 340,
+          "sha256": "5e242104c61b571effdeaad854bfc9251386174a3c13cfbad7763b8426ffca74",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "bytes": 10774,
+          "sha256": "5a7d73908d19813a25d32460810c713ba9d28ecc369da66c65e4401ac6aa1bc5",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "bytes": 14155,
+          "sha256": "f35a664b5505cd3d5337f8fc6e82e9ada4ccfcbb08bb2ee5407b365a198e3ac6",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "poetry.lock",
+          "bytes": 121894,
+          "sha256": "3416df527fec8d8c89c55aeeee4bc596d838f4a3193934dc1c5d6c713d83405d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 1048,
+          "sha256": "8e1b95923d934668a878f2e44de0c825f53bab312fb7ea1f981b62f67fac0f7d",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "requirements-dev.txt",
+          "bytes": 34221,
+          "sha256": "688f5c39579830ffce5992b228e4b4795e911f7d98578d63231593a1096109f8",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 17553,
+          "sha256": "f330bea6e0a4f52cc5ef1330f1469c8adc2ab3fc8a5312aa1c4ce4d70f71e8f0",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetGroupPosts.test_get_group_posts.yaml",
+          "bytes": 275714,
+          "sha256": "5f75f3e70ad15ebaea3e8a88a4f06050524f151a334c93fcb0d1ff1eb7ae862f",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetGroupPosts.test_smoketest.yaml",
+          "bytes": 5747473,
+          "sha256": "0a5bde77330462199d8e2a6c7531fbf4e7f4144eaefbf267a97c956518546b07",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPhotos.test_smoketest.yaml",
+          "bytes": 5359945,
+          "sha256": "8d5d0d177fd65597f1a3699b6e2fbfa0444b49984c5f3409d4ef4cb659d07f16",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts.yaml",
+          "bytes": 404301,
+          "sha256": "ef0811e418e32bc1655ac668c496a0bf5eff1185076a80b8f9fc032fa7ed657c",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts_fields_presence.yaml",
+          "bytes": 1348904,
+          "sha256": "2d442b61137f1e5cfa142412f0783c367255038dd2f6460b3eb76dd4da7fed1a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts_with_extra_info.yaml",
+          "bytes": 608464,
+          "sha256": "77bf9ec2eaecdcedfeadafd40ae5973ec51856d616467ecc20286d7ee3a81623",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_get_posts_with_extra_info_fields_presence.yaml",
+          "bytes": 1660332,
+          "sha256": "914756341b864ed25283775b52a8d07177ac3319b4c77125b51fb38d87e106f0",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/cassettes/TestGetPosts.test_smoketest.yaml",
+          "bytes": 952218,
+          "sha256": "e181319fa8f693fcb5dfff955a95a3018ec50072305882db69a5b10a518bf650",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/test_get_posts.py",
+          "bytes": 18239,
+          "sha256": "e286812a0f1f8cbb4ef2bcb7030d5ec311ccce5d0ee0d5637f5c8da0ade840f7",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/test_parse_date.py",
+          "bytes": 1339,
+          "sha256": "c1f22972768d2c108d9db8c2fc90094ef2dafe1c1f8f99d8971048a75a359f3a",
+          "status": "text_staged_for_review_only"
+        },
+        {
+          "path": "tests/test_parse_duration.py",
+          "bytes": 394,
+          "sha256": "748156619174f7e60741d4fe2b3940de8c33fc68558866d7adad4b7b08c48788",
+          "status": "text_staged_for_review_only"
+        }
+      ],
+      "review_hits": [
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 8,
+          "terms": [
+            "pickle"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 32,
+          "terms": [
+            "browser_cookie3"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 34,
+          "terms": [
+            "browser_cookie3"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 37,
+          "terms": [
+            "browser_cookie3"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 536,
+          "terms": [
+            "pickle"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 551,
+          "terms": [
+            "pickle"
+          ]
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 536,
+          "call": "pickle.load"
+        },
+        {
+          "path": "facebook_scraper/__init__.py",
+          "line": 551,
+          "call": "pickle.dump"
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 64,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 67,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 68,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 69,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 71,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 72,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 73,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 77,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 78,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 79,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 80,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 81,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 83,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 87,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 89,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 90,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 91,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 323,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 496,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 994,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 1430,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/extractors.py",
+          "line": 1431,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/facebook_scraper.py",
+          "line": 453,
+          "terms": [
+            "Remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 128,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 129,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 130,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 133,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 233,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 254,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 255,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 273,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 274,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/page_iterators.py",
+          "line": 289,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 119,
+          "terms": [
+            "remove"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 130,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 173,
+          "terms": [
+            "compile"
+          ]
+        },
+        {
+          "path": "facebook_scraper/utils.py",
+          "line": 174,
+          "terms": [
+            "compile"
+          ]
+        }
+      ],
+      "source_domains": [
+        "facebook.com",
+        "github.com",
+        "lm.facebook.com",
+        "lsimons.wordpress.com",
+        "lumtest.com",
+        "m.facebook.com",
+        "mbasic.facebook.com",
+        "schema.org",
+        "scontent.fhlz2-1.fna.fbcdn.net",
+        "www.facebook.com",
+        "www.nintendo.com",
+        "www.w3.org"
+      ],
+      "syntax_errors": [],
+      "verdict": "NOT_EXECUTED; requires manual source/dependency review and containment"
+    }
+  ]
+}

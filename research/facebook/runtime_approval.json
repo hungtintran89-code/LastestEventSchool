@@ -1,0 +1,51 @@
+{
+  "reviewed_at": "2026-12-28",
+  "source_antivirus": {
+    "engine": "Microsoft Defender MpCmdRun",
+    "version_path": "4.18.26110.10-0",
+    "scope": "quarantine source snapshots",
+    "exit_code": 0,
+    "result": "found no threats",
+    "limitations": "Not a certificate that repositories are malware-free"
+  },
+  "http_wheel_antivirus": {
+    "engine": "Microsoft Defender MpCmdRun",
+    "scope": "downloads/http_wheels",
+    "exit_code": 0,
+    "result": "found no threats"
+  },
+  "repositories": {
+    "mohdtalal3": {
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "approved_for_restricted_trial": true,
+      "scope": "Only scraper.page_posts.fetch_posts and imported source modules; no Flask server, authentication, comments or image downloads",
+      "manual_findings": [
+        "Reviewed core imports, session defaults, resolver HTTP, GraphQL request/parser, media/storage and proxy helpers",
+        "No observed shell execution, credential harvesting, persistence or opaque downloaded executable in the reviewed path",
+        "Base64 decodes Facebook IDs; rmtree belongs to an uncalled storage delete function",
+        "Network defaults to Facebook; no proxies or personal cookies configured",
+        "Bounded harness stops on denied/rate-limited responses instead of rotating proxy or retrying authentication",
+        "Source and dependencies are allowed only inside a non-root read-only container with no personal directories mounted"
+      ]
+    },
+    "pb2106": {
+      "repository": "pb2106/facebook-scraper",
+      "commit": "0714d809ab129eca9055e5ddb12887126e0477fe",
+      "approved_for_restricted_trial": false,
+      "reason": "Default dependency chain requests-html -> pyppeteer constrains urllib3 below 2; latest stable 1.x checked has active published advisories. Not installed or executed."
+    },
+    "kevinzg": {
+      "repository": "kevinzg/facebook-scraper",
+      "commit": "567711fbab3e014504a1d4f33f882c2b29d71584",
+      "approved_for_restricted_trial": false,
+      "reason": "Same legacy default dependency constraint as pb2106. Not installed or executed."
+    },
+    "faustren": {
+      "repository": "FaustRen/facebook-graphql-scraper",
+      "commit": "d1b5115f35736948db4dead4d60227a63b72e5e3",
+      "approved_for_restricted_trial": false,
+      "reason": "Unmodified dependency constraints resolved to cryptography 47.0.0 and setuptools 80.10.2 with active published advisories. Wheels downloaded for inspection only; repository and these wheels were not installed or executed."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "packages": 251,
+  "errors": [],
+  "source_checks_passed": true,
+  "install_scripts_present_but_disabled": [
+    {
+      "path": "node_modules/fsevents",
+      "version": "2.3.3"
+    }
+  ],
+  "limits": "Registry/integrity/lifecycle review is not proof of absence of malicious code; audit, antivirus and isolated execution are additional controls"
+}

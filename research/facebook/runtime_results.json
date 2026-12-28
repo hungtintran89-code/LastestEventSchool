@@ -1,0 +1,1078 @@
+{
+  "trials": [
+    {
+      "kind": "mohdtalal3",
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "page": "TruongDaihocSaiGon.SGU",
+      "image_id": "sha256:eebc3651f7d34aff080535abf5bbff603c3ddfec7a7a706db9cf372889606a63",
+      "container": "latestevent-fbtrial-77cbca1cfa",
+      "host_secrets_or_docker_socket_mounted": false,
+      "source_mounted_readonly": true,
+      "container_exit_code": 0,
+      "result": {
+        "checked_at_utc": "2026-12-28T03:09:34.663646+00:00",
+        "kind": "mohdtalal3",
+        "page": "TruongDaihocSaiGon.SGU",
+        "personal_cookies_or_credentials": false,
+        "limit": 3,
+        "posts": [
+          {
+            "post_id": "1488059703478294",
+            "url": "https://www.facebook.com/1488059703478294",
+            "published_at": "1797924619",
+            "text_length": 1011,
+            "text_sha256": "1b986d121672680a1b2475044dcb09c749a42635613cf81cb4b114032285c760"
+          },
+          {
+            "post_id": "1487325213551743",
+            "url": "https://www.facebook.com/1487325213551743",
+            "published_at": "1797867435",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "post_id": "1484195333864731",
+            "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid025ux2kcnWcTouqJ9tWPbZmWG961n2maVv3nAXNigaaZc9f496g8ZuCXRa52t7K7yUl",
+            "published_at": "1797605111",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "result": "POSTS_RETURNED",
+        "seconds": 1.96,
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          }
+        ],
+        "post_count": 3
+      },
+      "wall_seconds": 3.17,
+      "finished_at_utc": "2026-12-28T03:09:37.119355+00:00",
+      "log_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\runtime\\latestevent-fbtrial-77cbca1cfa.log"
+    },
+    {
+      "kind": "mohdtalal3",
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "page": "TuoitrekhoaCongngheThongtinSGU",
+      "image_id": "sha256:eebc3651f7d34aff080535abf5bbff603c3ddfec7a7a706db9cf372889606a63",
+      "container": "latestevent-fbtrial-2d21ffab57",
+      "host_secrets_or_docker_socket_mounted": false,
+      "source_mounted_readonly": true,
+      "container_exit_code": 0,
+      "result": {
+        "checked_at_utc": "2026-12-28T03:09:37.856517+00:00",
+        "kind": "mohdtalal3",
+        "page": "TuoitrekhoaCongngheThongtinSGU",
+        "personal_cookies_or_credentials": false,
+        "limit": 3,
+        "posts": [
+          {
+            "post_id": "1692780475968831",
+            "url": "https://www.facebook.com/1692780475968831",
+            "published_at": "1798178967",
+            "text_length": 4866,
+            "text_sha256": "96244142b59b02ba879139b0a5bc8176bd28f87f640d98fd13102f9c0a8cdcf2"
+          },
+          {
+            "post_id": "1690529142860631",
+            "url": "https://www.facebook.com/1690529142860631",
+            "published_at": "1798030815",
+            "text_length": 1501,
+            "text_sha256": "f823a8a424bad8b7de18bc060fb06e53202372a4b9e8d61ba11914f2dad64206"
+          },
+          {
+            "post_id": "1688384316408447",
+            "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid02QXP9q2E2TVYWcHrSAqZUTFBN92gsRYyh9GyLxNBeDrh5PtLJw78W6Gq1D7msTj3Yl",
+            "published_at": "1797908402",
+            "text_length": 1651,
+            "text_sha256": "6382d52cee1d196377afc1963c22829fca04815488b54a8c585fcb739955ae62"
+          }
+        ],
+        "result": "POSTS_RETURNED",
+        "seconds": 2.07,
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          }
+        ],
+        "post_count": 3
+      },
+      "wall_seconds": 3.22,
+      "finished_at_utc": "2026-12-28T03:09:40.347068+00:00",
+      "log_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\runtime\\latestevent-fbtrial-2d21ffab57.log"
+    },
+    {
+      "kind": "mohdtalal3",
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "page": "TruongDaihocSaiGon.SGU",
+      "image_id": "sha256:eebc3651f7d34aff080535abf5bbff603c3ddfec7a7a706db9cf372889606a63",
+      "container": "latestevent-fbtrial-214bfb1672",
+      "host_secrets_or_docker_socket_mounted": false,
+      "source_mounted_readonly": true,
+      "container_exit_code": 0,
+      "result": {
+        "checked_at_utc": "2026-12-28T03:13:11.916227+00:00",
+        "kind": "mohdtalal3",
+        "page": "TruongDaihocSaiGon.SGU",
+        "personal_cookies_or_credentials": false,
+        "limit": 3,
+        "posts": [
+          {
+            "post_id": "1488059703478294",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/1488059703478294",
+            "published_at": "1797924619",
+            "text_length": 1011,
+            "text_sha256": "1b986d121672680a1b2475044dcb09c749a42635613cf81cb4b114032285c760"
+          },
+          {
+            "post_id": "1487325213551743",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/1487325213551743",
+            "published_at": "1797867435",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "post_id": "1484195333864731",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid025ux2kcnWcTouqJ9tWPbZmWG961n2maVv3nAXNigaaZc9f496g8ZuCXRa52t7K7yUl",
+            "published_at": "1797605111",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "node_observations": [
+          {
+            "post_id": "1488059703478294",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1011
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1011
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1011
+              }
+            ]
+          },
+          {
+            "post_id": "1487325213551743",
+            "text_fields": []
+          },
+          {
+            "post_id": "1484195333864731",
+            "text_fields": []
+          }
+        ],
+        "result": "POSTS_RETURNED",
+        "seconds": 2.43,
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          }
+        ],
+        "post_count": 3
+      },
+      "wall_seconds": 3.68,
+      "finished_at_utc": "2026-12-28T03:13:14.850976+00:00",
+      "log_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\runtime\\latestevent-fbtrial-214bfb1672.log"
+    },
+    {
+      "kind": "mohdtalal3",
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "page": "TuoitrekhoaCongngheThongtinSGU",
+      "image_id": "sha256:eebc3651f7d34aff080535abf5bbff603c3ddfec7a7a706db9cf372889606a63",
+      "container": "latestevent-fbtrial-96e201859e",
+      "host_secrets_or_docker_socket_mounted": false,
+      "source_mounted_readonly": true,
+      "container_exit_code": 0,
+      "result": {
+        "checked_at_utc": "2026-12-28T03:13:15.506480+00:00",
+        "kind": "mohdtalal3",
+        "page": "TuoitrekhoaCongngheThongtinSGU",
+        "personal_cookies_or_credentials": false,
+        "limit": 3,
+        "posts": [
+          {
+            "post_id": "1692780475968831",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1692780475968831",
+            "published_at": "1798178967",
+            "text_length": 4866,
+            "text_sha256": "96244142b59b02ba879139b0a5bc8176bd28f87f640d98fd13102f9c0a8cdcf2"
+          },
+          {
+            "post_id": "1690529142860631",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1690529142860631",
+            "published_at": "1798030815",
+            "text_length": 1501,
+            "text_sha256": "f823a8a424bad8b7de18bc060fb06e53202372a4b9e8d61ba11914f2dad64206"
+          },
+          {
+            "post_id": "1688384316408447",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid02QXP9q2E2TVYWcHrSAqZUTFBN92gsRYyh9GyLxNBeDrh5PtLJw78W6Gq1D7msTj3Yl",
+            "published_at": "1797908402",
+            "text_length": 1651,
+            "text_sha256": "6382d52cee1d196377afc1963c22829fca04815488b54a8c585fcb739955ae62"
+          }
+        ],
+        "node_observations": [
+          {
+            "post_id": "1692780475968831",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.attached_story.story.attached_story.comet_sections.attached_story_layout.story.message.text",
+                "length": 4862
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 4866
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 4866
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 4866
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message.story.message.text",
+                "length": 4862
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message_container.story.message.text",
+                "length": 4862
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.message.text",
+                "length": 4862
+              }
+            ]
+          },
+          {
+            "post_id": "1690529142860631",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1501
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1501
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1501
+              }
+            ]
+          },
+          {
+            "post_id": "1688384316408447",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1651
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1651
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1651
+              }
+            ]
+          }
+        ],
+        "result": "POSTS_RETURNED",
+        "seconds": 2.04,
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          }
+        ],
+        "post_count": 3
+      },
+      "wall_seconds": 3.17,
+      "finished_at_utc": "2026-12-28T03:13:18.023849+00:00",
+      "log_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\runtime\\latestevent-fbtrial-96e201859e.log"
+    },
+    {
+      "kind": "mohdtalal3",
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "page": "TruongDaihocSaiGon.SGU",
+      "image_id": "sha256:eebc3651f7d34aff080535abf5bbff603c3ddfec7a7a706db9cf372889606a63",
+      "container": "latestevent-fbtrial-fef552be00",
+      "host_secrets_or_docker_socket_mounted": false,
+      "source_mounted_readonly": true,
+      "container_exit_code": 0,
+      "result": {
+        "checked_at_utc": "2026-12-28T03:14:38.718445+00:00",
+        "kind": "mohdtalal3",
+        "page": "TruongDaihocSaiGon.SGU",
+        "personal_cookies_or_credentials": false,
+        "limit": 10,
+        "posts": [
+          {
+            "post_id": "1488059703478294",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/1488059703478294",
+            "published_at": "1797924619",
+            "text_length": 1011,
+            "text_sha256": "1b986d121672680a1b2475044dcb09c749a42635613cf81cb4b114032285c760"
+          },
+          {
+            "post_id": "1487325213551743",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/1487325213551743",
+            "published_at": "1797867435",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "post_id": "1484195333864731",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid025ux2kcnWcTouqJ9tWPbZmWG961n2maVv3nAXNigaaZc9f496g8ZuCXRa52t7K7yUl",
+            "published_at": "1797605111",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "post_id": "1479866960964235",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/1479866960964235",
+            "published_at": "1797247910",
+            "text_length": 1500,
+            "text_sha256": "0ddfa3aa6fcc0f9dbc035aeceff310546f6fe79646b028a2df727c12cc793f70"
+          },
+          {
+            "post_id": "1474217768195821",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid02osv4kiCj2H3mw1zw4Dzd24X2z91PEWqCsB3YeMohErx4VNqESDKgtNfkVVUobdDsl",
+            "published_at": "1796805531",
+            "text_length": 436,
+            "text_sha256": "307d6600c1a9d184cedd14e03230214b4b1b0a6f720e1cdd21fa0c0d93c35fb0"
+          },
+          {
+            "post_id": "1473964824887782",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/1473964824887782",
+            "published_at": "1796784722",
+            "text_length": 456,
+            "text_sha256": "a5424f65ffc97cd643f9668261beca77fca7844bf5cb9fd6ae402f8479b2dd25"
+          },
+          {
+            "post_id": "1463572199260378",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid0A6izCNTfotyL3jvvqG8mgVRwSRnM71UN2s6o7xK26FRFmfdVCbG1nHHHcgJuZkNTl",
+            "published_at": "1795951450",
+            "text_length": 1251,
+            "text_sha256": "ba66b613a01ccc4d228714d48047f41c6395d6b8f5577d306cbc6afe799c56d1"
+          },
+          {
+            "post_id": "1461208469496751",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/1461208469496751",
+            "published_at": "1795757053",
+            "text_length": 120,
+            "text_sha256": "6b681811907404c8cd41d87721f5e34852a917b0d58593b0791bb5af23106f70"
+          },
+          {
+            "post_id": "1457260126558252",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid02iyCqnMcGmNBhEWimWj9ccGxvCordsHe9NqzkUvtDivLYsc4uVNBDgHWyWh1pwm4El",
+            "published_at": "1795438823",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "post_id": "1453785516905713",
+            "page_name": "Trường Đại học Sài Gòn",
+            "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid0TsEPmyn9k6uQn495gfCv33Fu39dqdaiwxREnn5m3neMZ1tXr361gCwUJsdYqTp9cl",
+            "published_at": "1795147958",
+            "text_length": 234,
+            "text_sha256": "da65d3761399f9e07de86e5d70cfadde2baa26f8be304fa1e3cee54ef34014f1"
+          }
+        ],
+        "node_observations": [
+          {
+            "post_id": "1488059703478294",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1011
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1011
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1011
+              }
+            ]
+          },
+          {
+            "post_id": "1487325213551743",
+            "text_fields": []
+          },
+          {
+            "post_id": "1484195333864731",
+            "text_fields": []
+          },
+          {
+            "post_id": "1479866960964235",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1500
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1500
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1500
+              }
+            ]
+          },
+          {
+            "post_id": "1474217768195821",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 436
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 436
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 436
+              }
+            ]
+          },
+          {
+            "post_id": "1473964824887782",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 456
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 456
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 456
+              }
+            ]
+          },
+          {
+            "post_id": "1463572199260378",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1251
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1251
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1251
+              }
+            ]
+          },
+          {
+            "post_id": "1461208469496751",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 120
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 120
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 120
+              }
+            ]
+          },
+          {
+            "post_id": "1457260126558252",
+            "text_fields": []
+          },
+          {
+            "post_id": "1453785516905713",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 234
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 234
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 234
+              }
+            ]
+          },
+          {
+            "post_id": "1451932190424379",
+            "text_fields": []
+          },
+          {
+            "post_id": "1450024787281786",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 822
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 822
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 822
+              }
+            ]
+          }
+        ],
+        "result": "POSTS_RETURNED",
+        "seconds": 6.96,
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          }
+        ],
+        "post_count": 10,
+        "posts_with_text": 7,
+        "unique_post_ids": 10
+      },
+      "wall_seconds": 8.12,
+      "finished_at_utc": "2026-12-28T03:14:46.145743+00:00",
+      "log_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\runtime\\latestevent-fbtrial-fef552be00.log"
+    },
+    {
+      "kind": "mohdtalal3",
+      "repository": "mohdtalal3/facebook_post_comment_scraper",
+      "commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+      "page": "TuoitrekhoaCongngheThongtinSGU",
+      "image_id": "sha256:eebc3651f7d34aff080535abf5bbff603c3ddfec7a7a706db9cf372889606a63",
+      "container": "latestevent-fbtrial-2bbe7db21d",
+      "host_secrets_or_docker_socket_mounted": false,
+      "source_mounted_readonly": true,
+      "container_exit_code": 0,
+      "result": {
+        "checked_at_utc": "2026-12-28T03:14:46.856549+00:00",
+        "kind": "mohdtalal3",
+        "page": "TuoitrekhoaCongngheThongtinSGU",
+        "personal_cookies_or_credentials": false,
+        "limit": 10,
+        "posts": [
+          {
+            "post_id": "1692780475968831",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1692780475968831",
+            "published_at": "1798178967",
+            "text_length": 4866,
+            "text_sha256": "96244142b59b02ba879139b0a5bc8176bd28f87f640d98fd13102f9c0a8cdcf2"
+          },
+          {
+            "post_id": "1690529142860631",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1690529142860631",
+            "published_at": "1798030815",
+            "text_length": 1501,
+            "text_sha256": "f823a8a424bad8b7de18bc060fb06e53202372a4b9e8d61ba11914f2dad64206"
+          },
+          {
+            "post_id": "1688384316408447",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid02QXP9q2E2TVYWcHrSAqZUTFBN92gsRYyh9GyLxNBeDrh5PtLJw78W6Gq1D7msTj3Yl",
+            "published_at": "1797908402",
+            "text_length": 1651,
+            "text_sha256": "6382d52cee1d196377afc1963c22829fca04815488b54a8c585fcb739955ae62"
+          },
+          {
+            "post_id": "1688968423016703",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1688968423016703",
+            "published_at": "1797901200",
+            "text_length": 1170,
+            "text_sha256": "6a29bf1878cc323bc1b15df2b004a42c45ee1975e30068c49367138ac7b0fd81"
+          },
+          {
+            "post_id": "1688010276445851",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid089ao3eCFrhj8BzQkmhA2W3nXYZSshftaSYs9rH7fgXNvoeMvQ3vpnbMFiYHwDg9Jl",
+            "published_at": "1797822019",
+            "text_length": 1705,
+            "text_sha256": "7a25967580d80e941d9a03d7c4a518dbfb2bd712d8255f8f8f5be3a3d13bd8b9"
+          },
+          {
+            "post_id": "1687389299841282",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid021CNtpwB53ZtZCju5mC3xYQ3se9CkqG2NJEvtXMeV8YUrZvZWff8C7FJ74nhfS3tml",
+            "published_at": "1797771610",
+            "text_length": 2459,
+            "text_sha256": "4d002d22e946106dc08d924b7bc1b139e9f4c135601da154449f64bfad19a406"
+          },
+          {
+            "post_id": "1680728663840679",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1680728663840679",
+            "published_at": "1797240115",
+            "text_length": 0,
+            "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "post_id": "1667417511838461",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1667417511838461",
+            "published_at": "1796217835",
+            "text_length": 1904,
+            "text_sha256": "c5d44729347a7f0c1ef8c8ff7b67cff299d6e848c85d391471dc92ec2c98c3fb"
+          },
+          {
+            "post_id": "1667326888514190",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1667326888514190",
+            "published_at": "1796211542",
+            "text_length": 539,
+            "text_sha256": "621d4185d242bae89f547f614bb674f2f331c7081428dc7ed9ec92e8ecbdec0c"
+          },
+          {
+            "post_id": "1661994649047414",
+            "page_name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+            "url": "https://www.facebook.com/1661994649047414",
+            "published_at": "1795827605",
+            "text_length": 1023,
+            "text_sha256": "6a5d0f0203b858537b7abbe5c44217a2a9e02224b4fcc5611e52c2b8864feb59"
+          }
+        ],
+        "node_observations": [
+          {
+            "post_id": "1692780475968831",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.attached_story.story.attached_story.comet_sections.attached_story_layout.story.message.text",
+                "length": 4862
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 4866
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 4866
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 4866
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message.story.message.text",
+                "length": 4862
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message_container.story.message.text",
+                "length": 4862
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.message.text",
+                "length": 4862
+              }
+            ]
+          },
+          {
+            "post_id": "1690529142860631",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1501
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1501
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1501
+              }
+            ]
+          },
+          {
+            "post_id": "1688384316408447",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1651
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1651
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1651
+              }
+            ]
+          },
+          {
+            "post_id": "1688968423016703",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1170
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1170
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1170
+              }
+            ]
+          },
+          {
+            "post_id": "1688010276445851",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1705
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1705
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1705
+              }
+            ]
+          },
+          {
+            "post_id": "1687389299841282",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 2459
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 2459
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 2459
+              }
+            ]
+          },
+          {
+            "post_id": "1689723366274542",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1466
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1466
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1466
+              }
+            ]
+          },
+          {
+            "post_id": "1680728663840679",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.attached_story.story.attached_story.comet_sections.attached_story_layout.story.message.text",
+                "length": 4006
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message.story.message.text",
+                "length": 4006
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message_container.story.message.text",
+                "length": 4006
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.message.text",
+                "length": 4006
+              }
+            ]
+          },
+          {
+            "post_id": "1667417511838461",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.attached_story.story.attached_story.comet_sections.attached_story_layout.story.message.text",
+                "length": 1904
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1904
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1904
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1904
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message.story.message.text",
+                "length": 1904
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message_container.story.message.text",
+                "length": 1904
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.message.text",
+                "length": 1904
+              }
+            ]
+          },
+          {
+            "post_id": "1667326888514190",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.attached_story.story.attached_story.comet_sections.attached_story_layout.story.message.text",
+                "length": 540
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 539
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 539
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 539
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message.story.message.text",
+                "length": 540
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.comet_sections.message_container.story.message.text",
+                "length": 540
+              },
+              {
+                "path": ".comet_sections.content.story.attached_story.message.text",
+                "length": 540
+              }
+            ]
+          },
+          {
+            "post_id": "1661994649047414",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 1023
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 1023
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 1023
+              }
+            ]
+          },
+          {
+            "post_id": "1661689035744642",
+            "text_fields": [
+              {
+                "path": ".comet_sections.content.story.comet_sections.message.story.message.text",
+                "length": 2186
+              },
+              {
+                "path": ".comet_sections.content.story.comet_sections.message_container.story.message.text",
+                "length": 2186
+              },
+              {
+                "path": ".comet_sections.content.story.message.text",
+                "length": 2186
+              }
+            ]
+          }
+        ],
+        "result": "POSTS_RETURNED",
+        "seconds": 7.98,
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          }
+        ],
+        "post_count": 10,
+        "posts_with_text": 9,
+        "unique_post_ids": 10
+      },
+      "wall_seconds": 9.16,
+      "finished_at_utc": "2026-12-28T03:14:55.307904+00:00",
+      "log_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\facebook\\runtime\\latestevent-fbtrial-2bbe7db21d.log"
+    }
+  ]
+}

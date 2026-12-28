@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-28T16:30:55.821587+00:00",
+  "markdown_files_checked": 79,
+  "local_links_checked": 351,
+  "broken_links": [],
+  "links_outside_workspace": [],
+  "archived_documents_checked": 14,
+  "changed_archive_documents": [],
+  "changed_runtime_files": [],
+  "checks_passed": true,
+  "scope": "Documentation links, archive hashes and unchanged reviewed runtime; no network, scraper execution or application tests",
+  "build_readiness": "Pending T-01 through T-06; this check does not certify specification completeness"
+}

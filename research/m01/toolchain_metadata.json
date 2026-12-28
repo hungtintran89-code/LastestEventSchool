@@ -1,0 +1,335 @@
+{
+  "maven": {
+    "spring-boot": {
+      "source": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/maven-metadata.xml",
+      "stable_tail": [
+        "4.0.11",
+        "4.1.0",
+        "4.1.1",
+        "4.1.2",
+        "4.1.3",
+        "4.1.4",
+        "4.2.0",
+        "4.2.1"
+      ],
+      "release": "4.2.1"
+    },
+    "maven": {
+      "source": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml",
+      "stable_tail": [
+        "3.9.13",
+        "3.9.14",
+        "3.9.15",
+        "3.9.16",
+        "3.10.0",
+        "3.10.1",
+        "3.10.2",
+        "3.10.3"
+      ],
+      "release": "4.0.0-rc-7"
+    },
+    "wrapper": {
+      "source": "https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper-distribution/maven-metadata.xml",
+      "stable_tail": [
+        "3.1.1",
+        "3.2.0",
+        "3.3.0",
+        "3.3.1",
+        "3.3.2",
+        "3.3.3",
+        "3.3.4",
+        "3.4.0"
+      ],
+      "release": "3.4.0"
+    }
+  },
+  "npm": {
+    "react": {
+      "version": "19.3.1",
+      "source": "https://registry.npmjs.org/react/latest",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "scripts": null,
+      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+      "peerDependencies": null
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "source": "https://registry.npmjs.org/react-dom/latest",
+      "engines": null,
+      "scripts": {
+        "start": "node server.js"
+      },
+      "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+      "peerDependencies": {
+        "react": "^19.3.1"
+      }
+    },
+    "vite": {
+      "version": "8.4.6",
+      "source": "https://registry.npmjs.org/vite/latest",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "scripts": {
+        "dev": "premove dist && pnpm build-bundle -w",
+        "lint": "oxlint src",
+        "build": "premove dist && pnpm build-bundle && pnpm build-types",
+        "format": "oxfmt",
+        "typecheck": "tsc && tsc -p src/node && tsc -p src/client && tsc -p src/module-runner && tsc -p src/shared && tsc -p src/node/__tests_dts__ && tsc -p src/module-runner/__tests_dts__",
+        "build-types": "pnpm build-types-roll && pnpm build-types-check",
+        "build-bundle": "rolldown --config rolldown.config.ts",
+        "generate-target": "tsx scripts/generateTarget.ts",
+        "build-types-roll": "rolldown --config rolldown.dts.config.ts",
+        "build-types-check": "tsc --project tsconfig.check.json"
+      },
+      "integrity": "sha512-b1z0zEJbkB03Zew5iB1JBhEDjfukt/W8pSMyfe+nkXt6H5Etws8QMNrupnu2+sbvy8zwHmW7He47DrYXSgpdAw==",
+      "peerDependencies": {
+        "tsx": "^4.8.1",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "yaml": "^2.4.2",
+        "stylus": ">=0.54.8",
+        "terser": "^5.16.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "sugarss": "^5.0.0",
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "sass-embedded": "^1.70.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0"
+      }
+    },
+    "typescript": {
+      "version": "7.1.2",
+      "source": "https://registry.npmjs.org/typescript/latest",
+      "engines": {
+        "node": ">=16.20.0"
+      },
+      "scripts": null,
+      "integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+      "peerDependencies": null
+    },
+    "@vitejs/plugin-react": {
+      "version": "6.4.0",
+      "source": "https://registry.npmjs.org/@vitejs/plugin-react/latest",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "scripts": {
+        "dev": "tsdown --watch ./src --watch ../common",
+        "build": "tsdown",
+        "test-unit": "vitest run",
+        "prepublishOnly": "npm run build"
+      },
+      "integrity": "sha512-U2On1kEbvl6L9okr8m5FMTwYmw/FWRStnoiDDJ0LrQFX7MlwliwaauD8xlBwCRGc+GcqqNdymcKd0fdDpAnbfw==",
+      "peerDependencies": {
+        "vite": "^8.0.0",
+        "oxc-transform-react": ">=0.152.0 <0.165.0",
+        "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+        "babel-plugin-react-compiler": "^1.0.0"
+      }
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "source": "https://registry.npmjs.org/vitest/latest",
+      "engines": {
+        "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+      },
+      "scripts": {
+        "dev": "NODE_OPTIONS=\"--max-old-space-size=8192\" rollup -c --watch -m inline",
+        "build": "premove dist && rollup -c"
+      },
+      "integrity": "sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==",
+      "peerDependencies": {
+        "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+        "jsdom": "*",
+        "happy-dom": "*",
+        "@vitest/ui": "5.1.2",
+        "@types/node": "^22.0.0 || >=24.0.0",
+        "@edge-runtime/vm": "*",
+        "@opentelemetry/api": "^1.9.0",
+        "@vitest/coverage-v8": "5.1.2",
+        "@vitest/browser-preview": "5.1.2",
+        "@vitest/coverage-istanbul": "5.1.2",
+        "@vitest/browser-playwright": "5.1.2",
+        "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0"
+      }
+    },
+    "@testing-library/react": {
+      "version": "16.3.3",
+      "source": "https://registry.npmjs.org/@testing-library/react/latest",
+      "engines": {
+        "node": ">=18"
+      },
+      "scripts": {
+        "lint": "kcd-scripts lint",
+        "test": "kcd-scripts test",
+        "build": "npm-run-all --parallel build:main build:bundle:main build:bundle:pure",
+        "setup": "npm install && npm run validate -s",
+        "format": "kcd-scripts format",
+        "prebuild": "rimraf dist",
+        "validate": "kcd-scripts validate",
+        "typecheck": "tsc --project tsconfig.json",
+        "build:main": "kcd-scripts build --no-clean --no-ts-defs",
+        "install:csb": "npm install",
+        "test:update": "npm test -- --updateSnapshot --coverage",
+        "build:bundle:main": "dotenv -e .bundle.main.env kcd-scripts build -- --bundle --no-clean --no-ts-defs",
+        "build:bundle:pure": "dotenv -e .bundle.main.env -e .bundle.pure.env kcd-scripts build -- --bundle --no-clean --no-ts-defs"
+      },
+      "integrity": "sha512-Uo193NgQbPMz6lrrhtRQQFcMC6Re/ELLFbbuVL30WDlZxlpZf9/lMHTAVxPRLw1q1iu9OJmR1c2BLiENRstdBg==",
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-dom": "^18.0.0 || ^19.0.0",
+        "@types/react": "^18.0.0 || ^19.0.0",
+        "@types/react-dom": "^18.0.0 || ^19.0.0",
+        "@testing-library/dom": "^10.0.0"
+      }
+    },
+    "@testing-library/jest-dom": {
+      "version": "8.0.0",
+      "source": "https://registry.npmjs.org/@testing-library/jest-dom/latest",
+      "engines": {
+        "npm": ">=6",
+        "node": ">=22",
+        "yarn": ">=1"
+      },
+      "scripts": {
+        "lint": "kcd-scripts lint",
+        "test": "kcd-scripts test",
+        "build": "rollup -c",
+        "setup": "npm install && npm run validate -s",
+        "format": "kcd-scripts format",
+        "validate": "kcd-scripts validate && npm run test:types",
+        "test:types": "tsc -p types/__tests__/jest && tsc -p types/__tests__/jest-globals && tsc -p types/__tests__/vitest && tsc -p types/__tests__/bun",
+        "test:update": "npm test -- --updateSnapshot --coverage"
+      },
+      "integrity": "sha512-Nu45KEeFgP/ydCMipnisMblq6YHViqEFi3fKN0a40s+zdKDDD7vEPCEavS0i7i4RxmclcEIL8q2o42pu+WgNgg==",
+      "peerDependencies": {
+        "vitest": ">=5 <6",
+        "@testing-library/dom": ">=10 <11"
+      }
+    },
+    "jsdom": {
+      "version": "31.3.0",
+      "source": "https://registry.npmjs.org/jsdom/latest",
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      },
+      "scripts": {
+        "fmt": "oxfmt",
+        "lint": "eslint",
+        "test": "npm-run-all --continue-on-error test:*",
+        "bench": "node benchmark/runner.js",
+        "check": "npm run lint && npm run fmt:check",
+        "prepare": "wireit",
+        "pretest": "npm run prepare && npm run wpt:init",
+        "lint:fix": "eslint --fix",
+        "test:api": "mocha test/api/",
+        "test:wpt": "mocha test/web-platform-tests/run-wpts.js",
+        "wpt:init": "git submodule update --init --recursive",
+        "fmt:check": "oxfmt --check",
+        "wpt:reset": "rm -rf ./test/web-platform-tests/tests && npm run wpt:init",
+        "test:tuwpt": "mocha test/web-platform-tests/run-tuwpts.js",
+        "wpt:update": "git submodule update --init --recursive --remote && cd test/web-platform-tests/tests && python wpt.py manifest --path ../wpt-manifest.json",
+        "test:eslint": "mocha scripts/eslint-plugin/tests/*.mjs",
+        "bench:compare": "node benchmark/compare.js",
+        "test:tuwpt:browser": "node scripts/verify-tuwpts-in-browser.mjs",
+        "prepare:convert-idl": "wireit",
+        "test:to-port-to-wpts": "mocha test/to-port-to-wpts/ && mocha test/to-port-to-wpts/level1/ && mocha test/to-port-to-wpts/level2/",
+        "prepare:generate-css-data": "wireit",
+        "prepare:generate-dom-data": "wireit",
+        "prepare:generate-event-sets": "wireit",
+        "prepare:generate-js-globals": "wireit",
+        "prepare:generate-css-initial-values": "wireit",
+        "prepare:generate-default-stylesheet": "wireit",
+        "prepare:generate-css-style-properties": "wireit"
+      },
+      "integrity": "sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ==",
+      "peerDependencies": {
+        "@napi-rs/canvas": "^1.0.13"
+      }
+    },
+    "eslint": {
+      "version": "10.17.0",
+      "source": "https://registry.npmjs.org/eslint/latest",
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24"
+      },
+      "scripts": {
+        "fmt": "prettier --write .",
+        "lint": "node Makefile.js lint",
+        "test": "node Makefile.js test",
+        "lint:fix": "node Makefile.js lint -- fix",
+        "test:cli": "mocha",
+        "fmt:check": "prettier --check .",
+        "test:fuzz": "node Makefile.js fuzz",
+        "test:pnpm": "cd tests/pnpm && node check.js && pnpm install && pnpm exec tsc",
+        "build:site": "node Makefile.js gensite",
+        "lint:types": "attw --pack",
+        "test:types": "tsc -p tests/lib/types/tsconfig.json && npm run test:types --workspaces --if-present",
+        "lint:unused": "knip",
+        "test:emfile": "node tools/check-emfile-handling.js",
+        "build:readme": "node tools/update-readme.js",
+        "lint:docs:js": "node Makefile.js lintDocsJS",
+        "test:browser": "node Makefile.js cypress",
+        "build:webpack": "node Makefile.js webpack",
+        "test:ecosystem": "node tools/test-ecosystem/index.mjs",
+        "test:types:5.3": "npx -p typescript@5.3 -y -- tsc -p tsconfig.types-legacy.json",
+        "test:types:5.x": "npx -p typescript@5.x -y -- tsc -p tsconfig.types.json",
+        "test:types:7.x": "npx -p @typescript/native-preview@latest -y -- tsgo -p tsconfig.types.json",
+        "test:types:all": "npm run test:types && npm run test:types:5.3 && npm run test:types:5.x && npm run test:types:7.x",
+        "lint:rule-types": "node tools/update-rule-type-headers.js --check",
+        "release:publish": "node Makefile.js publishRelease",
+        "lint:fix:docs:js": "node Makefile.js lintDocsJS -- fix",
+        "test:performance": "node Makefile.js perf",
+        "build:rules-index": "node Makefile.js generateRuleIndexPage",
+        "release:generate:rc": "node Makefile.js generatePrerelease -- rc",
+        "release:generate:beta": "node Makefile.js generatePrerelease -- beta",
+        "test:ecosystem:update": "node tools/test-ecosystem/update.mjs",
+        "release:generate:alpha": "node Makefile.js generatePrerelease -- alpha",
+        "build:docs:update-links": "node tools/fetch-docs-links.js",
+        "lint:docs:rule-examples": "node Makefile.js checkRuleExamples",
+        "release:generate:latest": "node Makefile.js generateRelease -- latest",
+        "release:generate:maintenance": "node Makefile.js generateRelease -- maintenance"
+      },
+      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
+      "peerDependencies": {
+        "jiti": "*"
+      }
+    },
+    "typescript-eslint": {
+      "version": "8.77.0",
+      "source": "https://registry.npmjs.org/typescript-eslint/latest",
+      "engines": {
+        "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+      },
+      "scripts": {
+        "lint": "pnpm -w exec nx lint",
+        "test": "pnpm -w exec nx test",
+        "build": "pnpm exec nx build",
+        "clean": "rimraf dist/ coverage/",
+        "format": "pnpm -w run format",
+        "typecheck": "pnpm -w exec nx typecheck",
+        "attw-check": "pnpm -w exec nx attw-check",
+        "typecheck:tsc6": "pnpm -w exec nx typecheck:tsc6",
+        "typecheck:tsrs": "pnpm -w exec nx typecheck:tsrs"
+      },
+      "integrity": "sha512-OgpdWVYhYBTY3CTyfe6Wluttp/IMRrwh3SYrn8LUVhBxOfIK/1Jcdu000NXJnEhamyzYF8qCu20VOhXAiEXhng==",
+      "peerDependencies": {
+        "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
+        "typescript": ">=4.8.4 <6.1.0"
+      }
+    },
+    "prettier": {
+      "version": "3.10.3",
+      "source": "https://registry.npmjs.org/prettier/latest",
+      "engines": {
+        "node": ">=14"
+      },
+      "scripts": null,
+      "integrity": "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==",
+      "peerDependencies": null
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-28T16:24:34.830254+00:00",
+  "milestone": "M01",
+  "local_checks_passed": true,
+  "milestone_complete": false,
+  "toolchains": {
+    "java_release": 21,
+    "spring_boot": "4.2.1",
+    "maven": "3.9.16",
+    "maven_wrapper": "3.4.0",
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "typescript": "6.0.3",
+    "images": {
+      "maven": "maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "node": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"
+    }
+  },
+  "checks": {
+    "frontend": {
+      "command": "python -B ops/local/foundation.py frontend-check",
+      "exit_code": 0,
+      "tests": 9,
+      "format_lint_typecheck_build": "passed"
+    },
+    "maven_offline": {
+      "command": "python -B ops/local/foundation.py java-check",
+      "exit_code": 0
+    },
+    "maven_ci_command": {
+      "command": "python -B ops/local/foundation.py java-build",
+      "exit_code": 0,
+      "health_tests": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "application_class_major": 65,
+      "mockito_in_runtime": false
+    },
+    "wrapper": {
+      "bootstrap": "passed with pinned SHA-256",
+      "network_disabled_check": "passed",
+      "tested_launcher": "Linux sh, JDK 21; Windows/JDK 25 not tested"
+    },
+    "integration": {
+      "checks_passed": true,
+      "backend_health": "UP",
+      "frontend_http": 200,
+      "frontend_proxy_to_backend": "UP",
+      "actuator_env_exposed": false,
+      "public_host_ports": false,
+      "scope": "Internal-network HTTP integration; browser E2E belongs to M06",
+      "checked_at": "2026-12-28T16:22:58.527659+00:00"
+    },
+    "ci_guards": {
+      "command": "python -B -m unittest discover -s tests/ci -p 'test_*.py' -v",
+      "exit_code": 0,
+      "tests": 17
+    },
+    "application_policy": {
+      "command": "python -B tests/ci/check_application.py",
+      "exit_code": 0
+    },
+    "npm_audit": {
+      "total_known_advisories": 0,
+      "report_sha256": "aa9fc98b064be82bd0ebcaffaf4033b6376b905552ade1b1007bc32d62621279"
+    }
+  },
+  "safety": {
+    "defender": {
+      "result": "No threats found in completed custom scans",
+      "scopes": [
+        "research/m01/downloads",
+        "frontend",
+        ".cache/m2 before first project format/verify",
+        "new Google/CommonMark/Surefire/JUnit dependency namespaces before execution"
+      ]
+    },
+    "npm_install_scripts": "disabled",
+    "public_host_ports": false,
+    "isolation": "Official digest-pinned builders, non-root, read-only root filesystem, capabilities dropped, narrow source/cache mounts, no home/secrets/socket mounted",
+    "limits": "Not a guarantee of malware absence; Maven cache does not have a complete CVE attestation; npm audit is time-dependent. No Defender on GitHub CI."
+  },
+  "runtime_libraries": [
+    "BOOT-INF/lib/HdrHistogram-2.2.2.jar",
+    "BOOT-INF/lib/commons-logging-1.4.0.jar",
+    "BOOT-INF/lib/crawler-0.1.0-SNAPSHOT.jar",
+    "BOOT-INF/lib/jackson-annotations-2.21.jar",
+    "BOOT-INF/lib/jackson-core-3.1.9.jar",
+    "BOOT-INF/lib/jackson-databind-3.1.9.jar",
+    "BOOT-INF/lib/jakarta.annotation-api-3.0.0.jar",
+    "BOOT-INF/lib/jspecify-1.0.1.jar",
+    "BOOT-INF/lib/jul-to-slf4j-2.0.20.jar",
+    "BOOT-INF/lib/log4j-api-2.26.1.jar",
+    "BOOT-INF/lib/log4j-to-slf4j-2.26.1.jar",
+    "BOOT-INF/lib/logback-classic-1.6.8.jar",
+    "BOOT-INF/lib/logback-core-1.6.8.jar",
+    "BOOT-INF/lib/micrometer-commons-1.18.1.jar",
+    "BOOT-INF/lib/micrometer-core-1.18.1.jar",
+    "BOOT-INF/lib/micrometer-jakarta9-1.18.1.jar",
+    "BOOT-INF/lib/micrometer-observation-1.18.1.jar",
+    "BOOT-INF/lib/slf4j-api-2.0.20.jar",
+    "BOOT-INF/lib/snakeyaml-2.7.jar",
+    "BOOT-INF/lib/spring-aop-7.1.1.jar",
+    "BOOT-INF/lib/spring-beans-7.1.1.jar",
+    "BOOT-INF/lib/spring-boot-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-actuator-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-actuator-autoconfigure-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-autoconfigure-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-health-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-http-converter-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-jackson-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-jarmode-tools-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-micrometer-metrics-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-micrometer-observation-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-servlet-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-tomcat-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-web-server-4.2.1.jar",
+    "BOOT-INF/lib/spring-boot-webmvc-4.2.1.jar",
+    "BOOT-INF/lib/spring-context-7.1.1.jar",
+    "BOOT-INF/lib/spring-core-7.1.1.jar",
+    "BOOT-INF/lib/spring-expression-7.1.1.jar",
+    "BOOT-INF/lib/spring-web-7.1.1.jar",
+    "BOOT-INF/lib/spring-webmvc-7.1.1.jar",
+    "BOOT-INF/lib/tomcat-embed-core-11.0.30.jar",
+    "BOOT-INF/lib/tomcat-embed-el-11.0.30.jar",
+    "BOOT-INF/lib/tomcat-embed-websocket-11.0.30.jar"
+  ],
+  "artifacts": [
+    {
+      "path": "backend/target/latesteventschool-backend.jar",
+      "bytes": 22478765,
+      "sha256": "3cf7f59762ad496522a324cbae74202b5a65eda1b29f212afc25d13cfd74fb0f"
+    },
+    {
+      "path": "crawler/target/crawler-0.1.0-SNAPSHOT.jar",
+      "bytes": 2106,
+      "sha256": "590bb15510f0f3847c90a18068673ddbba44a7122c3235c6534308f60db55428"
+    },
+    {
+      "path": "frontend/dist/assets/index-CXfJe5k5.css",
+      "bytes": 1624,
+      "sha256": "7fed2d0edab25641de5a8a6cb87c7ba5454e97c8fffa871e3461ab772eaf5a36"
+    },
+    {
+      "path": "frontend/dist/assets/index-Cz5djNsH.js",
+      "bytes": 220585,
+      "sha256": "2e466cd0cc4fe28df78e08c0c12ea652d92bd41027ca6dbb0394b2f6f1666632"
+    },
+    {
+      "path": "frontend/dist/index.html",
+      "bytes": 504,
+      "sha256": "d097f10f4693f33d1f8ff1a4988ee83260b74b0662b2a79bfc5041c3394a2f48"
+    }
+  ],
+  "log_hashes": {
+    "research/m01/frontend-check.log": "b5a67a42b6fc64ecb04ff1f09781fe2a280ee701ad208cd860f9c82b940b89fc",
+    "research/m01/java-build.log": "584b7ea78d400da0afd9b183b5aa5a602cff5e2b8f1ffcdd5d7c88bbd903a4b0",
+    "research/m01/java-check.log": "6b44bb7236c194e1b682f37618d1d2b6618610e37c999caf7542e29d80cbd93b",
+    "research/m01/wrapper-check.log": "021760def30060e238f0b952e40f90e3e91b430e35624bc0657c23e59f04724d",
+    "tests/reports/ci-guard-tests.log": "9a3516cb6c153eec52a3a2df5c984a96375e1fe328a45ad362a3fa972a52fb72"
+  },
+  "github": {
+    "status": "not_run",
+    "repository_url": null,
+    "pr_url": null,
+    "run_url": null,
+    "reason": "User is creating repository; no URL/remote yet"
+  },
+  "not_implemented": [
+    "DB/schema",
+    "feed REST",
+    "Java source adapters",
+    "hourly sync/Redis",
+    "full Stitch UI/browser E2E",
+    "Telegram",
+    "deployment/CD"
+  ]
+}

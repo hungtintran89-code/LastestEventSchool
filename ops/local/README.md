@@ -1,0 +1,58 @@
+# chạy nền ứng dụng M01
+
+hai đường chạy dùng cùng phiên bản ở [toolchains.json](../toolchains.json). không cần PostgreSQL, Redis, tài khoản Facebook hoặc Telegram cho M01.
+
+## kiểm tra bằng Docker — phù hợp máy hiện tại
+
+chạy từ root, cần Docker Desktop Linux containers và Python 3.9+. helper chỉ mount module/cache cần thiết, không mount home, secret hoặc Docker socket vào container con. container chạy không phải root, có giới hạn tài nguyên và được dọn khi kết thúc; lần đầu cần mạng để tải image/dependency.
+
+```powershell
+python -B research/m01/review_npm_lock.py
+python -B ops/local/foundation.py frontend-install
+python -B ops/local/foundation.py frontend-audit
+python -B ops/local/foundation.py wrapper-bootstrap
+python -B ops/local/foundation.py wrapper-check
+python -B ops/local/foundation.py java-build
+python -B ops/local/foundation.py frontend-check
+python -B tests/integration/foundation_smoke.py
+```
+
+`frontend-install` luôn tắt lifecycle scripts. `java-build` cho phép Maven tải dependency từ Central với checksum nghiêm ngặt; `java-check` chạy `verify` **không có mạng** khi cache đã đủ. để chuẩn bị cache rồi quét trước khi chạy offline, dùng `java-resolve` và `java-tooling-resolve` (formatter/Surefire/JUnit dùng classloader riêng). `java-resolve` có thể chậm vì tải cả plugin kế thừa chưa dùng; không bắt buộc cho mọi lần build. `java-format`/`frontend-format` sửa format, các lệnh check không tự sửa nguồn. không chạy install/build mới nếu bước rà soát có phát hiện chưa xử lý.
+
+trên Windows, trước khi thực thi dependency mới, quét thư mục tooling staging, `.cache/m2` và `frontend/` bằng Windows Security/Defender, giữ nguyên chế độ bảo vệ. checksum/audit/quét không bảo đảm tuyệt đối không có mã độc; xem [ghi nhận an toàn](../../research/m01/README.md). CI Linux dùng isolation, integrity và npm audit; chưa có Defender trên CI.
+
+## phát triển trực tiếp bằng toolchain local
+
+cần JDK 21 (target bytecode 21), Node **24.24.0**, npm **11.21.3**. enforcer cho phép JDK 21–25 nhưng bản kiểm chứng M01 dùng JDK 21 trong Linux container; chưa test launcher Windows/JDK 25. `JAVA_HOME` phải trỏ JDK có `javac`; Java 8 hiện có trên PATH của máy anh không dùng được. chỉ sửa biến của terminal đang làm việc, không cần đổi cấu hình Java toàn máy. Node host 24.14.0 chưa đủ baseline; có thể dùng Docker cho kiểm tra trước khi cài phiên bản phù hợp.
+
+từ root:
+
+```powershell
+.\mvnw.cmd verify
+java -jar backend/target/latesteventschool-backend.jar --spring.profiles.active=local
+```
+
+terminal khác, tại `frontend/`:
+
+```powershell
+npm ci --ignore-scripts
+npm run dev
+```
+
+mở `http://127.0.0.1:5173`; Vite proxy `/actuator/health` về `http://127.0.0.1:8080`. backend mặc định chỉ bind loopback. script integration tự dựng network nội bộ, không mở port host. chưa dựng lệnh Docker dev mở port vì sẽ làm riêng ở M08 theo môi trường triển khai.
+
+## cấu hình và artifact
+
+- [backend/.env.example](../../backend/.env.example): bảng tham chiếu biến. Spring không tự nạp file `.env`; set biến trong terminal hoặc truyền bằng công cụ triển khai.
+- [frontend/.env.example](../../frontend/.env.example): `BACKEND_PROXY_TARGET` chỉ cho Vite dev, không phải secret được nhúng browser. không thêm token vào biến `VITE_*`.
+- `local`: bind loopback. `prod`: graceful shutdown; container cần truyền `SERVER_ADDRESS=0.0.0.0` tường minh. chưa phải cấu hình production hoàn chỉnh.
+- backend chạy: `backend/target/latesteventschool-backend.jar`; thư viện: `crawler/target/crawler-0.1.0-SNAPSHOT.jar`; FE tĩnh: `frontend/dist/`. jar crawler chưa có adapter, không chạy riêng.
+- health công khai tối thiểu: `/actuator/health`, `/actuator/health/readiness`. không expose `/actuator/env` hoặc `/actuator/beans`.
+- FE build dùng đường health cùng origin; khi deploy phải route qua Nginx tới backend ở M08. Vite dev proxy không tồn tại trong `dist/`.
+- log local ở `research/m01/*.log`; Surefire ở `backend/target/surefire-reports/`; integration ở `tests/reports/foundation-smoke.json`. CI hiện ghi log vào từng step, chưa tự phát hành artifact/deploy.
+
+## GitHub CI
+
+[Application checks](../../.github/workflows/application-checks.yml) chạy frontend format/lint/test/typecheck/build, Maven reactor/HTTP tests và proxy integration trên push `main`, PR hoặc chạy tay. [Project checks](../../.github/workflows/project-checks.yml) kiểm tra kế hoạch và tài liệu riêng. cả hai dùng runner GitHub-hosted, checkout ghim SHA, quyền đọc, không secret và không auto-merge/deploy.
+
+repo anh cung cấp: [LastestEventSchool](https://github.com/hungtintran89-code/LastestEventSchool), private, nhánh `main`. bước nghiệm thu M01 là đưa bản đã rà lên repo, tạo PR và ghi URL + kết quả workflow vào [M01-T03](../../progress/tasks/M01-T03.md). không ghi CI GitHub đã pass từ kết quả local.

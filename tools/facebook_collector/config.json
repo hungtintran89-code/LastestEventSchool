@@ -1,0 +1,26 @@
+{
+  "doc_id": "28591463417151325",
+  "posts_per_page": 5,
+  "candidate_limit": 5,
+  "collected_posts_limit": 5,
+  "reconcile_candidate_limit": 24,
+  "reconcile_max_batches": 8,
+  "batch_size": 5,
+  "max_batches": 2,
+  "max_requests_per_page": 24,
+  "min_batches_before_overlap": 2,
+  "known_overlap_batches": 2,
+  "max_permalink_fallbacks": 3,
+  "pages": [
+    {
+      "handle": "TruongDaihocSaiGon.SGU",
+      "name": "Trường Đại học Sài Gòn",
+      "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU"
+    },
+    {
+      "handle": "TuoitrekhoaCongngheThongtinSGU",
+      "name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+      "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU"
+    }
+  ]
+}

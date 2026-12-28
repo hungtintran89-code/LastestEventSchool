@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "suites": [
+    {
+      "id": "project-structure",
+      "introduced_in": "M00",
+      "location": "tests/ci",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "tests/ci/check_project.py"
+      ],
+      "mode": "ci"
+    },
+    {
+      "id": "project-guard-tests",
+      "introduced_in": "M00",
+      "location": "tests/ci",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ci",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "mode": "ci"
+    },
+    {
+      "id": "documentation",
+      "introduced_in": "M00",
+      "location": "research/documentation",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "research/documentation/validate_docs.py"
+      ],
+      "mode": "ci"
+    },
+    {
+      "id": "frontend-unit-component",
+      "introduced_in": "M01",
+      "location": "frontend/tests",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "ops/local/foundation.py",
+        "frontend-check"
+      ],
+      "mode": "ci"
+    },
+    {
+      "id": "jvm-build-and-smoke",
+      "introduced_in": "M01",
+      "location": "backend/src/test",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "ops/local/foundation.py",
+        "java-build"
+      ],
+      "mode": "ci"
+    },
+    {
+      "id": "contracts-and-db",
+      "introduced_in": "M02",
+      "location": "tests/contract",
+      "status": "planned",
+      "command": null,
+      "mode": "ci"
+    },
+    {
+      "id": "api-and-import",
+      "introduced_in": "M03",
+      "location": "tests/integration",
+      "status": "planned",
+      "command": null,
+      "mode": "ci"
+    },
+    {
+      "id": "crawler-regression",
+      "introduced_in": "M04",
+      "location": "crawler/src/test",
+      "status": "planned",
+      "command": null,
+      "mode": "ci"
+    },
+    {
+      "id": "sync-recovery-cache",
+      "introduced_in": "M05",
+      "location": "backend/src/test",
+      "status": "planned",
+      "command": null,
+      "mode": "ci"
+    },
+    {
+      "id": "frontend-api-e2e",
+      "introduced_in": "M06",
+      "location": "tests/e2e",
+      "status": "planned",
+      "command": null,
+      "mode": "ci"
+    },
+    {
+      "id": "telegram-outbox",
+      "introduced_in": "M07",
+      "location": "backend/src/test",
+      "status": "planned",
+      "command": null,
+      "mode": "ci"
+    },
+    {
+      "id": "ops-deployment",
+      "introduced_in": "M08",
+      "location": "tests/ops",
+      "status": "planned",
+      "command": null,
+      "mode": "ci"
+    },
+    {
+      "id": "live-validation",
+      "introduced_in": "M09",
+      "location": "tests/live",
+      "status": "planned",
+      "command": null,
+      "mode": "manual-authorized"
+    },
+    {
+      "id": "application-policy",
+      "introduced_in": "M01",
+      "location": "tests/ci",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "tests/ci/check_application.py"
+      ],
+      "mode": "ci"
+    },
+    {
+      "id": "foundation-http-integration",
+      "introduced_in": "M01",
+      "location": "tests/integration",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "tests/integration/foundation_smoke.py"
+      ],
+      "mode": "ci"
+    }
+  ]
+}

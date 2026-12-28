@@ -1,0 +1,11 @@
+* text=auto eol=lf
+mvnw text eol=lf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.java text eol=lf
+*.yml text eol=lf
+*.png binary
+# Preserve reviewed bytes; archive/runtime hashes are validated on Linux CI.
+docs/archive/** -text
+tools/facebook_collector/** -text
+tools/run_facebook_experiment.py -text

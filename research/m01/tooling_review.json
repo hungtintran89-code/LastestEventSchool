@@ -1,0 +1,61 @@
+{
+  "enforcer": "3.8.0",
+  "spotless": "3.12.0",
+  "google-java-format": "2.0.0",
+  "node24": {
+    "version": "v24.24.0",
+    "date": "2026-12-07",
+    "files": [
+      "aix-ppc64",
+      "headers",
+      "linux-arm64",
+      "linux-ppc64le",
+      "linux-s390x",
+      "linux-x64",
+      "linux-x64-musl",
+      "osx-arm64-tar",
+      "osx-x64-pkg",
+      "osx-x64-tar",
+      "src",
+      "win-arm64-7z",
+      "win-arm64-zip",
+      "win-x64-7z",
+      "win-x64-exe",
+      "win-x64-msi",
+      "win-x64-zip"
+    ],
+    "npm": "11.21.3",
+    "v8": "13.6.233.17",
+    "uv": "1.52.1",
+    "zlib": "1.4",
+    "openssl": "3.5.10",
+    "modules": "137",
+    "lts": "Krypton",
+    "security": true
+  },
+  "types-node": "24.19.5",
+  "maven": {
+    "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip",
+    "publication_checksum_url": "https://downloads.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.zip.sha512",
+    "publication_checksum_algorithm": "sha512",
+    "publication_checksum": "ed41650d42485cfc243fad22158caf9cbb5dc408ce7a09ddb94dd42a019de929ca43065bfa450612cf12bf78b5cafa3884b96c090de326ff590448c933454af3",
+    "sha256": "5af3b743dd8b876b5c45da33b676251e5f1687712644abb4ee519ca56e1d89ce",
+    "bytes": 9395475
+  },
+  "wrapper": {
+    "url": "https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper-distribution/3.4.0/maven-wrapper-distribution-3.4.0-only-script.zip",
+    "publication_checksum_url": "https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper-distribution/3.4.0/maven-wrapper-distribution-3.4.0-only-script.zip.sha1",
+    "publication_checksum_algorithm": "sha1",
+    "publication_checksum": "0748868e9d346f727fb9d2bfc91e9025c3b70f5e",
+    "sha256": "7c59174b446ccc922ef5ddc2056643c205536038ac2c04893cfeda2104c06ab1",
+    "bytes": 32531,
+    "entries": [
+      "mvnw.cmd",
+      "mvnwDebug.cmd",
+      "mvnw",
+      "mvnwDebug"
+    ],
+    "mvnw_sha256": "7e796a867ef60ce00ae459b7ff314e4b058a238d3524252c57e777aee0e7ffa0",
+    "mvnw.cmd_sha256": "ac9d499a7b1ac4332b947828bfd6e1b91d6c400469629161b8b0b3ad54ee3bc7"
+  }
+}

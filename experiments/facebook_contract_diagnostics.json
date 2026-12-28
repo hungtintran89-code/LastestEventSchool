@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-12-28T06:15:57.676716+00:00",
+  "page_id": "100068228343950",
+  "title": "Trường Đại học Sài Gòn | Ho Chi Minh City ",
+  "operation_mentions_in_public_html": [],
+  "variants": [
+    {
+      "variant": "current_parameters",
+      "http_status": 200,
+      "response_documents": 4,
+      "errors": [
+        {
+          "message": "A server error missing_required_variable_value occured. Check server logs for details.",
+          "severity": "WARNING"
+        }
+      ],
+      "frames": [
+        {
+          "path": null,
+          "data_keys": [
+            "node"
+          ]
+        },
+        {
+          "path": [
+            "node",
+            "timeline_list_feed_units",
+            "edges",
+            1
+          ],
+          "data_keys": [
+            "node",
+            "cursor"
+          ]
+        },
+        {
+          "path": [
+            "node",
+            "timeline_list_feed_units",
+            "edges",
+            2
+          ],
+          "data_keys": [
+            "node",
+            "cursor"
+          ]
+        },
+        {
+          "path": [
+            "node",
+            "timeline_list_feed_units"
+          ],
+          "data_keys": [
+            "page_info"
+          ]
+        }
+      ],
+      "documents_with_data": 4
+    },
+    {
+      "variant": "upstream_parameters",
+      "http_status": 200,
+      "response_documents": 4,
+      "errors": [
+        {
+          "message": "A server error missing_required_variable_value occured. Check server logs for details.",
+          "severity": "WARNING"
+        }
+      ],
+      "frames": [
+        {
+          "path": null,
+          "data_keys": [
+            "node"
+          ]
+        },
+        {
+          "path": [
+            "node",
+            "timeline_list_feed_units",
+            "edges",
+            1
+          ],
+          "data_keys": [
+            "node",
+            "cursor"
+          ]
+        },
+        {
+          "path": [
+            "node",
+            "timeline_list_feed_units",
+            "edges",
+            2
+          ],
+          "data_keys": [
+            "node",
+            "cursor"
+          ]
+        },
+        {
+          "path": [
+            "node",
+            "timeline_list_feed_units"
+          ],
+          "data_keys": [
+            "page_info"
+          ]
+        }
+      ],
+      "documents_with_data": 4
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "host": "www.facebook.com",
+      "path": "/TruongDaihocSaiGon.SGU",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "host": "web.facebook.com",
+      "path": "/TruongDaihocSaiGon.SGU",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "host": "www.facebook.com",
+      "path": "/api/graphql/",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "host": "www.facebook.com",
+      "path": "/api/graphql/",
+      "status": 200
+    }
+  ],
+  "personal_credentials_used": false
+}

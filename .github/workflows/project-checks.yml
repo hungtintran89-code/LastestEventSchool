@@ -1,0 +1,32 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  project-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout reviewed revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Test project guards
+        run: python3 -B -m unittest discover -s tests/ci -p 'test_*.py' -v
+      - name: Validate milestones and handoff
+        run: python3 -B tests/ci/check_project.py
+      - name: Validate application boundaries and CI policy
+        run: python3 -B tests/ci/check_application.py
+      - name: Validate documentation and retained evidence
+        run: python3 -B research/documentation/validate_docs.py

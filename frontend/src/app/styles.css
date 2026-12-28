@@ -1,0 +1,139 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+  background: #f0f9ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a:focus-visible {
+  outline-offset: 4px;
+}
+.page {
+  max-width: 1120px;
+  padding: 0 24px;
+  margin: auto;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid #bae6fd;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1e3a8a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #0369a1;
+  color: white;
+}
+.brand small {
+  display: block;
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+}
+.scope,
+.eyebrow {
+  color: #475569;
+  font-size: 14px;
+}
+.intro {
+  padding: 36px 0 24px;
+}
+.intro h1 {
+  margin: 4px 0;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  color: #1e3a8a;
+}
+.intro p {
+  margin: 8px 0;
+}
+.eyebrow {
+  font-weight: 600;
+}
+.panel,
+.empty {
+  border: 1px solid #bae6fd;
+  border-radius: 16px;
+  background: #fff;
+  padding: 24px;
+}
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+.panel p,
+.empty p {
+  color: #475569;
+  margin: 0;
+}
+button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid #0369a1;
+  background: #0369a1;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #075985;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.empty {
+  margin-top: 24px;
+  padding: 48px 24px;
+  text-align: center;
+}
+footer {
+  color: #475569;
+  font-size: 14px;
+  padding: 32px 0;
+}
+@media (max-width: 600px) {
+  .page {
+    padding: 0 16px;
+  }
+  .scope {
+    display: none;
+  }
+  .panel {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+}

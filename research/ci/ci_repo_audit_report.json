@@ -1,0 +1,1344 @@
+{
+  "checked_at_utc": "2026-12-28T16:29:43.256350+00:00",
+  "scope": "Immutable text-only quarantine download + static red-flag audit; never executed",
+  "repositories": [
+    {
+      "repository": "testcontainers/testcontainers-java-spring-boot-quickstart",
+      "requested_branch": "main",
+      "default_branch": "main",
+      "stars": 59,
+      "license": "MIT",
+      "pushed_at": "2023-09-06T02:57:06Z",
+      "commit": "c2fa0b2287a97026e153c9d9ee3aab5b7e96ba02",
+      "commit_url": "https://github.com/testcontainers/testcontainers-java-spring-boot-quickstart/commit/c2fa0b2287a97026e153c9d9ee3aab5b7e96ba02",
+      "archive_sha256": "4230c52237eea2334499a2292446cda8c20508157215fab7c7b1a08e4d7a1093",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\ci\\quarantine\\testcontainers__testcontainers-java-spring-boot-quickstart\\c2fa0b2287a97026e153c9d9ee3aab5b7e96ba02",
+      "total_files": 46,
+      "extracted_text_files": 44,
+      "binary_files": [
+        {
+          "path": ".mvn/wrapper/maven-wrapper.jar",
+          "bytes": 58727,
+          "sha256": "46b0acdfe3da08b3f40d25bd135858b6014ee62b92883768995c946a3b446bd6"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.jar",
+          "bytes": 61608,
+          "sha256": "91941f522fbfd4431cf57e445fc3d5200c85f957bda2de5251353cf11174f4b5"
+        }
+      ],
+      "non_text_files": [],
+      "bidi_hits": [],
+      "high_risk_hits": [],
+      "workflow_hits": [],
+      "obfuscated_hits": [],
+      "npm_lifecycle_hits": [],
+      "domain_count": 26,
+      "domains": [
+        "backbonejs.org",
+        "blindsignals.com",
+        "bugs.jquery.com",
+        "bugs.webkit.org",
+        "bugzilla.mozilla.org",
+        "dev.w3.org",
+        "developer.apple.com",
+        "developer.mozilla.org",
+        "diveintohtml5.info",
+        "docs.python.org",
+        "en.wikipedia.org",
+        "get.testcontainers.cloud",
+        "github.com",
+        "host.testcontainers.internal",
+        "jquery.com",
+        "jquery.org",
+        "jsperf.com",
+        "localhost",
+        "maven.apache.org",
+        "msdn.microsoft.com",
+        "repo.maven.apache.org",
+        "sizzlejs.com",
+        "underscorejs.org",
+        "wiki.ecmascript.org",
+        "www.apache.org",
+        "www.w3.org"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "actions/starter-workflows",
+      "requested_branch": "main",
+      "default_branch": "main",
+      "stars": 12386,
+      "license": "NOASSERTION",
+      "pushed_at": "2026-08-03T14:06:59Z",
+      "commit": "e3c451d60f119b71caebf13c98ac45da6e15b4b7",
+      "commit_url": "https://github.com/actions/starter-workflows/commit/e3c451d60f119b71caebf13c98ac45da6e15b4b7",
+      "archive_sha256": "3aa6514b43ad0a34ef35d3aaefe0607a2e96cc28683ca6e663bf543b297df711",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\ci\\quarantine\\actions__starter-workflows\\e3c451d60f119b71caebf13c98ac45da6e15b4b7",
+      "total_files": 505,
+      "extracted_text_files": 382,
+      "binary_files": [],
+      "non_text_files": [],
+      "bidi_hits": [],
+      "high_risk_hits": [
+        {
+          "path": "deployments/alibabacloud.yml",
+          "line": 116,
+          "match": "curl -s \"https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh\"  | bash",
+          "excerpt": "curl -s \"https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh\"  | bash /dev/stdin 3.8.6"
+        },
+        {
+          "path": "deployments/ibm.yml",
+          "line": 40,
+          "match": "curl -fsSL https://clis.cloud.ibm.com/install/linux | sh",
+          "excerpt": "curl -fsSL https://clis.cloud.ibm.com/install/linux | sh"
+        },
+        {
+          "path": "pages/mdbook.yml",
+          "line": 37,
+          "match": "curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf -y | sh",
+          "excerpt": "curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf -y | sh"
+        },
+        {
+          "path": "script/sync-ghes/exec.ts",
+          "line": 1,
+          "match": "child_process",
+          "excerpt": "import { spawn } from \"child_process\";"
+        }
+      ],
+      "workflow_hits": [
+        {
+          "path": ".github/workflows/auto-assign.yml",
+          "line": 3,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": ".github/workflows/labeler-triage.yml",
+          "line": 8,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "automation/greetings.yml",
+          "line": 3,
+          "match": "pull_request_target",
+          "excerpt": "on: [pull_request_target, issues]"
+        },
+        {
+          "path": "automation/label.yml",
+          "line": 9,
+          "match": "pull_request_target",
+          "excerpt": "on: [pull_request_target]"
+        },
+        {
+          "path": "code-scanning/crda.yml",
+          "line": 65,
+          "match": "pull_request_target",
+          "excerpt": "# pull_request_target is used to securely share secret to the PR's workflow run."
+        },
+        {
+          "path": "code-scanning/crda.yml",
+          "line": 66,
+          "match": "pull_request_target",
+          "excerpt": "# For more info visit: https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#pull_request_target"
+        },
+        {
+          "path": "code-scanning/crda.yml",
+          "line": 67,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "code-scanning/ossar.yml",
+          "line": 41,
+          "match": "self-hosted",
+          "excerpt": "# For self-hosted runners, ensure dotnet version 3.1.201 or later is installed by including this action:"
+        },
+        {
+          "path": "code-scanning/rubocop.yml",
+          "line": 28,
+          "match": "self-hosted",
+          "excerpt": "# If running on a self-hosted runner, check it meets the requirements"
+        },
+        {
+          "path": "code-scanning/rubocop.yml",
+          "line": 29,
+          "match": "self-hosted",
+          "excerpt": "# listed at https://github.com/ruby/setup-ruby#using-self-hosted-runners"
+        },
+        {
+          "path": "deployments/alibabacloud.yml",
+          "line": 116,
+          "match": "curl -s \"https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh\"  | bash",
+          "excerpt": "curl -s \"https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh\"  | bash /dev/stdin 3.8.6"
+        },
+        {
+          "path": "deployments/ibm.yml",
+          "line": 40,
+          "match": "curl -fsSL https://clis.cloud.ibm.com/install/linux | sh",
+          "excerpt": "curl -fsSL https://clis.cloud.ibm.com/install/linux | sh"
+        },
+        {
+          "path": "pages/mdbook.yml",
+          "line": 37,
+          "match": "curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf -y | sh",
+          "excerpt": "curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf -y | sh"
+        }
+      ],
+      "obfuscated_hits": [],
+      "npm_lifecycle_hits": [],
+      "domain_count": 101,
+      "domains": [
+        "42crunch.com",
+        "aka.ms",
+        "ams.fortify.com",
+        "app.mayhem.security",
+        "app.soos.io",
+        "app.soos.io.",
+        "app.stackhawk.com.",
+        "ast.checkmarx.net",
+        "aws.amazon.com",
+        "bit.ly",
+        "brokencrystals.com",
+        "checkmarx.com",
+        "cli.github.com",
+        "clis.cloud.ibm.com",
+        "cloud.apisec.ai",
+        "cloud.google.com",
+        "cmake.org",
+        "community.sonarsource.com",
+        "debricked.com",
+        "developer.apple.com",
+        "developer.github.com",
+        "docs.42crunch.com",
+        "docs.astro.build",
+        "docs.bearer.com",
+        "docs.datadoghq.com",
+        "docs.github.com",
+        "docs.gradle.org",
+        "docs.jfrog-applications.jfrog.io",
+        "docs.jscrambler.com",
+        "docs.microsoft.com",
+        "docs.neuralegion.com",
+        "docs.snyk.io",
+        "docs.sonarcloud.io",
+        "docs.sonarqube.org",
+        "docs.stackhawk.com",
+        "docs.sysdig.com",
+        "downloads.veracode.com",
+        "dub.pm",
+        "eslint.org",
+        "eu1.app.sysdig.com",
+        "getcomposer.org",
+        "gh.io",
+        "ghcr.io",
+        "git.io",
+        "github.com",
+        "github.community",
+        "go.microsoft.com",
+        "google.github.io",
+        "help.github.com",
+        "hub.datree.io",
+        "info.nowsecure.com",
+        "kb.neuralegion.com",
+        "learn.microsoft.com",
+        "lintr.r-lib.org",
+        "localhost",
+        "netbanking.apisec.ai",
+        "nexploit.app",
+        "nextjs.org",
+        "nodejs.org",
+        "nuxtjs.org",
+        "octopus.com",
+        "osv.dev",
+        "phpmd.org",
+        "platform.42crunch.com",
+        "portal.debricked.com",
+        "puppet.com",
+        "pypi.org",
+        "pyre-check.org",
+        "raw.githubusercontent.com",
+        "registry.npmjs.org",
+        "releases.jfrog.io",
+        "rubygems.pkg.github.com",
+        "rust-lang.github.io",
+        "secure.sysdig.com",
+        "semgrep.dev",
+        "sh.rustup.rs",
+        "slsa.dev",
+        "snyk.io",
+        "sobelow.io",
+        "sonarcloud.io",
+        "soos.io",
+        "stackhawk.com",
+        "support.42crunch.com.",
+        "support.google.com",
+        "us-east-2.console.aws.amazon.com",
+        "us2.app.sysdig.com",
+        "vulnerable-bank.com",
+        "web.cloudrail.app",
+        "www.alibabacloud.com",
+        "www.apisec.ai",
+        "www.appknox.com",
+        "www.example.com",
+        "www.gatsbyjs.com",
+        "www.neuralegion.com",
+        "www.nowsecure.com",
+        "www.openshift.com",
+        "www.terraform.io",
+        "www.xanitizer.com",
+        "www.youtube.com",
+        "www.zimperium.com",
+        "your-octopus-url"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "rhysd/actionlint",
+      "requested_branch": "main",
+      "default_branch": "main",
+      "stars": 4513,
+      "license": "MIT",
+      "pushed_at": "2026-07-16T06:05:57Z",
+      "commit": "011a6d15e749bb3f2d771eed9c7aa0e7e3e10ee7",
+      "commit_url": "https://github.com/rhysd/actionlint/commit/011a6d15e749bb3f2d771eed9c7aa0e7e3e10ee7",
+      "archive_sha256": "5e8cdc6fb49cbc02dfac4b75354cfeb123f3fccf0b090286d18664860186dfbd",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\ci\\quarantine\\rhysd__actionlint\\011a6d15e749bb3f2d771eed9c7aa0e7e3e10ee7",
+      "total_files": 850,
+      "extracted_text_files": 849,
+      "binary_files": [
+        {
+          "path": "testdata/realworld/dataset.zip",
+          "bytes": 1439263,
+          "sha256": "1163bcf6b5a96f5d4afc4de8f17bcd4cea5efb7d74db3a1e7c3ecdb6960a7417"
+        }
+      ],
+      "non_text_files": [],
+      "bidi_hits": [],
+      "high_risk_hits": [],
+      "workflow_hits": [
+        {
+          "path": "testdata/config/broken.yml",
+          "line": 1,
+          "match": "self-hosted",
+          "excerpt": "self-hosted-runner: 42"
+        },
+        {
+          "path": "testdata/config/ok.yml",
+          "line": 1,
+          "match": "self-hosted",
+          "excerpt": "self-hosted-runner:"
+        },
+        {
+          "path": "testdata/config/projects/err/.github/actionlint.yaml",
+          "line": 1,
+          "match": "self-hosted",
+          "excerpt": "self-hosted-runner: 42"
+        },
+        {
+          "path": "testdata/config/projects/ok/.github/actionlint.yaml",
+          "line": 1,
+          "match": "self-hosted",
+          "excerpt": "self-hosted-runner:"
+        },
+        {
+          "path": "testdata/config/projects/yml/.github/actionlint.yml",
+          "line": 1,
+          "match": "self-hosted",
+          "excerpt": "self-hosted-runner:"
+        },
+        {
+          "path": "testdata/err/exclusive_webhook_filters.yaml",
+          "line": 17,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "testdata/examples/runner_label_check.yaml",
+          "line": 11,
+          "match": "self-hosted",
+          "excerpt": "# OK: Preset labels for self-hosted runner"
+        },
+        {
+          "path": "testdata/examples/runner_label_check.yaml",
+          "line": 12,
+          "match": "self-hosted",
+          "excerpt": "- [self-hosted, linux, x64]"
+        },
+        {
+          "path": "testdata/examples/runner_label_check.yaml",
+          "line": 13,
+          "match": "self-hosted",
+          "excerpt": "# OK: Single preset label for self-hosted runner"
+        },
+        {
+          "path": "testdata/ok/anchors.yaml",
+          "line": 10,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target: *filters"
+        },
+        {
+          "path": "testdata/ok/filters_for_specific_events.yaml",
+          "line": 11,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "testdata/ok/filters_ignore_for_specific_events.yaml",
+          "line": 11,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "testdata/ok/issue-164.yaml",
+          "line": 11,
+          "match": "self-hosted",
+          "excerpt": "host-labels: [\"self-hosted\", \"macOS\", \"X64\"]"
+        },
+        {
+          "path": "testdata/ok/issue-164.yaml",
+          "line": 13,
+          "match": "self-hosted",
+          "excerpt": "host-labels: [\"self-hosted\", \"linux\"]"
+        },
+        {
+          "path": "testdata/ok/issue-280_runs_on.yaml",
+          "line": 23,
+          "match": "self-hosted",
+          "excerpt": "labels: [x64, self-hosted]"
+        },
+        {
+          "path": "testdata/ok/issue-280_runs_on.yaml",
+          "line": 29,
+          "match": "self-hosted",
+          "excerpt": "labels: [x64, self-hosted]"
+        },
+        {
+          "path": "testdata/ok/issue-412_runner_environment_prop.yaml",
+          "line": 7,
+          "match": "self-hosted",
+          "excerpt": "- run: echo 'self-hosted runner'"
+        },
+        {
+          "path": "testdata/ok/issue-412_runner_environment_prop.yaml",
+          "line": 8,
+          "match": "self-hosted",
+          "excerpt": "if: ${{ runner.environment == 'self-hosted' }}"
+        },
+        {
+          "path": "testdata/ok/matrix_in_array_at_runs_on.yaml",
+          "line": 8,
+          "match": "self-hosted",
+          "excerpt": "runs-on: [\"self-hosted\", \"${{ matrix.host }}\"]"
+        },
+        {
+          "path": "testdata/projects/user_defined_runner_label/actionlint.yaml",
+          "line": 1,
+          "match": "self-hosted",
+          "excerpt": "self-hosted-runner:"
+        }
+      ],
+      "obfuscated_hits": [],
+      "npm_lifecycle_hits": [],
+      "domain_count": 22,
+      "domains": [
+        "docs.codecov.com",
+        "docs.github.com",
+        "eslint.org",
+        "example.com",
+        "feross.org",
+        "gist.github.com",
+        "github.blog",
+        "github.com",
+        "github.community",
+        "golang.org",
+        "inzkyk.xyz",
+        "localhost",
+        "opencollective.com",
+        "paulmillr.com",
+        "pipx.pypa.io",
+        "pkg.go.dev",
+        "raw.githubusercontent.com",
+        "registry.npmjs.org",
+        "rhysd.github.io",
+        "securitylab.github.com",
+        "tidelift.com",
+        "www.patreon.com"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "zizmorcore/zizmor",
+      "requested_branch": "main",
+      "default_branch": "main",
+      "stars": 7399,
+      "license": "MIT",
+      "pushed_at": "2026-12-28T13:35:33Z",
+      "commit": "20a726c7e15a11ca82e2503fd6c1e65611f0c884",
+      "commit_url": "https://github.com/zizmorcore/zizmor/commit/20a726c7e15a11ca82e2503fd6c1e65611f0c884",
+      "archive_sha256": "83d95e3e6219caa43ebec888b6405cdd307eb0c23cdf3303c0e69661ddc21acd",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\ci\\quarantine\\zizmorcore__zizmor\\20a726c7e15a11ca82e2503fd6c1e65611f0c884",
+      "total_files": 715,
+      "extracted_text_files": 713,
+      "binary_files": [],
+      "non_text_files": [],
+      "bidi_hits": [],
+      "high_risk_hits": [],
+      "workflow_hits": [
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/homebrew-core-automerge-triggers.yml",
+          "line": 33,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/homebrew-core-automerge-triggers.yml",
+          "line": 43,
+          "match": "pull_request_target",
+          "excerpt": "(github.event_name == 'pull_request_target' &&"
+        },
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/pwn-requests.yml",
+          "line": 7,
+          "match": "pull_request_target",
+          "excerpt": "on: pull_request_target"
+        },
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/pyca-cryptography-ci.yml",
+          "line": 174,
+          "match": "self-hosted",
+          "excerpt": "- {IMAGE: \"ubuntu-jammy:aarch64\", NOXSESSION: \"tests\", RUNNER: [self-hosted, Linux, ARM64]}"
+        },
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/pyca-cryptography-ci.yml",
+          "line": 175,
+          "match": "self-hosted",
+          "excerpt": "- {IMAGE: \"alpine:aarch64\", NOXSESSION: \"tests\", RUNNER: [self-hosted, Linux, ARM64]}"
+        },
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/pyca-cryptography-ci.yml",
+          "line": 230,
+          "match": "self-hosted",
+          "excerpt": "- {OS: [self-hosted, macos, ARM64, tart], ARCH: 'arm64'}"
+        },
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/pyca-cryptography-ci.yml",
+          "line": 237,
+          "match": "self-hosted",
+          "excerpt": "RUNNER: {OS: [self-hosted, macos, ARM64, tart], ARCH: 'arm64'}"
+        },
+        {
+          "path": "crates/github-actions-models/tests/sample-workflows/zizmor-issue-650.yml",
+          "line": 12,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/anchors/trigger-block-alias.yml",
+          "line": 7,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target: *trigger"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/anchors/trigger-paths-anchor.yml",
+          "line": 3,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/bot-conditions.yml",
+          "line": 1,
+          "match": "pull_request_target",
+          "excerpt": "on: pull_request_target"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/cache-poisoning/dangerous-trigger-write-cache-job.yml",
+          "line": 1,
+          "match": "pull_request_target",
+          "excerpt": "on: pull_request_target # zizmor: ignore[dangerous-triggers]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/cache-poisoning/dangerous-trigger-write-cache.yml",
+          "line": 1,
+          "match": "pull_request_target",
+          "excerpt": "on: pull_request_target # zizmor: ignore[dangerous-triggers]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/dangerous-triggers/actions-labeler.yml",
+          "line": 5,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/dangerous-triggers/dangerous-bare.yml",
+          "line": 1,
+          "match": "pull_request_target",
+          "excerpt": "on: pull_request_target"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/dangerous-triggers/dangerous-block-list.yml",
+          "line": 3,
+          "match": "pull_request_target",
+          "excerpt": "- pull_request_target"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/dangerous-triggers/dangerous-flow-list.yml",
+          "line": 1,
+          "match": "pull_request_target",
+          "excerpt": "on: [push, pull_request_target, workflow_call]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/e2e-menagerie/.github/workflows/ignored.yaml",
+          "line": 4,
+          "match": "pull_request_target",
+          "excerpt": "on: pull_request_target"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/github-env/github-path.yml",
+          "line": 2,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target: # zizmor: ignore[dangerous-triggers]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/github-env/issue-2200-repro.yml",
+          "line": 8,
+          "match": "pull_request_target",
+          "excerpt": "on: pull_request_target # zizmor: ignore[dangerous-triggers]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/github-env/issue-397-repro.yml",
+          "line": 2,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target: # zizmor: ignore[dangerous-triggers]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/github_env.yml",
+          "line": 2,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target: # zizmor: ignore[dangerous-triggers]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 2,
+          "match": "self-hosted",
+          "excerpt": "# https://github.com/woodruffw/gha-hazmat/blob/main/.github/workflows/self-hosted.yml"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 6,
+          "match": "self-hosted",
+          "excerpt": "name: self-hosted"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 15,
+          "match": "self-hosted",
+          "excerpt": "# OK: decommissioned gh runners are not self-hosted"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 26,
+          "match": "self-hosted",
+          "excerpt": "runs-on: [self-hosted, my-ubuntu-box]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 29,
+          "match": "self-hosted",
+          "excerpt": "- run: echo \"hello from a self-hosted runner\""
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 31,
+          "match": "self-hosted",
+          "excerpt": "# NOT OK: self-hosted runner label was included through config"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 32,
+          "match": "self-hosted",
+          "excerpt": "well-known-self-hosted-runner:"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 33,
+          "match": "self-hosted",
+          "excerpt": "name: well-known-self-hosted-runner"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 41,
+          "match": "self-hosted",
+          "excerpt": "name: well-known-self-hosted-runner"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted.yml",
+          "line": 59,
+          "match": "self-hosted",
+          "excerpt": "runs-on: ${{ github.repository_owner == 'my-org' && fromJSON('[\"self-hosted\",\"my-linux\"]') || 'ubuntu-26.04' }}"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/configs/allow-all.yml",
+          "line": 2,
+          "match": "self-hosted",
+          "excerpt": "self-hosted-runner:"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-dimension.yml",
+          "line": 4,
+          "match": "self-hosted",
+          "excerpt": "name: self-hosted-matrix-dimension"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-dimension.yml",
+          "line": 19,
+          "match": "self-hosted",
+          "excerpt": "os: [self-hosted, ubuntu-latest]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-dimension.yml",
+          "line": 21,
+          "match": "self-hosted",
+          "excerpt": "- run: echo \\\"hello from a self-hosted runner\\\""
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-exclusion.yml",
+          "line": 2,
+          "match": "self-hosted",
+          "excerpt": "# https://github.com/woodruffw/gha-hazmat/blob/main/.github/workflows/self-hosted.yml"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-exclusion.yml",
+          "line": 6,
+          "match": "self-hosted",
+          "excerpt": "name: self-hosted-matrix-exclusion"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-exclusion.yml",
+          "line": 21,
+          "match": "self-hosted",
+          "excerpt": "os: [self-hosted, macOS-latest, ubuntu-latest]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-exclusion.yml",
+          "line": 23,
+          "match": "self-hosted",
+          "excerpt": "- os: self-hosted # Wont trigger a finding"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-inclusion.yml",
+          "line": 4,
+          "match": "self-hosted",
+          "excerpt": "name: self-hosted-matrix-inclusion"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-inclusion.yml",
+          "line": 21,
+          "match": "self-hosted",
+          "excerpt": "- os: self-hosted"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-matrix-inclusion.yml",
+          "line": 23,
+          "match": "self-hosted",
+          "excerpt": "- run: echo \\\"hello from a self-hosted runner\\\""
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-providers.yml",
+          "line": 4,
+          "match": "self-hosted",
+          "excerpt": "name: self-hosted-providers"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-runner-group.yml",
+          "line": 4,
+          "match": "self-hosted",
+          "excerpt": "name: self-hosted-runner-group"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-runner-group.yml",
+          "line": 19,
+          "match": "self-hosted",
+          "excerpt": "- run: echo \\\"hello from a self-hosted runner\\\""
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-runner-label.yml",
+          "line": 4,
+          "match": "self-hosted",
+          "excerpt": "name: self-hosted-runner-label"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-runner-label.yml",
+          "line": 15,
+          "match": "self-hosted",
+          "excerpt": "runs-on: [self-hosted, linux, arm64]"
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/self-hosted/self-hosted-runner-label.yml",
+          "line": 18,
+          "match": "self-hosted",
+          "excerpt": "- run: echo \\\"hello from a self-hosted runner\\\""
+        },
+        {
+          "path": "crates/zizmor/tests/integration/test-data/several-vulnerabilities.yml",
+          "line": 3,
+          "match": "pull_request_target",
+          "excerpt": "pull_request_target:"
+        }
+      ],
+      "obfuscated_hits": [],
+      "npm_lifecycle_hits": [],
+      "domain_count": 78,
+      "domains": [
+        "...",
+        "api.",
+        "api.example.com",
+        "api.github.com",
+        "api.nuget.org",
+        "api.something.ghe.com",
+        "apt.llvm.org",
+        "apt.postgresql.org",
+        "astral.sh",
+        "avatars.githubusercontent.com",
+        "bsky.app",
+        "chango.readthedocs.io",
+        "containers.dev",
+        "crates.io",
+        "crontab.guru",
+        "developer.github.com",
+        "discord.com",
+        "docs.docker.com",
+        "docs.github.com",
+        "docs.oasis-open.org",
+        "docs.pypi.org",
+        "docs.zizmor.sh",
+        "downloads.kitenet.net",
+        "en.wikipedia.org",
+        "example",
+        "example.com",
+        "get.helm.sh",
+        "gh.io",
+        "ghcr.io",
+        "git-annex.branchable.com",
+        "git-scm.com",
+        "github.blog",
+        "github.com",
+        "github.community",
+        "gitlab.com",
+        "grafana.com",
+        "help.github.com",
+        "hub.docker.com",
+        "infosec.exchange",
+        "jqlang.github.io",
+        "json-schema.org",
+        "json.schemastore.org",
+        "keybase.io",
+        "kind.sigs.k8s.io",
+        "kusari.dev",
+        "labs.boostsecurity.io",
+        "media.defense.gov",
+        "notgithub.com",
+        "npm.example.com",
+        "pkgs.dev.azure.com",
+        "pre-commit.ci",
+        "pre-commit.com",
+        "prek.j178.dev",
+        "prospex.ch",
+        "pubs.opengroup.org",
+        "pypi.org",
+        "raw.githubusercontent.com",
+        "registry.npmjs.org",
+        "rubygems.org",
+        "sample.jfrog.io",
+        "securitylab.github.com",
+        "selfhosted.example.com",
+        "semver.org",
+        "stackoverflow.com",
+        "test.pypi.org",
+        "token.actions.githubusercontent.com",
+        "tracebit.com",
+        "trailofbits.com",
+        "upload.pypi.org",
+        "uploader.codecov.io",
+        "www.apache.org",
+        "www.chainguard.dev",
+        "www.glueckkanja.com",
+        "www.gresearch.co.uk",
+        "www.kernel.org",
+        "www.nuget.org",
+        "www.postgresql.org",
+        "www.schemastore.org"
+      ],
+      "executed": false
+    },
+    {
+      "repository": "gitleaks/gitleaks",
+      "requested_branch": "master",
+      "default_branch": "master",
+      "stars": 32212,
+      "license": "MIT",
+      "pushed_at": "2026-12-09T04:11:55Z",
+      "commit": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+      "commit_url": "https://github.com/gitleaks/gitleaks/commit/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+      "archive_sha256": "b141407c12c6dd1568f4104171c24cad45c7e6bd892e399f23383183174e127f",
+      "snapshot_path": "C:\\TaiLieuHoc\\Project\\LatestEventSchool\\research\\ci\\quarantine\\gitleaks__gitleaks\\5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+      "total_files": 453,
+      "extracted_text_files": 385,
+      "binary_files": [
+        {
+          "path": "testdata/archives/files.7z",
+          "bytes": 559,
+          "sha256": "12b24deb9671676775a0f54ed23e1031344729a9f810722e444a4600e3f64b8e"
+        },
+        {
+          "path": "testdata/archives/files.tar",
+          "bytes": 10240,
+          "sha256": "c0bb06d452191ea913a75bafc7733b4629fd654689a2aea2babae35e81653f74"
+        },
+        {
+          "path": "testdata/archives/files.zip",
+          "bytes": 1315,
+          "sha256": "bc48e0f379f22471d506c22b1d388ad3fff394f025c8c336fb873f6c334879af"
+        },
+        {
+          "path": "testdata/archives/files/main.go.gz",
+          "bytes": 209,
+          "sha256": "1916d028b96a3e3ee097fc8b1c40a9de7bc7aba752074916ffc94b9f2ca2fa5b"
+        },
+        {
+          "path": "testdata/archives/nested.tar.gz",
+          "bytes": 3675,
+          "sha256": "2411e66a569df59ea1a674a71432a292461a7ea0b35ea0f310b86127a1f70ecc"
+        }
+      ],
+      "non_text_files": [
+        {
+          "path": "testdata/archives/files.tar.xz",
+          "bytes": 572,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/archives/files.tar.zst",
+          "bytes": 501,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/archives/files/main.go.xz",
+          "bytes": 264,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/archives/files/main.go.zst",
+          "bytes": 201,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/archives/dotGit/index",
+          "bytes": 297,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/archives/dotGit/objects/info/commit-graph",
+          "bytes": 1472,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/archives/dotGit/objects/pack/pack-9d774732f0e985d717a26e126e6574d089375b0d.idx",
+          "bytes": 1576,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/archives/dotGit/objects/pack/pack-9d774732f0e985d717a26e126e6574d089375b0d.pack",
+          "bytes": 7889,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/archives/dotGit/objects/pack/pack-9d774732f0e985d717a26e126e6574d089375b0d.rev",
+          "bytes": 124,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/archives/main.go.zst",
+          "bytes": 201,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/index",
+          "bytes": 493,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/02/d85657604c34e7b7fbb324a0c6c8b13c2c3760",
+          "bytes": 143,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/15/2888a42422b2ff5868b8d003d626120a9cb738",
+          "bytes": 86,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/2e/1db472eeba53f06c4026ae4566ea022e36598e",
+          "bytes": 618,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/32/bfaec6697c1a693f71b183d3389ad2547bbb3c",
+          "bytes": 155,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/49/1504d5a31946ce75e22554cc34203d8e5ff3ca",
+          "bytes": 175,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/4f/77f1b3cc39d4b17e4cf4ba0a38f5daed9875b4",
+          "bytes": 173,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/53/cd7a3c6eb4937f413e3c25e4a9f39289afa69e",
+          "bytes": 176,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/5c/547e4215d9594c3935bdfefdf4f500016a4112",
+          "bytes": 51,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/78/9ba677976d5db481de55c799d67acbf8e3f16a",
+          "bytes": 51,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/8d/c20a62e189d3446cfb6ec328dbd379d64feb20",
+          "bytes": 82,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/90/6335481df9a4b48906c90318b4fac76b67fe73",
+          "bytes": 170,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/98/1ab8417104c91bb9a4657f5d436c760c0aff50",
+          "bytes": 65,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/9a/932e37eaa9fb64b09e47e5e859c9b2c8cb47ad",
+          "bytes": 196,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/a1/22b33c6bad3ee54724f52f2caad385ab1982ab",
+          "bytes": 163,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/a5/caae6d742e49a33982f1fdc608ce861ea59be5",
+          "bytes": 134,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/a9/aa0c942dcef669a94f207a77426106b25efd1a",
+          "bytes": 143,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/ac/bef43fdb053ec01e8e16697536d47853460cbc",
+          "bytes": 202,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/bc/f47ef84f29bb7ed6e653d61fccd30d0ecce886",
+          "bytes": 116,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/ca/da78a9bf157ec05573f19e682d211f811c2e2d",
+          "bytes": 178,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/d8/32479114dc6be7207edc7c37ce91dd11b93161",
+          "bytes": 80,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/da/2622b4d97e32c5801511244b809144b6b3ea78",
+          "bytes": 51,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/da/eb160a13200a3422e73296a6892784a113e0d6",
+          "bytes": 155,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/df/7eaa59fc89b3e7258167605db2e582f1a78e6f",
+          "bytes": 99,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/e5/c0849a65c586eab87dcfc31fec74f0fd7c62cb",
+          "bytes": 143,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/f1/b58b97808f8e744f6a23c693859df5b5968901",
+          "bytes": 176,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/fa/468655086f149d41a8e7db14ed054bebec7687",
+          "bytes": 116,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/pack/pack-2cdc2976b84768d0829c75cc8d8fc4d849be62cd.idx",
+          "bytes": 1324,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/small/dotGit/objects/pack/pack-2cdc2976b84768d0829c75cc8d8fc4d849be62cd.pack",
+          "bytes": 2116,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/index",
+          "bytes": 359,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/02/d85657604c34e7b7fbb324a0c6c8b13c2c3760",
+          "bytes": 143,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/15/2888a42422b2ff5868b8d003d626120a9cb738",
+          "bytes": 86,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/2e/1db472eeba53f06c4026ae4566ea022e36598e",
+          "bytes": 618,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/46/18d7e4512b6b0b1dab85cf846d9f43474ec8be",
+          "bytes": 44,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/49/1504d5a31946ce75e22554cc34203d8e5ff3ca",
+          "bytes": 175,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/5c/547e4215d9594c3935bdfefdf4f500016a4112",
+          "bytes": 51,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/65/83d6db4a57bbeda62d50fc91649036d499418d",
+          "bytes": 116,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/66/bc70d0c0bfbb6468b3f90c3f1e9f2ddba02b43",
+          "bytes": 155,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/78/9ba677976d5db481de55c799d67acbf8e3f16a",
+          "bytes": 51,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/90/6335481df9a4b48906c90318b4fac76b67fe73",
+          "bytes": 170,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/9a/932e37eaa9fb64b09e47e5e859c9b2c8cb47ad",
+          "bytes": 196,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/a1/22b33c6bad3ee54724f52f2caad385ab1982ab",
+          "bytes": 163,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/a5/caae6d742e49a33982f1fdc608ce861ea59be5",
+          "bytes": 134,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/a9/aa0c942dcef669a94f207a77426106b25efd1a",
+          "bytes": 143,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/b1/6d768dd595a59f947abe087901183d219d7e54",
+          "bytes": 182,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/bc/f47ef84f29bb7ed6e653d61fccd30d0ecce886",
+          "bytes": 116,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/bf/3f24164d7256b4021575cbdb2f97b98e6f057e",
+          "bytes": 175,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/d8/32479114dc6be7207edc7c37ce91dd11b93161",
+          "bytes": 80,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/da/2622b4d97e32c5801511244b809144b6b3ea78",
+          "bytes": 51,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/e5/c0849a65c586eab87dcfc31fec74f0fd7c62cb",
+          "bytes": 143,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/f1/b58b97808f8e744f6a23c693859df5b5968901",
+          "bytes": 176,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/pack/pack-2cdc2976b84768d0829c75cc8d8fc4d849be62cd.idx",
+          "bytes": 1324,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/staged/dotGit/objects/pack/pack-2cdc2976b84768d0829c75cc8d8fc4d849be62cd.pack",
+          "bytes": 2116,
+          "reason": "non_utf8_skipped"
+        },
+        {
+          "path": "testdata/repos/symlinks/file_symlink/symlinked_id_ed25519",
+          "reason": "symlink_skipped"
+        }
+      ],
+      "bidi_hits": [],
+      "high_risk_hits": [
+        {
+          "path": "scripts/pre-commit.py",
+          "line": 17,
+          "match": "os.system(",
+          "excerpt": "exitCode = os.WEXITSTATUS(os.system('gitleaks protect -v --staged'))"
+        }
+      ],
+      "workflow_hits": [],
+      "obfuscated_hits": [],
+      "npm_lifecycle_hits": [],
+      "domain_count": 90,
+      "domains": [
+        "127.0.0.1",
+        "1passwordstatic.com",
+        "322137",
+        "accounts.spotify.com",
+        "admin",
+        "api-qa.example.com",
+        "api.",
+        "api.cloudflare.com",
+        "api.contoso.org",
+        "api.dropbox.com",
+        "api.mailgun.net",
+        "api.openai.com",
+        "api.openverse.org",
+        "api.slack.com",
+        "api.telegram.org",
+        "appsecclass.report",
+        "assets.r7.com",
+        "authress.io",
+        "bitbucket.org",
+        "c2id.com",
+        "cafeb4b3",
+        "cafebabe",
+        "cdn5.cdn-telegram.org",
+        "curl.se",
+        "cwe.mitre.org",
+        "dai2-playlistserver.aws.syncbak.com",
+        "demo.kuboard.cn",
+        "dev.azure.com",
+        "developer.1password.com",
+        "developers.facebook.com",
+        "docs.ansible.com",
+        "docs.aws.amazon.com",
+        "docs.docker.com",
+        "docs.doppler.com",
+        "docs.github.com",
+        "docs.gitlab.com",
+        "docs.google.com",
+        "docs.private-ai.com",
+        "docs.python.org",
+        "docs.redhat.com",
+        "domain",
+        "ece252-2.uwaterloo.ca",
+        "en.wikipedia.org",
+        "en.wiktionary.org",
+        "example.com",
+        "explosivelab.notion.site",
+        "fly.io",
+        "fog-ringer-f42.notion.site",
+        "freemius.com",
+        "gateway.watsonplatform.net",
+        "gist.github.com",
+        "gitea.com",
+        "github.com",
+        "gitlab.com",
+        "gpgtools.org",
+        "heejune.me",
+        "helm.sh",
+        "hooks.slack.com",
+        "huggingface.co",
+        "indieweb.org",
+        "infinispan",
+        "json.schemastore.org",
+        "kubernetes.io",
+        "learn.microsoft.com",
+        "learnxinyminutes.com",
+        "lh3.googleusercontent.com",
+        "localhost",
+        "lookingatcomputer.substack.com",
+        "medium.com",
+        "mvnrepository.com",
+        "mycompany.webhook.office.com",
+        "octopus.corp.net",
+        "p3-juejin.byteimg.com",
+        "pkg.go.dev",
+        "py-pkgs.org",
+        "qyapi.weixin.qq.com",
+        "registry.terraform.io",
+        "sonarcloud.io",
+        "t.me",
+        "tel.example.org",
+        "test.com",
+        "vault.example.com",
+        "workflowexecutions.googleapis.com",
+        "www.2doc.nl",
+        "www.ahhhhfs.com",
+        "www.digitalocean.com",
+        "www.dropbox.com",
+        "www.iana.org",
+        "www.ibm.com",
+        "www.youtube.com"
+      ],
+      "executed": false
+    }
+  ]
+}

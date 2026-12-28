@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-28T16:30:40.142280+00:00",
+  "active_milestone": "M01",
+  "next_task": "M01-T03",
+  "milestones": [
+    {
+      "id": "M00",
+      "title": "hồ sơ, cây thư mục và bàn giao",
+      "status": "done",
+      "depends_on": [],
+      "spec": "progress/milestones/M00_planning.md",
+      "tasks": [
+        {
+          "id": "M00-T01",
+          "title": "rà hồ sơ và ghi nhận thiết kế Stitch",
+          "status": "done",
+          "evidence": [
+            "docs/08_MILESTONES.md"
+          ]
+        },
+        {
+          "id": "M00-T02",
+          "title": "tạo cây thư mục và quy tắc sở hữu test",
+          "status": "done",
+          "evidence": [
+            "tests/README.md"
+          ]
+        },
+        {
+          "id": "M00-T03",
+          "title": "tạo state, status và hướng dẫn chuyển conversation",
+          "status": "done",
+          "evidence": [
+            "progress/README.md"
+          ]
+        },
+        {
+          "id": "M00-T04",
+          "title": "kiểm chứng kế hoạch và CI cấu trúc",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M00-T04.md",
+            "tests/ci/check_project.py",
+            ".github/workflows/project-checks.yml",
+            "progress/evidence/M00-validation.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "title": "scaffold ứng dụng và CI thật",
+      "status": "in_progress",
+      "depends_on": [
+        "M00"
+      ],
+      "spec": "progress/milestones/M01_foundation.md",
+      "tasks": [
+        {
+          "id": "M01-T01",
+          "title": "pin toolchain và scaffold Maven hai module",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M01-T01.md",
+            "progress/evidence/M01-validation.json"
+          ]
+        },
+        {
+          "id": "M01-T02",
+          "title": "scaffold React/TypeScript/Vite và health BE tối thiểu",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M01-T02.md",
+            "progress/evidence/M01-validation.json"
+          ]
+        },
+        {
+          "id": "M01-T03",
+          "title": "thêm test khởi động và CI build frontend/backend/crawler",
+          "status": "in_progress",
+          "evidence": [
+            "progress/tasks/M01-T03.md",
+            "progress/evidence/M01-validation.json"
+          ]
+        },
+        {
+          "id": "M01-T04",
+          "title": "ghi lệnh local, biến mẫu, profile và artifact phát hành",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M01-T04.md",
+            "progress/evidence/M01-validation.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "hợp đồng dữ liệu và schema",
+      "status": "planned",
+      "depends_on": [
+        "M01"
+      ],
+      "spec": "progress/milestones/M02_contracts-data.md",
+      "tasks": [
+        {
+          "id": "M02-T01",
+          "title": "chốt DTO, API phân trang/thứ tự/thiếu ngày và SourceAdapter",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M02-T02",
+          "title": "tạo schema Flyway gồm lịch sử, run/checkpoint và outbox",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M02-T03",
+          "title": "viết fixtures và test migration/unique/contract",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M02-T04",
+          "title": "đóng các quyết định liên quan T-02 và chính sách import không spam",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "kho dữ liệu, import và API đọc",
+      "status": "planned",
+      "depends_on": [
+        "M02"
+      ],
+      "spec": "progress/milestones/M03_read-api.md",
+      "tasks": [
+        {
+          "id": "M03-T01",
+          "title": "làm import có dry-run và upsert an toàn, giữ lịch sử",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M03-T02",
+          "title": "triển khai REST feed/status/public-config theo contract",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M03-T03",
+          "title": "test thứ tự, phân trang, nhập lại và lỗi dữ liệu",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M03-T04",
+          "title": "xuất OpenAPI, fixtures API và mẫu chạy cho FE",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "adapter nguồn và port crawler",
+      "status": "planned",
+      "depends_on": [
+        "M02"
+      ],
+      "spec": "progress/milestones/M04_collectors.md",
+      "tasks": [
+        {
+          "id": "M04-T01",
+          "title": "rà baseline Python và trích fixtures sạch, không chuyển secret",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M04-T02",
+          "title": "port Facebook HTTP/parser sang Java theo contract, giữ bài dư",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M04-T03",
+          "title": "xác minh và làm adapter website CNTT/CTSV bằng mẫu thực",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M04-T04",
+          "title": "đối chứng offline, review/scan và live smoke giới hạn; quyết định Java hay fallback Python có sửa hợp đồng",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "đồng bộ, đọc bù, lịch và Redis",
+      "status": "planned",
+      "depends_on": [
+        "M03",
+        "M04"
+      ],
+      "spec": "progress/milestones/M05_sync-jobs.md",
+      "tasks": [
+        {
+          "id": "M05-T01",
+          "title": "làm sync engine với K0 và đọc nhóm tiếp, giữ mọi bài nhận được",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M05-T02",
+          "title": "thêm hourly/ShedLock và trạng thái chưa hoàn tất/recovery",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M05-T03",
+          "title": "thêm Redis cache TTL/fail-open/invalidate sau commit",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M05-T04",
+          "title": "test 0/2/7 bài, dư batch, lỗi giữa chừng, chạy chồng và restart",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "giao diện Stitch và tích hợp bảng tin",
+      "status": "planned",
+      "depends_on": [
+        "M03"
+      ],
+      "spec": "progress/milestones/M06_frontend.md",
+      "tasks": [
+        {
+          "id": "M06-T01",
+          "title": "chuyển Stitch thành component và CSS build, bỏ runtime CDN",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M06-T02",
+          "title": "nối REST, phân trang, source status và Telegram config chưa bật",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M06-T03",
+          "title": "bổ sung loading/empty/error/stale, accessibility và mobile",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M06-T04",
+          "title": "test e2e với API, không chỉ chụp UI mock",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Telegram và outbox bền",
+      "status": "planned",
+      "depends_on": [
+        "M05",
+        "M06"
+      ],
+      "spec": "progress/milestones/M07_telegram.md",
+      "tasks": [
+        {
+          "id": "M07-T01",
+          "title": "chốt hành vi CTA, channel/chat, mốc bật gửi và cung cấp secret an toàn",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M07-T02",
+          "title": "ghi outbox cùng transaction, dispatcher claim/retry và message status",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M07-T03",
+          "title": "test không spam lịch sử, token redaction, timeout không chắc và idempotence",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M07-T04",
+          "title": "nối CTA và kiểm chứng test message tới đích được phép",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "deploy, CD, quan sát và phục hồi",
+      "status": "planned",
+      "depends_on": [
+        "M05",
+        "M06"
+      ],
+      "spec": "progress/milestones/M08_deployment.md",
+      "tasks": [
+        {
+          "id": "M08-T01",
+          "title": "chốt máy bật liên tục/domain/đường CD/backup ngoài máy",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M08-T02",
+          "title": "viết Compose/images/Nginx/secrets và profile quan sát theo tài nguyên",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M08-T03",
+          "title": "nối release/CD, health/smoke/rollback và cảnh báo",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M08-T04",
+          "title": "diễn tập backup/restore, Redis mất, restart job và kiểm tra bề mặt public",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "chạy thử thật và nghiệm thu v1",
+      "status": "planned",
+      "depends_on": [
+        "M07",
+        "M08"
+      ],
+      "spec": "progress/milestones/M09_pilot.md",
+      "tasks": [
+        {
+          "id": "M09-T01",
+          "title": "chốt tiêu chí/tập link đối chiếu và đo latency theo nguồn",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M09-T02",
+          "title": "theo dõi bài mới thật và ghi sai sót qua nhiều ngày",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M09-T03",
+          "title": "sửa lỗi theo ownership và chạy lại regression liên quan",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M09-T04",
+          "title": "ghi release notes, giới hạn, kết quả nghiệm thu và bàn giao v1",
+          "status": "planned",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B-01",
+      "status": "open",
+      "affects": [
+        "M08"
+      ],
+      "detail": "chưa biết máy/server sẵn có, cấu hình, thời gian bật, domain/URL ổn định, đường CD và đích backup ngoài máy; không chặn scaffold local."
+    },
+    {
+      "id": "B-02",
+      "status": "open",
+      "affects": [
+        "M07"
+      ],
+      "detail": "chưa chốt hành vi CTA Telegram và chưa có đích test/secret được cấp; dùng HTTP mock trước, không gửi tin thật."
+    },
+    {
+      "id": "B-03",
+      "status": "open",
+      "affects": [
+        "M04",
+        "M09"
+      ],
+      "detail": "API Facebook vẫn cảnh báo; kiểm thử cũ chưa chứng minh thu đủ bài/độ ổn định nhiều ngày; Java chưa port."
+    },
+    {
+      "id": "B-04",
+      "status": "open",
+      "affects": [
+        "M01"
+      ],
+      "detail": "đã có repo private https://github.com/hungtintran89-code/LastestEventSchool và quyền push; đang đưa mã đã rà lên và kiểm chứng PR/GitHub Actions để nghiệm thu M01."
+    }
+  ]
+}

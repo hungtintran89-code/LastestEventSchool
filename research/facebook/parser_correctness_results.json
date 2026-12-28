@@ -1,0 +1,30 @@
+{
+  "scope": "Synthetic parser correctness only; network disabled; no Facebook requests",
+  "cases": [
+    {
+      "case": "ordinary_caption",
+      "valid_json_input": true,
+      "post_preserved": true,
+      "data_blocks": 1
+    },
+    {
+      "case": "caption_with_open_brace",
+      "valid_json_input": true,
+      "post_preserved": false,
+      "data_blocks": 0
+    },
+    {
+      "case": "caption_with_close_brace",
+      "valid_json_input": true,
+      "post_preserved": false,
+      "data_blocks": 0
+    },
+    {
+      "case": "caption_with_balanced_braces",
+      "valid_json_input": true,
+      "post_preserved": true,
+      "data_blocks": 1
+    }
+  ],
+  "upstream_error_returned_empty_without_raising": true
+}

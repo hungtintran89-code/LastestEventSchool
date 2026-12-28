@@ -1,0 +1,1119 @@
+{
+  "typescript": {
+    "name": "typescript",
+    "version": "6.0.3",
+    "keywords": [
+      "TypeScript",
+      "Microsoft",
+      "compiler",
+      "language",
+      "javascript"
+    ],
+    "author": {
+      "name": "Microsoft Corp."
+    },
+    "license": "Apache-2.0",
+    "_id": "typescript@6.0.3",
+    "maintainers": [
+      {
+        "name": "microsoft1es",
+        "email": "npmjs@microsoft.com"
+      },
+      {
+        "name": "typescript-bot",
+        "email": "typescript@microsoft.com"
+      },
+      {
+        "name": "weswigham",
+        "email": "wwigham@gmail.com"
+      },
+      {
+        "name": "andrewbranch",
+        "email": "andrew@wheream.io"
+      },
+      {
+        "name": "typescript-deploys",
+        "email": "typescript-design@microsoft.com"
+      },
+      {
+        "name": "jakebailey",
+        "email": "jacob.b.bailey@gmail.com"
+      }
+    ],
+    "homepage": "https://www.typescriptlang.org/",
+    "bugs": {
+      "url": "https://github.com/microsoft/TypeScript/issues"
+    },
+    "bin": {
+      "tsc": "bin/tsc",
+      "tsserver": "bin/tsserver"
+    },
+    "dist": {
+      "shasum": "90251dc007916e972786cb94d74d15b185577d21",
+      "tarball": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+      "fileCount": 140,
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "signatures": [
+        {
+          "sig": "MEYCIQDv8tVB8x5z1EeS+UHLgSqOywErEEFERRmMNef6kTXsPQIhAMO+L+ktR6FwCDSc+z0KD68md8mvKukeVzgjuBhoie9i",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 24346827
+    },
+    "main": "./lib/typescript.js",
+    "_from": "file:/mnt/vss/_work/1/tgz/typescript.tgz",
+    "volta": {
+      "npm": "8.19.4",
+      "node": "22.22.0"
+    },
+    "browser": {
+      "fs": false,
+      "os": false,
+      "path": false,
+      "buffer": false,
+      "crypto": false,
+      "inspector": false,
+      "perf_hooks": false,
+      "source-map-support": false
+    },
+    "engines": {
+      "node": ">=14.17"
+    },
+    "gitHead": "050880ce59e30b356b686bd3144efe24f875ebc8",
+    "scripts": {
+      "gulp": "hereby",
+      "knip": "hereby knip",
+      "lint": "hereby lint",
+      "test": "hereby runtests-parallel --light=false",
+      "build": "npm run build:compiler && npm run build:tests",
+      "clean": "hereby clean",
+      "format": "dprint fmt",
+      "build:tests": "hereby tests",
+      "setup-hooks": "node scripts/link-hooks.mjs",
+      "build:compiler": "hereby local",
+      "test:eslint-rules": "hereby run-eslint-rules-tests",
+      "build:tests:notypecheck": "hereby tests --no-typecheck"
+    },
+    "typings": "./lib/typescript.d.ts",
+    "_npmUser": {
+      "name": "typescript-bot",
+      "email": "typescript@microsoft.com"
+    },
+    "_resolved": "/mnt/vss/_work/1/tgz/typescript.tgz",
+    "overrides": {
+      "typescript@*": "$typescript"
+    },
+    "_integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+    "repository": {
+      "url": "git+https://github.com/microsoft/TypeScript.git",
+      "type": "git"
+    },
+    "_npmVersion": "10.8.2",
+    "description": "TypeScript is a language for application scale JavaScript development",
+    "directories": {},
+    "_nodeVersion": "20.20.2",
+    "_hasShrinkwrap": false,
+    "packageManager": "npm@8.19.4",
+    "devDependencies": {
+      "c8": "^10.1.3",
+      "ms": "^2.1.3",
+      "chai": "^4.5.0",
+      "diff": "^8.0.3",
+      "glob": "^10.5.0",
+      "knip": "^5.85.0",
+      "mocha": "^10.8.2",
+      "tslib": "^2.8.1",
+      "which": "^3.0.1",
+      "dprint": "^0.49.1",
+      "eslint": "^10.0.2",
+      "hereby": "^1.12.0",
+      "esbuild": "^0.27.3",
+      "globals": "^17.4.0",
+      "chokidar": "^4.0.3",
+      "minimist": "^1.2.8",
+      "@types/ms": "^2.1.0",
+      "@eslint/js": "^10.0.1",
+      "picocolors": "^1.1.1",
+      "playwright": "^1.58.2",
+      "typescript": "^5.9.3",
+      "@types/chai": "^4.3.20",
+      "@types/node": "latest",
+      "@types/mocha": "^10.0.10",
+      "@types/which": "^3.0.4",
+      "jsonc-parser": "^3.3.1",
+      "@octokit/rest": "^22.0.1",
+      "@types/minimist": "^1.2.5",
+      "fast-xml-parser": "^5.4.1",
+      "@dprint/formatter": "^0.4.1",
+      "@esfx/canceltoken": "^1.0.0",
+      "typescript-eslint": "^8.56.1",
+      "@dprint/typescript": "0.93.4",
+      "source-map-support": "^0.5.21",
+      "eslint-plugin-regexp": "^3.0.0",
+      "azure-devops-node-api": "^15.1.3",
+      "@typescript-eslint/utils": "^8.56.1",
+      "@types/source-map-support": "^0.5.10",
+      "monocart-coverage-reports": "^2.12.9",
+      "@typescript-eslint/type-utils": "^8.56.1",
+      "@typescript-eslint/rule-tester": "^8.56.1",
+      "mocha-fivemat-progress-reporter": "^0.1.0"
+    },
+    "_npmOperationalInternal": {
+      "tmp": "tmp/typescript_6.0.3_1776382707642_0.31279279892453626",
+      "host": "s3://npm-registry-packages-npm-production"
+    }
+  },
+  "happy-dom": {
+    "bugs": {
+      "url": "https://github.com/capricorn86/happy-dom/issues"
+    },
+    "dist": {
+      "shasum": "3b9e4b23a6ef5f94f6db242857a99742dd14f943",
+      "tarball": "https://registry.npmjs.org/happy-dom/-/happy-dom-21.0.4.tgz",
+      "fileCount": 3058,
+      "integrity": "sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==",
+      "signatures": [
+        {
+          "sig": "MEUCIQDL0znwITcL7evuQJGW1nwUUWKCtG4a36zF9J50CrPn7wIgM76nZttjD1XXTfcQTVmK+KMiI0uWpKZiiWFFc1xQpAU=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "sig": "MEUCIQCM+F4f1hWBQ9S2we9wmyB5Z3/TE2mP0StAIxH0g5+2qwIgcgnHwIkllN/13e7aeApyo8idobU6H07pYoTD0q626qM=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/happy-dom@21.0.4",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 9185190
+    },
+    "main": "lib/index.js",
+    "name": "happy-dom",
+    "type": "module",
+    "types": "./lib/index.d.ts",
+    "author": {
+      "name": "David Ortner"
+    },
+    "engines": {
+      "node": ">=20.0.0"
+    },
+    "gitHead": "fd163520b74d9fa146be91f7b4e4f46d6cccbe13",
+    "license": "MIT",
+    "scripts": {
+      "test": "vitest run",
+      "watch": "tsc -w --preserveWatchOutput",
+      "compile": "npm run compile:build-css-properties && npm run compile:build-public-suffix-list && tsc && npm run compile:build-version-file",
+      "test:ui": "vitest --ui",
+      "test:debug": "vitest run --inspect-brk --no-file-parallelism",
+      "test:watch": "vitest",
+      "compile:build-version-file": "node ./bin/build-version-file.cjs",
+      "test:circular-dependencies": "madge --circular --extensions js lib/index.js",
+      "compile:build-css-properties": "node ./bin/build-css-properties.cjs",
+      "compile:build-public-suffix-list": "node ./bin/build-public-suffix-list.cjs"
+    },
+    "_npmUser": {
+      "name": "GitHub Actions",
+      "email": "npm-oidc-no-reply@github.com",
+      "trustedPublisher": {
+        "id": "github",
+        "oidcConfigId": "c0770562-ab33-4c12-8e69-6ea9bb2dbb5d"
+      }
+    },
+    "homepage": "https://github.com/capricorn86/happy-dom",
+    "keywords": [
+      "jsdom",
+      "dom",
+      "browser",
+      "custom",
+      "elements",
+      "web",
+      "components",
+      "html",
+      "whatwg",
+      "w3c"
+    ],
+    "repository": {
+      "url": "git+https://github.com/capricorn86/happy-dom.git",
+      "type": "git"
+    },
+    "_npmVersion": "12.2.0",
+    "description": "Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. It includes many web standards from WHATWG DOM and HTML.",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "davidortner",
+        "email": "david@ortner.se"
+      }
+    ],
+    "_nodeVersion": "24.22.0",
+    "dependencies": {
+      "ws": "^8.21.0",
+      "entities": "^7.0.1",
+      "@types/ws": "^8.18.1",
+      "@types/node": ">=20.0.0",
+      "whatwg-mimetype": "^3.0.0",
+      "buffer-image-size": "^0.6.4",
+      "@types/whatwg-mimetype": "^3.0.2"
+    },
+    "publishConfig": {
+      "access": "public"
+    },
+    "_hasShrinkwrap": false,
+    "devDependencies": {
+      "chalk": "^5.4.1",
+      "madge": "^8.0.0",
+      "vitest": "^4.0.16",
+      "prettier": "3.3.3",
+      "@vitest/ui": "^4.0.16",
+      "typescript": "^5.8.3",
+      "@webref/css": "6.6.2"
+    },
+    "_npmOperationalInternal": {
+      "tmp": "tmp/happy-dom_21.0.4_1792519553093_0.9305708403462467",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "_id": "happy-dom@21.0.4",
+    "version": "21.0.4"
+  },
+  "@types/react": {
+    "dist": {
+      "shasum": "882a2b342cabbe05d451dad63be6d55bce579c2f",
+      "tarball": "https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz",
+      "fileCount": 18,
+      "integrity": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==",
+      "signatures": [
+        {
+          "sig": "MEQCIELMJqyiDeeDwzENY8iWZUOo5CBs2TWX2zhtSK3/s/64AiBjljQVD8Ttge0TyiVVqU6Xr7jKjQZ1ZYRS4SHRKc99IA==",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "sig": "MEUCIGSlqCDohQ6ZaNRl+55S8tLJWamib7lPntQUlX8mZcpzAiEA0YzqEVj3mAMUxikD4Qxc4PbAHV7r9ppe9DnxiYT21+k=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 408472
+    },
+    "main": "",
+    "name": "@types/react",
+    "types": "index.d.ts",
+    "exports": {
+      ".": {
+        "types": {
+          "default": "./index.d.ts"
+        },
+        "types@<=5.0": {
+          "default": "./ts5.0/index.d.ts"
+        }
+      },
+      "./canary": {
+        "types": {
+          "default": "./canary.d.ts"
+        },
+        "types@<=5.0": {
+          "default": "./ts5.0/canary.d.ts"
+        }
+      },
+      "./jsx-runtime": {
+        "types": {
+          "default": "./jsx-runtime.d.ts"
+        },
+        "types@<=5.0": {
+          "default": "./ts5.0/jsx-runtime.d.ts"
+        }
+      },
+      "./experimental": {
+        "types": {
+          "default": "./experimental.d.ts"
+        },
+        "types@<=5.0": {
+          "default": "./ts5.0/experimental.d.ts"
+        }
+      },
+      "./package.json": "./package.json",
+      "./jsx-dev-runtime": {
+        "types": {
+          "default": "./jsx-dev-runtime.d.ts"
+        },
+        "types@<=5.0": {
+          "default": "./ts5.0/jsx-dev-runtime.d.ts"
+        }
+      },
+      "./compiler-runtime": {
+        "types": {
+          "default": "./compiler-runtime.d.ts"
+        }
+      }
+    },
+    "license": "MIT",
+    "scripts": {},
+    "_npmUser": {
+      "name": "types",
+      "email": "ts-npm-types@microsoft.com"
+    },
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react",
+    "repository": {
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "type": "git",
+      "directory": "types/react"
+    },
+    "description": "TypeScript definitions for react",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "types",
+        "email": "ts-npm-types@microsoft.com"
+      }
+    ],
+    "_nodeVersion": "26.13.1",
+    "contributors": [
+      {
+        "url": "https://asana.com",
+        "name": "Asana"
+      },
+      {
+        "url": "http://www.assuresign.com",
+        "name": "AssureSign"
+      },
+      {
+        "url": "https://microsoft.com",
+        "name": "Microsoft"
+      },
+      {
+        "url": "https://github.com/johnnyreilly",
+        "name": "John Reilly",
+        "githubUsername": "johnnyreilly"
+      },
+      {
+        "url": "https://github.com/bbenezech",
+        "name": "Benoit Benezech",
+        "githubUsername": "bbenezech"
+      },
+      {
+        "url": "https://github.com/pzavolinsky",
+        "name": "Patricio Zavolinsky",
+        "githubUsername": "pzavolinsky"
+      },
+      {
+        "url": "https://github.com/ericanderson",
+        "name": "Eric Anderson",
+        "githubUsername": "ericanderson"
+      },
+      {
+        "url": "https://github.com/DovydasNavickas",
+        "name": "Dovydas Navickas",
+        "githubUsername": "DovydasNavickas"
+      },
+      {
+        "url": "https://github.com/theruther4d",
+        "name": "Josh Rutherford",
+        "githubUsername": "theruther4d"
+      },
+      {
+        "url": "https://github.com/guilhermehubner",
+        "name": "Guilherme H\u00fcbner",
+        "githubUsername": "guilhermehubner"
+      },
+      {
+        "url": "https://github.com/ferdaber",
+        "name": "Ferdy Budhidharma",
+        "githubUsername": "ferdaber"
+      },
+      {
+        "url": "https://github.com/jrakotoharisoa",
+        "name": "Johann Rakotoharisoa",
+        "githubUsername": "jrakotoharisoa"
+      },
+      {
+        "url": "https://github.com/pascaloliv",
+        "name": "Olivier Pascal",
+        "githubUsername": "pascaloliv"
+      },
+      {
+        "url": "https://github.com/hotell",
+        "name": "Martin Hochel",
+        "githubUsername": "hotell"
+      },
+      {
+        "url": "https://github.com/franklixuefei",
+        "name": "Frank Li",
+        "githubUsername": "franklixuefei"
+      },
+      {
+        "url": "https://github.com/Jessidhia",
+        "name": "Jessica Franco",
+        "githubUsername": "Jessidhia"
+      },
+      {
+        "url": "https://github.com/saranshkataria",
+        "name": "Saransh Kataria",
+        "githubUsername": "saranshkataria"
+      },
+      {
+        "url": "https://github.com/lukyth",
+        "name": "Kanitkorn Sujautra",
+        "githubUsername": "lukyth"
+      },
+      {
+        "url": "https://github.com/eps1lon",
+        "name": "Sebastian Silbermann",
+        "githubUsername": "eps1lon"
+      },
+      {
+        "url": "https://github.com/zieka",
+        "name": "Kyle Scully",
+        "githubUsername": "zieka"
+      },
+      {
+        "url": "https://github.com/dancerphil",
+        "name": "Cong Zhang",
+        "githubUsername": "dancerphil"
+      },
+      {
+        "url": "https://github.com/dimitropoulos",
+        "name": "Dimitri Mitropoulos",
+        "githubUsername": "dimitropoulos"
+      },
+      {
+        "url": "https://github.com/disjukr",
+        "name": "JongChan Choi",
+        "githubUsername": "disjukr"
+      },
+      {
+        "url": "https://github.com/vhfmag",
+        "name": "Victor Magalh\u00e3es",
+        "githubUsername": "vhfmag"
+      },
+      {
+        "url": "https://github.com/priyanshurav",
+        "name": "Priyanshu Rav",
+        "githubUsername": "priyanshurav"
+      },
+      {
+        "url": "https://github.com/Semigradsky",
+        "name": "Dmitry Semigradsky",
+        "githubUsername": "Semigradsky"
+      },
+      {
+        "url": "https://github.com/mattpocock",
+        "name": "Matt Pocock",
+        "githubUsername": "mattpocock"
+      }
+    ],
+    "dependencies": {
+      "csstype": "^3.2.2"
+    },
+    "typesVersions": {
+      "<=5.0": {
+        "*": [
+          "ts5.0/*"
+        ]
+      }
+    },
+    "_hasShrinkwrap": false,
+    "peerDependencies": {},
+    "typeScriptVersion": "5.6",
+    "_npmOperationalInternal": {
+      "tmp": "tmp/react_19.3.4_1797266546618_0.46528547557310773",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "typesPublisherContentHash": "50352d950d5309c5f0654650249b74cf57f6a597b72f59c671021bacc2b3966a",
+    "_id": "@types/react@19.3.4",
+    "version": "19.3.4"
+  },
+  "@types/react-dom": {
+    "dist": {
+      "shasum": "90294a9266efd928a5266f2110d60d5dba5015d2",
+      "tarball": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+      "fileCount": 19,
+      "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+      "signatures": [
+        {
+          "sig": "MEYCIQDeggFlao9be7yHQ/b9bEJ/aNUgA9ewpLiMScDNunzitAIhAKh8Ct2ZYAjnfZI/KeuIMkZ0Qz2vlOS1C1PkdT2UacvQ",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "sig": "MEYCIQDfRDroOzjwBEz1yqXRbBWKCYOt7p/DKB+WIMPoMWCfUAIhAMPChj/cPQOALZVIGvV0h+QYQERrlQ5RJZb3dptWvQFV",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 32862
+    },
+    "main": "",
+    "name": "@types/react-dom",
+    "types": "index.d.ts",
+    "exports": {
+      ".": {
+        "types": {
+          "default": "./index.d.ts"
+        }
+      },
+      "./canary": {
+        "types": {
+          "default": "./canary.d.ts"
+        }
+      },
+      "./client": {
+        "types": {
+          "default": "./client.d.ts"
+        }
+      },
+      "./server": {
+        "types": {
+          "default": "./server.d.ts"
+        }
+      },
+      "./static": {
+        "types": {
+          "default": "./static.d.ts"
+        }
+      },
+      "./server.bun": {
+        "types": {
+          "default": "./server.bun.d.ts"
+        }
+      },
+      "./test-utils": {
+        "types": {
+          "default": "./test-utils/index.d.ts"
+        }
+      },
+      "./server.edge": {
+        "types": {
+          "default": "./server.edge.d.ts"
+        }
+      },
+      "./server.node": {
+        "types": {
+          "default": "./server.node.d.ts"
+        }
+      },
+      "./static.edge": {
+        "types": {
+          "default": "./static.edge.d.ts"
+        }
+      },
+      "./static.node": {
+        "types": {
+          "default": "./static.node.d.ts"
+        }
+      },
+      "./experimental": {
+        "types": {
+          "default": "./experimental.d.ts"
+        }
+      },
+      "./package.json": "./package.json",
+      "./server.browser": {
+        "types": {
+          "default": "./server.browser.d.ts"
+        }
+      },
+      "./static.browser": {
+        "types": {
+          "default": "./static.browser.d.ts"
+        }
+      }
+    },
+    "license": "MIT",
+    "scripts": {},
+    "_npmUser": {
+      "name": "types",
+      "email": "ts-npm-types@microsoft.com"
+    },
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom",
+    "repository": {
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "type": "git",
+      "directory": "types/react-dom"
+    },
+    "description": "TypeScript definitions for react-dom",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "types",
+        "email": "ts-npm-types@microsoft.com"
+      }
+    ],
+    "_nodeVersion": "24.20.0",
+    "contributors": [
+      {
+        "url": "https://asana.com",
+        "name": "Asana"
+      },
+      {
+        "url": "http://www.assuresign.com",
+        "name": "AssureSign"
+      },
+      {
+        "url": "https://microsoft.com",
+        "name": "Microsoft"
+      },
+      {
+        "url": "https://github.com/MartynasZilinskas",
+        "name": "MartynasZilinskas",
+        "githubUsername": "MartynasZilinskas"
+      },
+      {
+        "url": "https://github.com/theruther4d",
+        "name": "Josh Rutherford",
+        "githubUsername": "theruther4d"
+      },
+      {
+        "url": "https://github.com/Jessidhia",
+        "name": "Jessica Franco",
+        "githubUsername": "Jessidhia"
+      },
+      {
+        "url": "https://github.com/eps1lon",
+        "name": "Sebastian Silbermann",
+        "githubUsername": "eps1lon"
+      }
+    ],
+    "dependencies": {},
+    "_hasShrinkwrap": false,
+    "peerDependencies": {
+      "@types/react": "^19.3.0"
+    },
+    "typeScriptVersion": "5.6",
+    "_npmOperationalInternal": {
+      "tmp": "tmp/react-dom_19.3.0_1788977271772_0.8048079603249982",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "typesPublisherContentHash": "345e361651b67ba93e5757949902dbca94f299c8328b8d01937dc05b5e487d8f",
+    "_id": "@types/react-dom@19.3.0",
+    "version": "19.3.0"
+  },
+  "@types/node": {
+    "dist": {
+      "shasum": "955dca42dec0bea2a6898e0fdc52f40171ccabac",
+      "tarball": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+      "fileCount": 109,
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+      "signatures": [
+        {
+          "sig": "MEQCIHtD2t+HnrgVhVGzXo2Db8hlkSpc8FNoYOf4llchFmBuAiBOdyZUIV/rdRDE6voxHy1r88DT7R5gughW2xeE9GWSNg==",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "sig": "MEUCIQDUp0wwJYxSeOUvB3DFptkFXx9hBLoZXXLZvy7xJ082MgIgNKyvTb59jYqWrGmr1jqmKiGz5Krwk+fhjF2O8pwJQg0=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 2586929
+    },
+    "main": "",
+    "name": "@types/node",
+    "types": "index.d.ts",
+    "license": "MIT",
+    "scripts": {},
+    "_npmUser": {
+      "name": "types",
+      "email": "ts-npm-types@microsoft.com"
+    },
+    "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
+    "repository": {
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "type": "git",
+      "directory": "types/node"
+    },
+    "description": "TypeScript definitions for node",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "types",
+        "email": "ts-npm-types@microsoft.com"
+      }
+    ],
+    "_nodeVersion": "26.13.1",
+    "contributors": [
+      {
+        "url": "https://github.com/Microsoft",
+        "name": "Microsoft TypeScript",
+        "githubUsername": "Microsoft"
+      },
+      {
+        "url": "https://github.com/jkomyno",
+        "name": "Alberto Schiabel",
+        "githubUsername": "jkomyno"
+      },
+      {
+        "url": "https://github.com/r3nya",
+        "name": "Andrew Makarov",
+        "githubUsername": "r3nya"
+      },
+      {
+        "url": "https://github.com/btoueg",
+        "name": "Benjamin Toueg",
+        "githubUsername": "btoueg"
+      },
+      {
+        "url": "https://github.com/touffy",
+        "name": "David Junger",
+        "githubUsername": "touffy"
+      },
+      {
+        "url": "https://github.com/mohsen1",
+        "name": "Mohsen Azimi",
+        "githubUsername": "mohsen1"
+      },
+      {
+        "url": "https://github.com/galkin",
+        "name": "Nikita Galkin",
+        "githubUsername": "galkin"
+      },
+      {
+        "url": "https://github.com/eps1lon",
+        "name": "Sebastian Silbermann",
+        "githubUsername": "eps1lon"
+      },
+      {
+        "url": "https://github.com/WilcoBakker",
+        "name": "Wilco Bakker",
+        "githubUsername": "WilcoBakker"
+      },
+      {
+        "url": "https://github.com/trivikr",
+        "name": "Trivikram Kamat",
+        "githubUsername": "trivikr"
+      },
+      {
+        "url": "https://github.com/yoursunny",
+        "name": "Junxiao Shi",
+        "githubUsername": "yoursunny"
+      },
+      {
+        "url": "https://github.com/ExE-Boss",
+        "name": "ExE Boss",
+        "githubUsername": "ExE-Boss"
+      },
+      {
+        "url": "https://github.com/peterblazejewicz",
+        "name": "Piotr B\u0142a\u017cejewicz",
+        "githubUsername": "peterblazejewicz"
+      },
+      {
+        "url": "https://github.com/addaleax",
+        "name": "Anna Henningsen",
+        "githubUsername": "addaleax"
+      },
+      {
+        "url": "https://github.com/NodeJS",
+        "name": "NodeJS Contributors",
+        "githubUsername": "NodeJS"
+      },
+      {
+        "url": "https://github.com/LinusU",
+        "name": "Linus Unneb\u00e4ck",
+        "githubUsername": "LinusU"
+      },
+      {
+        "url": "https://github.com/wafuwafu13",
+        "name": "wafuwafu13",
+        "githubUsername": "wafuwafu13"
+      },
+      {
+        "url": "https://github.com/mcollina",
+        "name": "Matteo Collina",
+        "githubUsername": "mcollina"
+      },
+      {
+        "url": "https://github.com/Semigradsky",
+        "name": "Dmitry Semigradsky",
+        "githubUsername": "Semigradsky"
+      },
+      {
+        "url": "https://github.com/Renegade334",
+        "name": "Ren\u00e9",
+        "githubUsername": "Renegade334"
+      },
+      {
+        "url": "https://github.com/anonrig",
+        "name": "Yagiz Nizipli",
+        "githubUsername": "anonrig"
+      }
+    ],
+    "dependencies": {
+      "undici-types": "~8.9.0"
+    },
+    "typesVersions": {
+      "<=5.6": {
+        "*": [
+          "ts5.6/*"
+        ]
+      },
+      "<=5.7": {
+        "*": [
+          "ts5.7/*"
+        ]
+      }
+    },
+    "_hasShrinkwrap": false,
+    "peerDependencies": {},
+    "typeScriptVersion": "5.6",
+    "_npmOperationalInternal": {
+      "tmp": "tmp/node_26.6.12_1796902722583_0.022987978613680182",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "typesPublisherContentHash": "9deb2b70ef27d6fb0d001881ae4f8b7b9de046019848aabc194fc5d824ea3c95",
+    "_id": "@types/node@26.6.12",
+    "version": "26.6.12"
+  },
+  "@eslint/js": {
+    "bugs": {
+      "url": "https://github.com/eslint/eslint/issues/"
+    },
+    "dist": {
+      "shasum": "1e8a876f50117af8ab67e47d5ad94d38d6622583",
+      "tarball": "https://registry.npmjs.org/@eslint/js/-/js-10.0.1.tgz",
+      "fileCount": 7,
+      "integrity": "sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA==",
+      "signatures": [
+        {
+          "sig": "MEUCIQC01PnD397TPFwX0F9HFSExrqR/ahZ/msR5jN0S2R716wIgJi3MsB6EmezIqYLGeLnGsuRmVAmSBUdcpNLONJnD71s=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 15687
+    },
+    "main": "./src/index.js",
+    "name": "@eslint/js",
+    "types": "./types/index.d.ts",
+    "engines": {
+      "node": "^20.19.0 || ^22.13.0 || >=24"
+    },
+    "funding": "https://eslint.org/donate",
+    "gitHead": "84fb885d49ac810e79a9491276b4828b53d913e5",
+    "license": "MIT",
+    "scripts": {
+      "test:types": "tsc -p tests/types/tsconfig.json"
+    },
+    "_npmUser": {
+      "name": "eslintbot",
+      "email": "contact@eslint.org"
+    },
+    "homepage": "https://eslint.org",
+    "keywords": [
+      "javascript",
+      "eslint-plugin",
+      "eslint"
+    ],
+    "repository": {
+      "url": "git+https://github.com/eslint/eslint.git",
+      "type": "git",
+      "directory": "packages/js"
+    },
+    "_npmVersion": "10.9.4",
+    "description": "ESLint JavaScript language implementation",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "openjsfoundation",
+        "email": "npm@openjsf.org"
+      },
+      {
+        "name": "eslintbot",
+        "email": "contact@eslint.org"
+      }
+    ],
+    "_nodeVersion": "22.21.0",
+    "publishConfig": {
+      "access": "public"
+    },
+    "_hasShrinkwrap": false,
+    "peerDependencies": {
+      "eslint": "^10.0.0"
+    },
+    "peerDependenciesMeta": {
+      "eslint": {
+        "optional": true
+      }
+    },
+    "_npmOperationalInternal": {
+      "tmp": "tmp/js_10.0.1_1770417296141_0.21997168566501624",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "_id": "@eslint/js@10.0.1",
+    "version": "10.0.1"
+  },
+  "eslint-plugin-react-hooks": {
+    "bugs": {
+      "url": "https://github.com/facebook/react/issues"
+    },
+    "dist": {
+      "shasum": "e6742cad75d970c0a3f30d7d3fa80a4784f55927",
+      "tarball": "https://registry.npmjs.org/eslint-plugin-react-hooks/-/eslint-plugin-react-hooks-7.1.1.tgz",
+      "fileCount": 8,
+      "integrity": "sha512-f2I7Gw6JbvCexzIInuSbZpfdQ44D7iqdWX01FKLvrPgqxoE7oMj8clOfto8U6vYiz4yd5oKu39rRSVOe1zRu0g==",
+      "signatures": [
+        {
+          "sig": "MEYCIQCdi56UBcCdIG9KuraMEEC9DmLaBSwFdu3/FH8z6uwFlAIhAPKLC+VSc1yZGOqe0obrEL1J80GrzRndCFDhDWqVCZWw",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "unpackedSize": 4095735
+    },
+    "main": "./index.js",
+    "name": "eslint-plugin-react-hooks",
+    "types": "./index.d.ts",
+    "engines": {
+      "node": ">=18"
+    },
+    "gitHead": "1ddff43c41147b880c22eb363e07aade5a71c5d9",
+    "license": "MIT",
+    "scripts": {
+      "test": "yarn build:compiler && jest",
+      "typecheck": "tsc --noEmit",
+      "build:compiler": "cd ../../compiler && yarn workspace babel-plugin-react-compiler build"
+    },
+    "_npmUser": {
+      "name": "react-bot",
+      "email": "react-core@meta.com"
+    },
+    "homepage": "https://react.dev/",
+    "keywords": [
+      "eslint",
+      "eslint-plugin",
+      "eslintplugin",
+      "react"
+    ],
+    "repository": {
+      "url": "git+https://github.com/facebook/react.git",
+      "type": "git",
+      "directory": "packages/eslint-plugin-react-hooks"
+    },
+    "_npmVersion": "10.8.2",
+    "description": "ESLint rules for React Hooks",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "react-bot",
+        "email": "react-core@meta.com"
+      }
+    ],
+    "_nodeVersion": "20.19.0",
+    "dependencies": {
+      "zod": "^3.25.0 || ^4.0.0",
+      "@babel/core": "^7.24.4",
+      "@babel/parser": "^7.24.4",
+      "hermes-parser": "^0.25.1",
+      "zod-validation-error": "^3.5.0 || ^4.0.0"
+    },
+    "_hasShrinkwrap": false,
+    "devDependencies": {
+      "jest": "^29.5.0",
+      "eslint-v7": "npm:eslint@^7.7.0",
+      "eslint-v8": "npm:eslint@^8.57.1",
+      "eslint-v9": "npm:eslint@^9.0.0",
+      "typescript": "^5.4.3",
+      "@types/node": "^20.2.5",
+      "@babel/types": "^7.19.0",
+      "babel-eslint": "^10.0.3",
+      "@types/eslint": "^9.6.1",
+      "@types/estree": "^1.0.6",
+      "@types/estree-jsx": "^1.0.5",
+      "@tsconfig/strictest": "^2.0.5",
+      "@babel/eslint-parser": "^7.11.4",
+      "@babel/preset-typescript": "^7.26.0",
+      "@typescript-eslint/parser-v2": "npm:@typescript-eslint/parser@^2.26.0",
+      "@typescript-eslint/parser-v3": "npm:@typescript-eslint/parser@^3.10.0",
+      "@typescript-eslint/parser-v4": "npm:@typescript-eslint/parser@^4.1.0",
+      "@typescript-eslint/parser-v5": "npm:@typescript-eslint/parser@^5.62.0"
+    },
+    "peerDependencies": {
+      "eslint": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0-0 || ^9.0.0 || ^10.0.0"
+    },
+    "_npmOperationalInternal": {
+      "tmp": "tmp/eslint-plugin-react-hooks_7.1.1_1776448999403_0.57469495177969",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "_id": "eslint-plugin-react-hooks@7.1.1",
+    "version": "7.1.1"
+  },
+  "eslint-plugin-react-refresh": {
+    "bugs": {
+      "url": "https://github.com/ArnaudBarre/eslint-plugin-react-refresh/issues"
+    },
+    "dist": {
+      "shasum": "288cb433b8092356de4ef8c4608edd654c06bbbf",
+      "tarball": "https://registry.npmjs.org/eslint-plugin-react-refresh/-/eslint-plugin-react-refresh-0.5.8.tgz",
+      "fileCount": 5,
+      "integrity": "sha512-VYgz1iCC5LxeAd6YRz5ATfg8WKrNb1ulHMpCe4pQpn3CS9DiYpZi5wcag73O8iChLhrl/CmlGMmzA6eXZ2cX4Q==",
+      "signatures": [
+        {
+          "sig": "MEUCIQDz0199VAocAXyGIxwuh41ubjOtTGfASJWmxfPQYbppCgIgB0jGL18t6ZtlgKoXyx1VtacOBvdHIY//qa0LQ50LriM=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "sig": "MEQCIBOxtgnLiesmvgtRL3x/LRxjlp+Oq7c/3TUpYRPzsauSAiAu9zd9w7KJDeNemIkxbQOGW4foTkChkZ1t7zY4o/kugQ==",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/eslint-plugin-react-refresh@0.5.8",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 24839
+    },
+    "name": "eslint-plugin-react-refresh",
+    "type": "module",
+    "types": "./index.d.ts",
+    "author": {
+      "url": "https://github.com/ArnaudBarre",
+      "name": "Arnaud Barr\u00e9"
+    },
+    "exports": {
+      ".": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      }
+    },
+    "gitHead": "d867da5ae070f63fc54782c0365bc274fcac4b4f",
+    "license": "MIT",
+    "_npmUser": {
+      "name": "GitHub Actions",
+      "email": "npm-oidc-no-reply@github.com",
+      "trustedPublisher": {
+        "id": "github",
+        "oidcConfigId": "5d70a6bb-fdf9-4e02-9f5b-157dfb6319ae"
+      }
+    },
+    "homepage": "https://github.com/ArnaudBarre/eslint-plugin-react-refresh#readme",
+    "keywords": [
+      "eslint",
+      "eslint-plugin",
+      "react",
+      "react-refresh",
+      "fast refresh"
+    ],
+    "repository": {
+      "url": "git+https://github.com/ArnaudBarre/eslint-plugin-react-refresh.git",
+      "type": "git"
+    },
+    "_npmVersion": "12.2.2",
+    "description": "Validate that your components can safely be updated with Fast Refresh",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "arnaud-barre",
+        "email": "arnaud.barre72@gmail.com"
+      }
+    ],
+    "_nodeVersion": "24.22.2",
+    "_hasShrinkwrap": false,
+    "peerDependencies": {
+      "eslint": "^9 || ^10"
+    },
+    "_npmOperationalInternal": {
+      "tmp": "tmp/eslint-plugin-react-refresh_0.5.8_1794736968422_0.14756462680576943",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "_id": "eslint-plugin-react-refresh@0.5.8",
+    "version": "0.5.8"
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "verified_at": "2026-12-28T06:45:59.038586+00:00",
+  "checks_passed": true,
+  "collector_version": "0.2.2",
+  "offline_tests": {
+    "tested_at": "2026-12-28T06:44:49.973183+00:00",
+    "tests": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "network": "none",
+    "non_root": true,
+    "readonly_root": true
+  },
+  "global_order_descending": true,
+  "markdown_vietnam_time_matches_json": true,
+  "previews_match_archive": true,
+  "unique_preview_posts": 10,
+  "archive_total": 48,
+  "pages": {
+    "TruongDaihocSaiGon.SGU": {
+      "preview_posts": 5,
+      "with_caption": 3,
+      "stored_posts": 24
+    },
+    "TuoitrekhoaCongngheThongtinSGU": {
+      "preview_posts": 5,
+      "with_caption": 5,
+      "stored_posts": 24
+    }
+  },
+  "mock_check": "reference_contained",
+  "last_two_successful_previews_identical": true,
+  "runs": [
+    {
+      "file": "20261228T061532043187Z.json",
+      "version": "0.2.0",
+      "status": "partial",
+      "candidates": [
+        3,
+        3
+      ],
+      "preview_keys": [
+        "TuoitrekhoaCongngheThongtinSGU:1692780475968831",
+        "TuoitrekhoaCongngheThongtinSGU:1690529142860631",
+        "TuoitrekhoaCongngheThongtinSGU:1689723366274542",
+        "TruongDaihocSaiGon.SGU:1488059703478294",
+        "TuoitrekhoaCongngheThongtinSGU:1688384316408447",
+        "TuoitrekhoaCongngheThongtinSGU:1688968423016703",
+        "TruongDaihocSaiGon.SGU:1487325213551743",
+        "TruongDaihocSaiGon.SGU:1484195333864731",
+        "TruongDaihocSaiGon.SGU:1479866960964235",
+        "TruongDaihocSaiGon.SGU:1474217768195821"
+      ],
+      "archive_update": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 6,
+        "preserved_captions": 0,
+        "by_page": {
+          "TruongDaihocSaiGon.SGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 3,
+            "preserved_captions": 0
+          },
+          "TuoitrekhoaCongngheThongtinSGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 3,
+            "preserved_captions": 0
+          }
+        },
+        "archive_total": 10
+      }
+    },
+    {
+      "file": "20261228T061659740022Z.json",
+      "version": "0.2.0",
+      "status": "ok_with_warnings",
+      "candidates": [
+        24,
+        24
+      ],
+      "preview_keys": [
+        "TuoitrekhoaCongngheThongtinSGU:1692780475968831",
+        "TuoitrekhoaCongngheThongtinSGU:1690529142860631",
+        "TuoitrekhoaCongngheThongtinSGU:1689723366274542",
+        "TruongDaihocSaiGon.SGU:1488059703478294",
+        "TuoitrekhoaCongngheThongtinSGU:1688384316408447",
+        "TuoitrekhoaCongngheThongtinSGU:1688968423016703",
+        "TruongDaihocSaiGon.SGU:1487325213551743",
+        "TruongDaihocSaiGon.SGU:1484195333864731",
+        "TruongDaihocSaiGon.SGU:1479866960964235",
+        "TruongDaihocSaiGon.SGU:1474217768195821"
+      ],
+      "archive_update": {
+        "inserted": 38,
+        "updated": 0,
+        "unchanged": 10,
+        "preserved_captions": 0,
+        "by_page": {
+          "TruongDaihocSaiGon.SGU": {
+            "inserted": 19,
+            "updated": 0,
+            "unchanged": 5,
+            "preserved_captions": 0
+          },
+          "TuoitrekhoaCongngheThongtinSGU": {
+            "inserted": 19,
+            "updated": 0,
+            "unchanged": 5,
+            "preserved_captions": 0
+          }
+        },
+        "archive_total": 48
+      }
+    },
+    {
+      "file": "20261228T062040483631Z.json",
+      "version": "0.2.1",
+      "status": "ok_with_warnings",
+      "candidates": [
+        12,
+        12
+      ],
+      "preview_keys": [
+        "TuoitrekhoaCongngheThongtinSGU:1692780475968831",
+        "TuoitrekhoaCongngheThongtinSGU:1690529142860631",
+        "TuoitrekhoaCongngheThongtinSGU:1689723366274542",
+        "TruongDaihocSaiGon.SGU:1488059703478294",
+        "TuoitrekhoaCongngheThongtinSGU:1688384316408447",
+        "TuoitrekhoaCongngheThongtinSGU:1688968423016703",
+        "TruongDaihocSaiGon.SGU:1487325213551743",
+        "TruongDaihocSaiGon.SGU:1484195333864731",
+        "TruongDaihocSaiGon.SGU:1479866960964235",
+        "TruongDaihocSaiGon.SGU:1474217768195821"
+      ],
+      "archive_update": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 24,
+        "preserved_captions": 0,
+        "by_page": {
+          "TruongDaihocSaiGon.SGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "preserved_captions": 0
+          },
+          "TuoitrekhoaCongngheThongtinSGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "preserved_captions": 0
+          }
+        },
+        "archive_total": 48
+      }
+    },
+    {
+      "file": "20261228T062253480006Z.json",
+      "version": "0.2.1",
+      "status": "ok_with_warnings",
+      "candidates": [
+        24,
+        24
+      ],
+      "preview_keys": [
+        "TuoitrekhoaCongngheThongtinSGU:1692780475968831",
+        "TuoitrekhoaCongngheThongtinSGU:1690529142860631",
+        "TuoitrekhoaCongngheThongtinSGU:1689723366274542",
+        "TruongDaihocSaiGon.SGU:1488059703478294",
+        "TuoitrekhoaCongngheThongtinSGU:1688384316408447",
+        "TuoitrekhoaCongngheThongtinSGU:1688968423016703",
+        "TruongDaihocSaiGon.SGU:1487325213551743",
+        "TruongDaihocSaiGon.SGU:1484195333864731",
+        "TruongDaihocSaiGon.SGU:1479866960964235",
+        "TruongDaihocSaiGon.SGU:1474217768195821"
+      ],
+      "archive_update": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 48,
+        "preserved_captions": 0,
+        "by_page": {
+          "TruongDaihocSaiGon.SGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 24,
+            "preserved_captions": 0
+          },
+          "TuoitrekhoaCongngheThongtinSGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 24,
+            "preserved_captions": 0
+          }
+        },
+        "archive_total": 48
+      }
+    },
+    {
+      "file": "20261228T062328765187Z.json",
+      "version": "0.2.1",
+      "status": "ok_with_warnings",
+      "candidates": [
+        12,
+        12
+      ],
+      "preview_keys": [
+        "TuoitrekhoaCongngheThongtinSGU:1692780475968831",
+        "TuoitrekhoaCongngheThongtinSGU:1690529142860631",
+        "TuoitrekhoaCongngheThongtinSGU:1689723366274542",
+        "TruongDaihocSaiGon.SGU:1488059703478294",
+        "TuoitrekhoaCongngheThongtinSGU:1688384316408447",
+        "TuoitrekhoaCongngheThongtinSGU:1688968423016703",
+        "TruongDaihocSaiGon.SGU:1487325213551743",
+        "TruongDaihocSaiGon.SGU:1484195333864731",
+        "TruongDaihocSaiGon.SGU:1479866960964235",
+        "TruongDaihocSaiGon.SGU:1474217768195821"
+      ],
+      "archive_update": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 24,
+        "preserved_captions": 0,
+        "by_page": {
+          "TruongDaihocSaiGon.SGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "preserved_captions": 0
+          },
+          "TuoitrekhoaCongngheThongtinSGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "preserved_captions": 0
+          }
+        },
+        "archive_total": 48
+      }
+    },
+    {
+      "file": "20261228T062637479316Z.json",
+      "version": "0.2.1",
+      "status": "ok_with_warnings",
+      "candidates": [
+        12,
+        12
+      ],
+      "preview_keys": [
+        "TuoitrekhoaCongngheThongtinSGU:1692780475968831",
+        "TuoitrekhoaCongngheThongtinSGU:1690529142860631",
+        "TuoitrekhoaCongngheThongtinSGU:1689723366274542",
+        "TruongDaihocSaiGon.SGU:1488059703478294",
+        "TuoitrekhoaCongngheThongtinSGU:1688384316408447",
+        "TuoitrekhoaCongngheThongtinSGU:1688968423016703",
+        "TruongDaihocSaiGon.SGU:1487325213551743",
+        "TruongDaihocSaiGon.SGU:1484195333864731",
+        "TruongDaihocSaiGon.SGU:1479866960964235",
+        "TruongDaihocSaiGon.SGU:1474217768195821"
+      ],
+      "archive_update": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 24,
+        "preserved_captions": 0,
+        "by_page": {
+          "TruongDaihocSaiGon.SGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "preserved_captions": 0
+          },
+          "TuoitrekhoaCongngheThongtinSGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 12,
+            "preserved_captions": 0
+          }
+        },
+        "archive_total": 48
+      }
+    },
+    {
+      "file": "20261228T064458521324Z.json",
+      "version": "0.2.2",
+      "status": "ok_with_warnings",
+      "candidates": [
+        6,
+        6
+      ],
+      "preview_keys": [
+        "TuoitrekhoaCongngheThongtinSGU:1692780475968831",
+        "TuoitrekhoaCongngheThongtinSGU:1690529142860631",
+        "TuoitrekhoaCongngheThongtinSGU:1689723366274542",
+        "TruongDaihocSaiGon.SGU:1488059703478294",
+        "TuoitrekhoaCongngheThongtinSGU:1688384316408447",
+        "TuoitrekhoaCongngheThongtinSGU:1688968423016703",
+        "TruongDaihocSaiGon.SGU:1487325213551743",
+        "TruongDaihocSaiGon.SGU:1484195333864731",
+        "TruongDaihocSaiGon.SGU:1479866960964235",
+        "TruongDaihocSaiGon.SGU:1474217768195821"
+      ],
+      "archive_update": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "preserved_captions": 0,
+        "by_page": {
+          "TruongDaihocSaiGon.SGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 5,
+            "preserved_captions": 0
+          },
+          "TuoitrekhoaCongngheThongtinSGU": {
+            "inserted": 0,
+            "updated": 0,
+            "unchanged": 5,
+            "preserved_captions": 0
+          }
+        },
+        "archive_total": 48
+      }
+    }
+  ],
+  "facebook_recall_percent": null,
+  "caption_accuracy_percent": null,
+  "unmeasured": "No independent complete Page inventory or multi-day latency benchmark; passing these checks does not establish 99% recall",
+  "remaining_api_warnings": [
+    "A server error missing_required_variable_value occured. Check server logs for details."
+  ],
+  "ocr_implemented": false
+}

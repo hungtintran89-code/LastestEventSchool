@@ -1,0 +1,23 @@
+{
+  "reviewed_at": "2026-12-28T06:44:50.410490+00:00",
+  "upstream_commit": "0dccf9f378622930994ed9e7e7989f70fb9367a8",
+  "defender_scanner": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26110.10-0\\MpCmdRun.exe",
+  "files": {
+    "__init__.py": "5f7efc5539dd97004f16a7e7f01524f72dc3f17dd286af7a5b8f197146b34ef9",
+    "cli.py": "f89ccb6440a60b762931087716cfe296d424a1cf9d026ba9fb2db0c33c45de0a",
+    "collector.py": "28ff289e223931ed6f12e07359d83b8bade74e3c265d344b023bf877b42738a1",
+    "config.json": "86e3c16180a31d381f9023a4d1560fe9c2d4dfcca1ffb2d5970e93d0619e9684",
+    "diagnostics.py": "1f8a3dea4e77c4499301d367c2906b3bf8ce3b67c96f8f15b1ae025c524f62f7",
+    "LICENSE.upstream": "673fc3664e8dfe80e3426f8ab0d35e05acf089432de5b5696d971d582505fb4d",
+    "protocol.py": "53934f8420b1e31c3bfa966be920e769f2f7494a192f05f2868fcc4892698d2a",
+    "references.py": "f528faf45044a87ee6bec5ca8c99d9b1f5de54c1888718efa94012ad84130b91",
+    "state.py": "b551bd026559891e00daa17c72eb279be324a7162b53bd192ab2940f18ec2cae",
+    "tests/test_collector.py": "71ae86c69bc4bf0ff357570b5b7cdd7f1f43197277cf55fddd5e40c967a2087f",
+    "tests/test_references.py": "7f279c93352640b66b30c930dfa1d25c26027f71675a6761b24e6b5f6e2c43ff",
+    "tests/test_state.py": "8252dbbb9d4db10dfba3a8178397e84bd1490cba946b8625681284fd38bb96d3",
+    "verify_outputs.py": "c520abe4b2b59686d0d246a2709f74f2a48767fac50298a6c052a68dec9f900e"
+  },
+  "controller_sha256": "d68008cea17e597b41a6efbb4a173244cc0f026e7c48c7a8ea0514afc4c191a9",
+  "review_scope": "Reviewed 0.2.2 five-post normal mode, explicit wider reconciliation, disjoint-window warning and existing controls; Defender clean; 49 offline tests passed; no new dependencies",
+  "limitations": "Manual review, clean antivirus scans and hashes reduce risk; they do not certify absence of all malware"
+}

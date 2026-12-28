@@ -1,0 +1,104 @@
+{
+  "migrated_at": "2026-12-28T07:18:01.537784+00:00",
+  "content_policy": "Original text retained; added historical notice and updated relative Markdown link targets only",
+  "documents": [
+    {
+      "old_path": "docs/02_TRAI_NGHIEM_VA_WORKFLOW.md",
+      "archive_path": "docs/archive/02_TRAI_NGHIEM_VA_WORKFLOW.md",
+      "operation": "move",
+      "original_sha256": "033753151ab8aa88864a3758fe0c651168a2e0276049c434002fc2237a93b8f4",
+      "archived_sha256": "b713eda1e33eb24f3b25404e1e4ca1d4c144a3616340c75c61bac5a2b897deee"
+    },
+    {
+      "old_path": "docs/04_KHAO_SAT_NGUON.md",
+      "archive_path": "docs/archive/04_KHAO_SAT_NGUON.md",
+      "operation": "move",
+      "original_sha256": "5939e7df2f49c25c7d5ec21b6f78d4d507c5d084e3bbc7ebb240f06ef565e7eb",
+      "archived_sha256": "61d80d820c5e5783da92d49f614ac173d14935939338e6597330490cbb7f932e"
+    },
+    {
+      "old_path": "docs/03_PHAM_VI_MVP.md",
+      "archive_path": "docs/archive/03_PHAM_VI_MVP.md",
+      "operation": "move",
+      "original_sha256": "10c728990c1c2a7392a82e5a6c0737a5646ddf2b7975aa5f8abf13cbe9bbe77c",
+      "archived_sha256": "95f6587e03972eb8a71ab88fbe111555cdb6a7e933f765f19922f2632a0d0657"
+    },
+    {
+      "old_path": "docs/01_DANH_GIA_KHA_THI.md",
+      "archive_path": "docs/archive/01_DANH_GIA_KHA_THI.md",
+      "operation": "move",
+      "original_sha256": "c66fb6eab6bb6cf3ed35cfe5c23625ab553e2b7c9bc02a454da93e77ee87e0ae",
+      "archived_sha256": "9b5fd9c61a96f481c3f437bba8a32f914fa43f68acafa2c0dab085978e2bb024"
+    },
+    {
+      "old_path": "Y_TUONG_DU_AN.md",
+      "archive_path": "docs/archive/Y_TUONG_DU_AN.md",
+      "operation": "move",
+      "original_sha256": "9fbd688f6fccb5d357fa2b22a3ffef0cca1f7ed51538238d0d3f10d904f56479",
+      "archived_sha256": "14d3e23af7c4a910f63cc88e5cbda9216e30af53bb67d793a6fa3a69036b9ccf"
+    },
+    {
+      "old_path": "docs/00_TOM_TAT_Y_TUONG.md",
+      "archive_path": "docs/archive/00_TOM_TAT_Y_TUONG.md",
+      "operation": "move",
+      "original_sha256": "f0e1288a778b5125e0eea3fce529ca46343993f9a2a89586a1af9b4ac223b975",
+      "archived_sha256": "a81d30bcbdf1edac6f57cd69b55ba675c29ff72bd6738f5aafbf0fe03ede5c9d"
+    },
+    {
+      "old_path": "docs/07_LAY_TIN_FACEBOOK.md",
+      "archive_path": "docs/archive/07_LAY_TIN_FACEBOOK.md",
+      "operation": "move",
+      "original_sha256": "5e71b4ce623131e807d65b56f3ff5e6f477698fe18c6a5b38c6097a430329620",
+      "archived_sha256": "6cb2c82cfd6ba76b9bd6d8b0fcd00259f1a98a90d5d54fdae58d735e2653564f"
+    },
+    {
+      "old_path": "docs/05_KIEM_CHUNG_VA_RA_MAT.md",
+      "archive_path": "docs/archive/05_KIEM_CHUNG_VA_RA_MAT.md",
+      "operation": "move",
+      "original_sha256": "fbcc2eef0cab90fcd4b5562f53ef0abec6a32009a27bf15df51cc21b6e1d9ee3",
+      "archived_sha256": "22e5aab9e3adc9f81507b409c71d9a16c8e8a83e2912e94ee9a107dfaf106d20"
+    },
+    {
+      "old_path": "docs/07_WORKFLOW_TONG_THE.md",
+      "archive_path": "docs/archive/07_WORKFLOW_TONG_THE.md",
+      "operation": "move",
+      "original_sha256": "6cae7a726966acf4b433ae001d3ba55d8d6202994797484ff30788f6397e84c4",
+      "archived_sha256": "093867d716226cb2aab2513b6941e1155cfa57b2ce7ad5632ddb958eeb42c3a2"
+    },
+    {
+      "old_path": "docs/06_VAN_HANH_VA_MO_RONG.md",
+      "archive_path": "docs/archive/06_VAN_HANH_VA_MO_RONG.md",
+      "operation": "move",
+      "original_sha256": "89306702d42be713782036cb04f34198486ae75d5843f70341ecaf60fc5154b0",
+      "archived_sha256": "acb2e2745782544fdecd7f6264bb5c9c48b9f60cc4b35da40be00eb17296321e"
+    },
+    {
+      "old_path": "docs/08_KET_QUA_CHAY_THU_REPO_FACEBOOK.md",
+      "archive_path": "docs/archive/08_KET_QUA_CHAY_THU_REPO_FACEBOOK.md",
+      "operation": "move",
+      "original_sha256": "7be635b0cd66dc620becb765721bc2fc298a61393beb41c2e2abf946d812142f",
+      "archived_sha256": "219cae33b94c155b613d1b27700713e9b9e9b56c7203538fecc778f527173e7c"
+    },
+    {
+      "old_path": "docs/08_WORKFLOW_HE_THONG.md",
+      "archive_path": "docs/archive/08_WORKFLOW_HE_THONG.md",
+      "operation": "move",
+      "original_sha256": "5d7d07e14e96edc3b517c624cd88177e28fa5379dc12ffa6f92779bde2b55d59",
+      "archived_sha256": "d89d2dbc9a294fb2abc62a2529eff9253cbc4b6f54407aec3a03be3aa050820d"
+    },
+    {
+      "old_path": "idea/04_FACEBOOK_COLLECTION_IDEA.md",
+      "archive_path": "docs/archive/IDEA_04_FACEBOOK_COLLECTION_IDEA.md",
+      "operation": "snapshot_before_summary_update",
+      "original_sha256": "830c17dd52a30e6d0ba0282b2c9590c1a1a7b412012d77f47810e8db7f0a14bd",
+      "archived_sha256": "f897fd27d10648bd9d5122a9279ab5741efa4156fcdf0a052ee3df1a9d08f9df"
+    },
+    {
+      "old_path": "idea/06_FIVE_POST_SYNC_PROPOSAL.md",
+      "archive_path": "docs/archive/IDEA_06_FIVE_POST_SYNC_PROPOSAL.md",
+      "operation": "snapshot_before_summary_update",
+      "original_sha256": "843186c33582e2e8231dfba8ccbc5991bb8c5268b7b0cc27ca956e2e16a66a99",
+      "archived_sha256": "5d1ef578fcce92619edc8b9659d260810eae8333a958a4bb95c186dd8ea9ceea"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# A deployment container must explicitly set SERVER_ADDRESS=0.0.0.0.
+# Only minimal health is public. Data/worker settings are introduced in later milestones.
+server:
+  shutdown: graceful
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s

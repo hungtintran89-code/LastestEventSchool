@@ -1,0 +1,668 @@
+{
+  "collected_at": "2026-12-28T06:15:32.043187+00:00",
+  "collector_version": "0.2.0",
+  "personal_credentials_used": false,
+  "requested_posts_per_page": 5,
+  "pages": [
+    {
+      "handle": "TruongDaihocSaiGon.SGU",
+      "name": "Trường Đại học Sài Gòn",
+      "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU",
+      "page_id": "100068228343950",
+      "observed_title": "Trường Đại học Sài Gòn | Ho Chi Minh City ",
+      "posts": [
+        {
+          "link": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid0oLaDMmVa1qbqmm5xNkkMJ2WvnAtERYzMY7h9CLKYCkWWSzikDwGHwDbW1Zdv7DGPl",
+          "context": "#ThôngBáoSGU\nVề lịch nghỉ tết Dương lịch năm 2027\n---\nCăn cứ thông báo số 4077/TB-ĐHSG ban hành ngày 22/12/2026 của Hiệu trưởng Trường Đại học Sài Gòn về việc treo cờ Tổ quốc và nghỉ tết Dương lịch năm 2027, Trường Đại học Sài Gòn thông báo đến toàn thể viên chức, người lao động (VCNLĐ) như sau:\n✳️Thời gian nghỉ tết Dương lịch\n- VCNLĐ nghỉ tết Dương lịch vào ngày 01/01/2027 (thứ Sáu).\n\n- Giảng viên, giáo viên căn cứ vào biên chế năm học để chủ động bố trí lịch dạy bù phù hợp nhằm đảm bảo kế hoạch giảng dạy, học tập; nghiêm túc thực hiện việc báo cáo lịch nghỉ và dạy bù về Phòng Kiểm tra – Pháp chế. Thông báo lịch nghỉ tết Dương lịch đến học sinh, sinh viên, học viên, nghiên cứu sinh (người học) để biết và thực hiện.\n- VCNLĐ và người học treo cờ Tổ quốc tại nơi cư trú; thực hiện tốt chủ trương nghỉ tết an toàn, tiết kiệm, lành mạnh và văn minh; giữ gìn trật tự an toàn xã hội, an toàn giao thông; phòng, chống cháy nổ; phòng, tránh các tệ nạn xã hội, tai nạn, thương tích.\n\n-----\n#TếtDươngLịchSGU2027"
+        },
+        {
+          "link": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid02JTj5CRyj75dedp8H5dbD9H1aQXDYzGgPwoAEAwzmnoQ3Aij34NmXHAXDsSkwroB7l",
+          "context": ""
+        },
+        {
+          "link": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid02NJqqTA9mHwrrJBZMJsDf5s3nGToH73Z8jn4nVzwoBRaoErXP7RFhyo9pUaBMRfJl",
+          "context": ""
+        }
+      ],
+      "metadata": [
+        {
+          "post_id": "1488059703478294",
+          "page_id": "100068228343950",
+          "published_at": "2026-12-22T07:30:19+00:00",
+          "timestamp": 1797924619,
+          "content_status": "provided",
+          "content_origin": "page_caption",
+          "caption_path": "message.text",
+          "shared_caption_path": null,
+          "media_types": [],
+          "context_length": 1011,
+          "context_sha256": "1b986d121672680a1b2475044dcb09c749a42635613cf81cb4b114032285c760",
+          "is_shared": false,
+          "explicitly_truncated": false
+        },
+        {
+          "post_id": "1487325213551743",
+          "page_id": "100068228343950",
+          "published_at": "2026-12-21T15:37:15+00:00",
+          "timestamp": 1797867435,
+          "content_status": "photo_without_caption_in_response",
+          "content_origin": "not_provided",
+          "caption_path": null,
+          "shared_caption_path": null,
+          "media_types": [
+            "photo"
+          ],
+          "context_length": 0,
+          "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "is_shared": false,
+          "explicitly_truncated": false
+        },
+        {
+          "post_id": "1484195333864731",
+          "page_id": "100068228343950",
+          "published_at": "2026-12-18T14:45:11+00:00",
+          "timestamp": 1797605111,
+          "content_status": "photo_without_caption_in_response",
+          "content_origin": "not_provided",
+          "caption_path": null,
+          "shared_caption_path": null,
+          "media_types": [
+            "photo"
+          ],
+          "context_length": 0,
+          "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "is_shared": false,
+          "explicitly_truncated": false
+        }
+      ],
+      "collected_posts": [
+        {
+          "link": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid0oLaDMmVa1qbqmm5xNkkMJ2WvnAtERYzMY7h9CLKYCkWWSzikDwGHwDbW1Zdv7DGPl",
+          "context": "#ThôngBáoSGU\nVề lịch nghỉ tết Dương lịch năm 2027\n---\nCăn cứ thông báo số 4077/TB-ĐHSG ban hành ngày 22/12/2026 của Hiệu trưởng Trường Đại học Sài Gòn về việc treo cờ Tổ quốc và nghỉ tết Dương lịch năm 2027, Trường Đại học Sài Gòn thông báo đến toàn thể viên chức, người lao động (VCNLĐ) như sau:\n✳️Thời gian nghỉ tết Dương lịch\n- VCNLĐ nghỉ tết Dương lịch vào ngày 01/01/2027 (thứ Sáu).\n\n- Giảng viên, giáo viên căn cứ vào biên chế năm học để chủ động bố trí lịch dạy bù phù hợp nhằm đảm bảo kế hoạch giảng dạy, học tập; nghiêm túc thực hiện việc báo cáo lịch nghỉ và dạy bù về Phòng Kiểm tra – Pháp chế. Thông báo lịch nghỉ tết Dương lịch đến học sinh, sinh viên, học viên, nghiên cứu sinh (người học) để biết và thực hiện.\n- VCNLĐ và người học treo cờ Tổ quốc tại nơi cư trú; thực hiện tốt chủ trương nghỉ tết an toàn, tiết kiệm, lành mạnh và văn minh; giữ gìn trật tự an toàn xã hội, an toàn giao thông; phòng, chống cháy nổ; phòng, tránh các tệ nạn xã hội, tai nạn, thương tích.\n\n-----\n#TếtDươngLịchSGU2027",
+          "metadata": {
+            "post_id": "1488059703478294",
+            "page_id": "100068228343950",
+            "published_at": "2026-12-22T07:30:19+00:00",
+            "timestamp": 1797924619,
+            "content_status": "provided",
+            "content_origin": "page_caption",
+            "caption_path": "message.text",
+            "shared_caption_path": null,
+            "media_types": [],
+            "context_length": 1011,
+            "context_sha256": "1b986d121672680a1b2475044dcb09c749a42635613cf81cb4b114032285c760",
+            "is_shared": false,
+            "explicitly_truncated": false
+          }
+        },
+        {
+          "link": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid02JTj5CRyj75dedp8H5dbD9H1aQXDYzGgPwoAEAwzmnoQ3Aij34NmXHAXDsSkwroB7l",
+          "context": "",
+          "metadata": {
+            "post_id": "1487325213551743",
+            "page_id": "100068228343950",
+            "published_at": "2026-12-21T15:37:15+00:00",
+            "timestamp": 1797867435,
+            "content_status": "photo_without_caption_in_response",
+            "content_origin": "not_provided",
+            "caption_path": null,
+            "shared_caption_path": null,
+            "media_types": [
+              "photo"
+            ],
+            "context_length": 0,
+            "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "is_shared": false,
+            "explicitly_truncated": false
+          }
+        },
+        {
+          "link": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid02NJqqTA9mHwrrJBZMJsDf5s3nGToH73Z8jn4nVzwoBRaoErXP7RFhyo9pUaBMRfJl",
+          "context": "",
+          "metadata": {
+            "post_id": "1484195333864731",
+            "page_id": "100068228343950",
+            "published_at": "2026-12-18T14:45:11+00:00",
+            "timestamp": 1797605111,
+            "content_status": "photo_without_caption_in_response",
+            "content_origin": "not_provided",
+            "caption_path": null,
+            "shared_caption_path": null,
+            "media_types": [
+              "photo"
+            ],
+            "context_length": 0,
+            "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "is_shared": false,
+            "explicitly_truncated": false
+          }
+        }
+      ],
+      "diagnostics": {
+        "status": "partial",
+        "candidate_count": 3,
+        "batches": 1,
+        "timeline_exhausted": false,
+        "selection": "newest by published time within the bounded public candidate window",
+        "warnings": [
+          "No continuation cursor; newest selection is limited to the returned candidate window"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU/posts/pfbid02JTj5CRyj75dedp8H5dbD9H1aQXDYzGgPwoAEAwzmnoQ3Aij34NmXHAXDsSkwroB7l",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU/posts/pfbid02JTj5CRyj75dedp8H5dbD9H1aQXDYzGgPwoAEAwzmnoQ3Aij34NmXHAXDsSkwroB7l",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU/posts/pfbid02NJqqTA9mHwrrJBZMJsDf5s3nGToH73Z8jn4nVzwoBRaoErXP7RFhyo9pUaBMRfJl",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TruongDaihocSaiGon.SGU/posts/pfbid02NJqqTA9mHwrrJBZMJsDf5s3nGToH73Z8jn4nVzwoBRaoErXP7RFhyo9pUaBMRfJl",
+            "status": 200
+          }
+        ],
+        "upstream_warnings": [
+          {
+            "message": "A server error missing_required_variable_value occured. Check server logs for details.",
+            "severity": "WARNING"
+          }
+        ],
+        "stop_reason": "missing_cursor",
+        "batch_error": null,
+        "caption_fallbacks": [
+          {
+            "post_id": "1487325213551743",
+            "status": "no_additional_caption"
+          },
+          {
+            "post_id": "1484195333864731",
+            "status": "no_additional_caption"
+          }
+        ],
+        "newest_coverage": "unverified_public_window_only",
+        "content_completeness": "not_verified_against_facebook_ui",
+        "seconds": 2.995
+      }
+    },
+    {
+      "handle": "TuoitrekhoaCongngheThongtinSGU",
+      "name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+      "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU",
+      "page_id": "100057106853723",
+      "observed_title": "Tuổi trẻ Khoa Công nghệ Thông tin SGU | Ho Chi Minh City ",
+      "posts": [
+        {
+          "link": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid0f1kkYYAqrKg1iBTDzLRKLvtYaoZgB9PjKWZ1i3Fjw8ewTZRAMYogLNJubqghrytyl",
+          "context": "🚀 AWS STUDENT BUILDER GROUP SGU - TUYỂN THÀNH VIÊN 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) trân trọng thông báo chính thức mở đơn tuyển thành viên mới. Đây là cơ hội dành cho những bạn trẻ không chỉ có niềm yêu thích với Cloud và AI, mà còn mang trong mình tư duy của một người kiến tạo (Builder) – dám thử thách, không ngừng học hỏi và khao khát biến ý tưởng thành sản phẩm thực tế. Dù bạn đang tìm kiếm một môi trường để trau dồi chuyên môn, rèn luyện kỹ năng hay đơn giản là tìm những người đồng đội cùng tần số để gắn bó dài lâu, ASBG SGU luôn sẵn sàng chào đón bạn cùng viết nên hành trình rực rỡ phía trước.\n\n📅 THÔNG TIN ĐỢT TUYỂN\n   👤 Đối tượng: Tất cả sinh viên Khoa Công nghệ Thông tin đang theo học tại Trường Đại học Sài Gòn (SGU).\n\n    ⏱️ Thời gian dự kiến: \n         - Mở đơn đăng ký: 25/12/2026 - 04/01/2027 \n         - Chuỗi Training: Dự kiến 4 buổi trong 1 tháng \n\n    📩 Link đơn ứng tuyển: https://forms.gle/cGbyzutgueNEkQq69 \n\n_________________________________ \n📌 CÁC BAN TRONG AWS STUDENT BUILDER GROUP SGU\n   💻 Ban Phát triển Kỹ thuật (Technical Development) \n   🎨 Ban Truyền thông và Đối ngoại (Media & External Relations)\n_________________________________ \n🧭 LỘ TRÌNH TRỞ THÀNH THÀNH VIÊN CHÍNH THỨC\n  1️⃣ Bước 1 – Đăng ký Form (Online): Ứng viên điền đầy đủ thông tin trong form đăng ký, chia sẻ về sự quan tâm của bạn dành cho Cloud, AI, tinh thần học hỏi và định hướng gắn bó lâu dài cùng CLB.\n\n  2️⃣ Bước 2 – Tham gia chuỗi Training (4 buổi/tháng): Chuỗi hoạt động đầu tiên của CLB, giúp bạn trang bị kiến thức nền tảng trước khi bước vào thực chiến.\n\n  3️⃣ Bước 3 – Đánh giá sau Training: Sau chuỗi Training, các bạn sẽ hoàn thành một bài kiểm tra ngắn để tổng kết kiến thức. Kết quả này sẽ giúp CLB phân công công việc và định hướng bạn vào ban phù hợp nhất với thế mạnh của bản thân.\n_________________________________ \n🔥 CƠ HỘI KHI TRỞ THÀNH THÀNH VIÊN\n  - Tham gia các dự án, workshop và sự kiện độc quyền cùng cộng đồng AWS.\n  - Được đào tạo từ cơ bản đến nâng cao về Cloud, AI/ML, DevOps, Generative AI,...\n  - Rèn luyện kỹ năng làm việc nhóm, sáng tạo nội dung, thiết kế, đối ngoại và quản lý dự án.\n🌟 Cùng AWS Student Builder Group SGU khởi đầu hành trình khám phá, học hỏi và bứt phá cùng công nghệ điện toán đám mây! 🚀\n=============================\n🚀 AWS STUDENT BUILDER GROUP SGU - NEW MEMBER RECRUITMENT 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) is excited to announce the official opening of new member recruitment. This is an opportunity for young talents who are not only passionate about Cloud and AI, but also carry the mindset of a Builder – daring to take on challenges, continuously learning, and eager to turn ideas into real-world products. Whether you are looking for an environment to sharpen your expertise, hone your skills, or simply find like-minded teammates for a long-term journey, ASBG SGU is always ready to welcome you as we write the next brilliant chapter together.\n\n📅 RECRUITMENT INFORMATION\n  👤 Eligibility: All current students of the Faculty of Information Technology at Saigon University (SGU).\n\n  ⏱️ Timeline:\n      - Application Form: Dec 25, 2026 – Jan 04, 2027 \n      - Training Series: 4 sessions over 1 month\n  📩 Application Form Link: https://forms.gle/cGbyzutgueNEkQq69 \n_________________________________ \n📌 DEPARTMENTS IN AWS STUDENT BUILDER GROUP SGU\n  💻 Technical Development \n  🎨 Media & External Relations\n_________________________________ \n🧭 RECRUITMENT JOURNEY\n  1️⃣ Step 1 – Application Form (Online): Fill out the registration form completely, sharing your interest in Cloud & AI, willingness to learn, and commitment to growing with the club.\n\n  2️⃣ Step 2 – Training Series (4 sessions/month): Our very first event series, designed to equip you with foundational knowledge before diving into hands-on projects.\n\n  3️⃣ Step 3 – Post-Training Assessment: After the training series, you will complete a short assessment to wrap up what you have learned. The results will help the club assign tasks and match you with the department that best fits your strengths.\n_________________________________ \n🔥 BENEFITS OF BECOMING A MEMBER\n  - Participate in exclusive projects, workshops, and events with the AWS community.\n  - Receive training from basics to advanced levels in Cloud, AI/ML, DevOps, Generative AI,...\n  - Develop teamwork, content creation, design, external relations, and project management skills.\n🌟 Join AWS Student Builder Group SGU to kickstart your journey of exploration, learning, and growth with cloud technology! 🚀\n_________________________________ \n✨ Connect – Learn – Lead.\n 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: AWS Student Builder Group Saigon University\n 𝐄𝐦𝐚𝐢𝐥: awsstudentbuildergroup.sgu@gmail.com \n 𝐋𝐢𝐧𝐤𝐞𝐝𝐈𝐧: https://www.linkedin.com/company/aws-cloud-club-sgu/ \n 𝐌𝐞𝐞𝐭𝐮𝐩: https://www.meetup.com/aws-cloud-club-at-saigon-university/ \n\n#SGU #AWSStudentBuilderGroupSGU #ASBGSGU"
+        },
+        {
+          "link": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid0WKXqa4CVQiAeiJpuJ22Qn5fkusqEjXGwx2SzZhoJkdg9Npjfjv2vXGZAyinfEr4Fl",
+          "context": "🇻🇳 MINIGAME 22/12 - CÔNG BỐ ĐÁP ÁN: TIẾP LỬA TRUYỀN THỐNG 🇻🇳\n\n📣 Trong kỷ nguyên số không ngừng chuyển mình, việc giữ vững bản lĩnh và phát huy tinh thần “Bộ đội Cụ Hồ” của thế hệ cha anh trên không gian mới là trách nhiệm đầy tự hào của tuổi trẻ. Hưởng ứng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân, Minigame ô chữ đã hoàn thành sứ mệnh tạo ra một sân chơi bổ ích, giúp sinh viên ôn lại những dấu mốc lịch sử hào hùng và củng cố niềm tự hào dân tộc. ❣️\n\n💌 Sau thời gian diễn ra sôi nổi và nhận được sự hưởng ứng nhiệt tình từ các bạn sinh viên, Ban Chấp hành Đoàn - Hội Khoa Công nghệ Thông tin trân trọng công bố đáp án chính thức của Minigame \"Tiếp lửa truyền thống\".\n\n🛎️ Mời các bạn cùng đối chiếu kết quả của 10 câu hỏi hàng ngang và từ khóa hàng dọc bí ẩn thông qua hình ảnh đính kèm bên dưới bài viết này.\n\n💙 Công nghệ giúp chúng ta vươn xa hơn, nhưng chính truyền thống lịch sử và lòng biết ơn mới là nền tảng vững chắc cho mỗi bước tiến. Ngày 22/12 không chỉ là dịp để chúng ta giải đố, mà còn là cơ hội để mỗi sinh viên CNTT nuôi dưỡng tinh thần trách nhiệm, sẵn sàng dùng trí tuệ để bảo vệ và xây dựng Tổ quốc trong thời đại mới.\n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#ITSGU #CNTT #QDNDVN2212 #MINIGAME #TIEPLUATRUYENTHONG #KHATVONGTUOITRE"
+        },
+        {
+          "link": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid02QXP9q2E2TVYWcHrSAqZUTFBN92gsRYyh9GyLxNBeDrh5PtLJw78W6Gq1D7msTj3Yl",
+          "context": "✨ MỖI NGÀY MỘT TIN TỐT – MỖI TUẦN MỘT CÂU CHUYỆN ĐẸP ✨\n\n🚀 DẤU ẤN CNTT SGU TẠI HACKATHON HCM-UTE MỞ RỘNG LẦN IX – 2026 🚀 \n\n🏆Tại Hackathon HCM-UTE mở rộng lần IX – năm 2026 vừa qua, bốn mảnh ghép đến từ Khoa Công nghệ Thông tin – Trường Đại học Sài Gòn đã cùng nhau viết nên một hành trình thật đáng nhớ: tranh luận không ngừng, sửa lỗi liên tục, chạy đua với thời gian và rồi vỡ òa khi được gọi tên ở vị trí cao nhất — Giải Nhất chung cuộc!\n\n💫Đằng sau kết quả ấy là sự đồng hành của bốn bạn sinh viên: \n    🏅Sinh viên Đỗ Duy Quý – Lớp: DCT1231\n    🏅Sinh viên Dương Tùng Thiện – Lớp: DCT1232\n    🏅Sinh viên Nguyễn Hoàng Anh – Lớp: DCT1236\n    🏅Sinh viên Võ Thành Tài – Lớp: DCT1241\n\n🔥Không chỉ là một chiếc cúp hay một giải thưởng, đây còn là minh chứng rõ nét nhất cho tinh thần: “Dám thử thách – Dám sáng tạo – Dám bứt phá” của tuổi trẻ Khoa Công nghệ Thông tin SGU. Cảm ơn các bạn vì đã tạo nên một \"câu chuyện đẹp\" đầy cảm hứng, tiếp lửa cho bao thế hệ sinh viên IT tự tin vươn ra những sân chơi lớn! \n\n--------------------------------------------\n📥 \"Hộp thư tin tốt\" Khoa CNTT vẫn luôn mở!\nBạn có vừa bắt gặp một hành động tử tế, một khoảnh khắc đẹp hay một thành tích đáng tự hào của sinh viên Khoa mình? Đừng giữ riêng, gửi ngay về cho Đoàn - Hội Khoa CNTT tại: https://forms.gle/pcNKFBpuXbMpvPvF7 để chúng mình cùng lan tỏa năng lượng tích cực nhé! \n--------------------------------------------\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#SGUnghidungsongdep #ITSGU #CNTT #HackathonHCMUTE2026 #SGU #KHATVONGTUOITRE"
+        }
+      ],
+      "metadata": [
+        {
+          "post_id": "1692780475968831",
+          "page_id": "100057106853723",
+          "published_at": "2026-12-25T06:09:27+00:00",
+          "timestamp": 1798178967,
+          "content_status": "provided",
+          "content_origin": "page_caption",
+          "caption_path": "message.text",
+          "shared_caption_path": "message.text",
+          "media_types": [],
+          "context_length": 4866,
+          "context_sha256": "96244142b59b02ba879139b0a5bc8176bd28f87f640d98fd13102f9c0a8cdcf2",
+          "is_shared": true,
+          "explicitly_truncated": false
+        },
+        {
+          "post_id": "1690529142860631",
+          "page_id": "100057106853723",
+          "published_at": "2026-12-23T13:00:15+00:00",
+          "timestamp": 1798030815,
+          "content_status": "provided",
+          "content_origin": "page_caption",
+          "caption_path": "message.text",
+          "shared_caption_path": null,
+          "media_types": [
+            "photo"
+          ],
+          "context_length": 1501,
+          "context_sha256": "f823a8a424bad8b7de18bc060fb06e53202372a4b9e8d61ba11914f2dad64206",
+          "is_shared": false,
+          "explicitly_truncated": false
+        },
+        {
+          "post_id": "1688384316408447",
+          "page_id": "100057106853723",
+          "published_at": "2026-12-22T03:00:02+00:00",
+          "timestamp": 1797908402,
+          "content_status": "provided",
+          "content_origin": "page_caption",
+          "caption_path": "message.text",
+          "shared_caption_path": null,
+          "media_types": [
+            "photo"
+          ],
+          "context_length": 1651,
+          "context_sha256": "6382d52cee1d196377afc1963c22829fca04815488b54a8c585fcb739955ae62",
+          "is_shared": false,
+          "explicitly_truncated": false
+        }
+      ],
+      "collected_posts": [
+        {
+          "link": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid0f1kkYYAqrKg1iBTDzLRKLvtYaoZgB9PjKWZ1i3Fjw8ewTZRAMYogLNJubqghrytyl",
+          "context": "🚀 AWS STUDENT BUILDER GROUP SGU - TUYỂN THÀNH VIÊN 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) trân trọng thông báo chính thức mở đơn tuyển thành viên mới. Đây là cơ hội dành cho những bạn trẻ không chỉ có niềm yêu thích với Cloud và AI, mà còn mang trong mình tư duy của một người kiến tạo (Builder) – dám thử thách, không ngừng học hỏi và khao khát biến ý tưởng thành sản phẩm thực tế. Dù bạn đang tìm kiếm một môi trường để trau dồi chuyên môn, rèn luyện kỹ năng hay đơn giản là tìm những người đồng đội cùng tần số để gắn bó dài lâu, ASBG SGU luôn sẵn sàng chào đón bạn cùng viết nên hành trình rực rỡ phía trước.\n\n📅 THÔNG TIN ĐỢT TUYỂN\n   👤 Đối tượng: Tất cả sinh viên Khoa Công nghệ Thông tin đang theo học tại Trường Đại học Sài Gòn (SGU).\n\n    ⏱️ Thời gian dự kiến: \n         - Mở đơn đăng ký: 25/12/2026 - 04/01/2027 \n         - Chuỗi Training: Dự kiến 4 buổi trong 1 tháng \n\n    📩 Link đơn ứng tuyển: https://forms.gle/cGbyzutgueNEkQq69 \n\n_________________________________ \n📌 CÁC BAN TRONG AWS STUDENT BUILDER GROUP SGU\n   💻 Ban Phát triển Kỹ thuật (Technical Development) \n   🎨 Ban Truyền thông và Đối ngoại (Media & External Relations)\n_________________________________ \n🧭 LỘ TRÌNH TRỞ THÀNH THÀNH VIÊN CHÍNH THỨC\n  1️⃣ Bước 1 – Đăng ký Form (Online): Ứng viên điền đầy đủ thông tin trong form đăng ký, chia sẻ về sự quan tâm của bạn dành cho Cloud, AI, tinh thần học hỏi và định hướng gắn bó lâu dài cùng CLB.\n\n  2️⃣ Bước 2 – Tham gia chuỗi Training (4 buổi/tháng): Chuỗi hoạt động đầu tiên của CLB, giúp bạn trang bị kiến thức nền tảng trước khi bước vào thực chiến.\n\n  3️⃣ Bước 3 – Đánh giá sau Training: Sau chuỗi Training, các bạn sẽ hoàn thành một bài kiểm tra ngắn để tổng kết kiến thức. Kết quả này sẽ giúp CLB phân công công việc và định hướng bạn vào ban phù hợp nhất với thế mạnh của bản thân.\n_________________________________ \n🔥 CƠ HỘI KHI TRỞ THÀNH THÀNH VIÊN\n  - Tham gia các dự án, workshop và sự kiện độc quyền cùng cộng đồng AWS.\n  - Được đào tạo từ cơ bản đến nâng cao về Cloud, AI/ML, DevOps, Generative AI,...\n  - Rèn luyện kỹ năng làm việc nhóm, sáng tạo nội dung, thiết kế, đối ngoại và quản lý dự án.\n🌟 Cùng AWS Student Builder Group SGU khởi đầu hành trình khám phá, học hỏi và bứt phá cùng công nghệ điện toán đám mây! 🚀\n=============================\n🚀 AWS STUDENT BUILDER GROUP SGU - NEW MEMBER RECRUITMENT 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) is excited to announce the official opening of new member recruitment. This is an opportunity for young talents who are not only passionate about Cloud and AI, but also carry the mindset of a Builder – daring to take on challenges, continuously learning, and eager to turn ideas into real-world products. Whether you are looking for an environment to sharpen your expertise, hone your skills, or simply find like-minded teammates for a long-term journey, ASBG SGU is always ready to welcome you as we write the next brilliant chapter together.\n\n📅 RECRUITMENT INFORMATION\n  👤 Eligibility: All current students of the Faculty of Information Technology at Saigon University (SGU).\n\n  ⏱️ Timeline:\n      - Application Form: Dec 25, 2026 – Jan 04, 2027 \n      - Training Series: 4 sessions over 1 month\n  📩 Application Form Link: https://forms.gle/cGbyzutgueNEkQq69 \n_________________________________ \n📌 DEPARTMENTS IN AWS STUDENT BUILDER GROUP SGU\n  💻 Technical Development \n  🎨 Media & External Relations\n_________________________________ \n🧭 RECRUITMENT JOURNEY\n  1️⃣ Step 1 – Application Form (Online): Fill out the registration form completely, sharing your interest in Cloud & AI, willingness to learn, and commitment to growing with the club.\n\n  2️⃣ Step 2 – Training Series (4 sessions/month): Our very first event series, designed to equip you with foundational knowledge before diving into hands-on projects.\n\n  3️⃣ Step 3 – Post-Training Assessment: After the training series, you will complete a short assessment to wrap up what you have learned. The results will help the club assign tasks and match you with the department that best fits your strengths.\n_________________________________ \n🔥 BENEFITS OF BECOMING A MEMBER\n  - Participate in exclusive projects, workshops, and events with the AWS community.\n  - Receive training from basics to advanced levels in Cloud, AI/ML, DevOps, Generative AI,...\n  - Develop teamwork, content creation, design, external relations, and project management skills.\n🌟 Join AWS Student Builder Group SGU to kickstart your journey of exploration, learning, and growth with cloud technology! 🚀\n_________________________________ \n✨ Connect – Learn – Lead.\n 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: AWS Student Builder Group Saigon University\n 𝐄𝐦𝐚𝐢𝐥: awsstudentbuildergroup.sgu@gmail.com \n 𝐋𝐢𝐧𝐤𝐞𝐝𝐈𝐧: https://www.linkedin.com/company/aws-cloud-club-sgu/ \n 𝐌𝐞𝐞𝐭𝐮𝐩: https://www.meetup.com/aws-cloud-club-at-saigon-university/ \n\n#SGU #AWSStudentBuilderGroupSGU #ASBGSGU",
+          "metadata": {
+            "post_id": "1692780475968831",
+            "page_id": "100057106853723",
+            "published_at": "2026-12-25T06:09:27+00:00",
+            "timestamp": 1798178967,
+            "content_status": "provided",
+            "content_origin": "page_caption",
+            "caption_path": "message.text",
+            "shared_caption_path": "message.text",
+            "media_types": [],
+            "context_length": 4866,
+            "context_sha256": "96244142b59b02ba879139b0a5bc8176bd28f87f640d98fd13102f9c0a8cdcf2",
+            "is_shared": true,
+            "explicitly_truncated": false
+          }
+        },
+        {
+          "link": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid0WKXqa4CVQiAeiJpuJ22Qn5fkusqEjXGwx2SzZhoJkdg9Npjfjv2vXGZAyinfEr4Fl",
+          "context": "🇻🇳 MINIGAME 22/12 - CÔNG BỐ ĐÁP ÁN: TIẾP LỬA TRUYỀN THỐNG 🇻🇳\n\n📣 Trong kỷ nguyên số không ngừng chuyển mình, việc giữ vững bản lĩnh và phát huy tinh thần “Bộ đội Cụ Hồ” của thế hệ cha anh trên không gian mới là trách nhiệm đầy tự hào của tuổi trẻ. Hưởng ứng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân, Minigame ô chữ đã hoàn thành sứ mệnh tạo ra một sân chơi bổ ích, giúp sinh viên ôn lại những dấu mốc lịch sử hào hùng và củng cố niềm tự hào dân tộc. ❣️\n\n💌 Sau thời gian diễn ra sôi nổi và nhận được sự hưởng ứng nhiệt tình từ các bạn sinh viên, Ban Chấp hành Đoàn - Hội Khoa Công nghệ Thông tin trân trọng công bố đáp án chính thức của Minigame \"Tiếp lửa truyền thống\".\n\n🛎️ Mời các bạn cùng đối chiếu kết quả của 10 câu hỏi hàng ngang và từ khóa hàng dọc bí ẩn thông qua hình ảnh đính kèm bên dưới bài viết này.\n\n💙 Công nghệ giúp chúng ta vươn xa hơn, nhưng chính truyền thống lịch sử và lòng biết ơn mới là nền tảng vững chắc cho mỗi bước tiến. Ngày 22/12 không chỉ là dịp để chúng ta giải đố, mà còn là cơ hội để mỗi sinh viên CNTT nuôi dưỡng tinh thần trách nhiệm, sẵn sàng dùng trí tuệ để bảo vệ và xây dựng Tổ quốc trong thời đại mới.\n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#ITSGU #CNTT #QDNDVN2212 #MINIGAME #TIEPLUATRUYENTHONG #KHATVONGTUOITRE",
+          "metadata": {
+            "post_id": "1690529142860631",
+            "page_id": "100057106853723",
+            "published_at": "2026-12-23T13:00:15+00:00",
+            "timestamp": 1798030815,
+            "content_status": "provided",
+            "content_origin": "page_caption",
+            "caption_path": "message.text",
+            "shared_caption_path": null,
+            "media_types": [
+              "photo"
+            ],
+            "context_length": 1501,
+            "context_sha256": "f823a8a424bad8b7de18bc060fb06e53202372a4b9e8d61ba11914f2dad64206",
+            "is_shared": false,
+            "explicitly_truncated": false
+          }
+        },
+        {
+          "link": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/pfbid02QXP9q2E2TVYWcHrSAqZUTFBN92gsRYyh9GyLxNBeDrh5PtLJw78W6Gq1D7msTj3Yl",
+          "context": "✨ MỖI NGÀY MỘT TIN TỐT – MỖI TUẦN MỘT CÂU CHUYỆN ĐẸP ✨\n\n🚀 DẤU ẤN CNTT SGU TẠI HACKATHON HCM-UTE MỞ RỘNG LẦN IX – 2026 🚀 \n\n🏆Tại Hackathon HCM-UTE mở rộng lần IX – năm 2026 vừa qua, bốn mảnh ghép đến từ Khoa Công nghệ Thông tin – Trường Đại học Sài Gòn đã cùng nhau viết nên một hành trình thật đáng nhớ: tranh luận không ngừng, sửa lỗi liên tục, chạy đua với thời gian và rồi vỡ òa khi được gọi tên ở vị trí cao nhất — Giải Nhất chung cuộc!\n\n💫Đằng sau kết quả ấy là sự đồng hành của bốn bạn sinh viên: \n    🏅Sinh viên Đỗ Duy Quý – Lớp: DCT1231\n    🏅Sinh viên Dương Tùng Thiện – Lớp: DCT1232\n    🏅Sinh viên Nguyễn Hoàng Anh – Lớp: DCT1236\n    🏅Sinh viên Võ Thành Tài – Lớp: DCT1241\n\n🔥Không chỉ là một chiếc cúp hay một giải thưởng, đây còn là minh chứng rõ nét nhất cho tinh thần: “Dám thử thách – Dám sáng tạo – Dám bứt phá” của tuổi trẻ Khoa Công nghệ Thông tin SGU. Cảm ơn các bạn vì đã tạo nên một \"câu chuyện đẹp\" đầy cảm hứng, tiếp lửa cho bao thế hệ sinh viên IT tự tin vươn ra những sân chơi lớn! \n\n--------------------------------------------\n📥 \"Hộp thư tin tốt\" Khoa CNTT vẫn luôn mở!\nBạn có vừa bắt gặp một hành động tử tế, một khoảnh khắc đẹp hay một thành tích đáng tự hào của sinh viên Khoa mình? Đừng giữ riêng, gửi ngay về cho Đoàn - Hội Khoa CNTT tại: https://forms.gle/pcNKFBpuXbMpvPvF7 để chúng mình cùng lan tỏa năng lượng tích cực nhé! \n--------------------------------------------\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#SGUnghidungsongdep #ITSGU #CNTT #HackathonHCMUTE2026 #SGU #KHATVONGTUOITRE",
+          "metadata": {
+            "post_id": "1688384316408447",
+            "page_id": "100057106853723",
+            "published_at": "2026-12-22T03:00:02+00:00",
+            "timestamp": 1797908402,
+            "content_status": "provided",
+            "content_origin": "page_caption",
+            "caption_path": "message.text",
+            "shared_caption_path": null,
+            "media_types": [
+              "photo"
+            ],
+            "context_length": 1651,
+            "context_sha256": "6382d52cee1d196377afc1963c22829fca04815488b54a8c585fcb739955ae62",
+            "is_shared": false,
+            "explicitly_truncated": false
+          }
+        }
+      ],
+      "diagnostics": {
+        "status": "partial",
+        "candidate_count": 3,
+        "batches": 1,
+        "timeline_exhausted": false,
+        "selection": "newest by published time within the bounded public candidate window",
+        "warnings": [
+          "No continuation cursor; newest selection is limited to the returned candidate window"
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "host": "www.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 302
+          },
+          {
+            "method": "GET",
+            "host": "web.facebook.com",
+            "path": "/TuoitrekhoaCongngheThongtinSGU",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "host": "www.facebook.com",
+            "path": "/api/graphql/",
+            "status": 200
+          }
+        ],
+        "upstream_warnings": [
+          {
+            "message": "A server error missing_required_variable_value occured. Check server logs for details.",
+            "severity": "WARNING"
+          }
+        ],
+        "stop_reason": "missing_cursor",
+        "batch_error": null,
+        "caption_fallbacks": [],
+        "newest_coverage": "unverified_public_window_only",
+        "content_completeness": "not_verified_against_facebook_ui",
+        "seconds": 1.795
+      }
+    }
+  ],
+  "run_mode": "bounded_reconciliation",
+  "environment": {
+    "image_id": "sha256:eebc3651f7d34aff080535abf5bbff603c3ddfec7a7a706db9cf372889606a63",
+    "container": "latestevent-fbcollect-8ab64059b5",
+    "non_root": true,
+    "readonly_root": true,
+    "personal_directories_or_credentials_mounted": false,
+    "container_exit_code": 2
+  },
+  "security_checks": {
+    "source_manifest_matches": true,
+    "defender_exit_code": 0,
+    "defender_output": "Scan starting...\nScan finished.\nScanning C:\\TaiLieuHoc\\Project\\LatestEventSchool\\tools found no threats.",
+    "scope": "tools directory",
+    "limitation": "A clean scan and hashes do not prove absence of all malicious behavior"
+  },
+  "archive_update": {
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 6,
+    "preserved_captions": 0,
+    "by_page": {
+      "TruongDaihocSaiGon.SGU": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3,
+        "preserved_captions": 0
+      },
+      "TuoitrekhoaCongngheThongtinSGU": {
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3,
+        "preserved_captions": 0
+      }
+    },
+    "archive_total": 10
+  },
+  "mock_check": {
+    "status": "reference_contained",
+    "reference_link": "https://web.facebook.com/share/p/19cyGZC5Dt/",
+    "comparison": "NFC Unicode and whitespace normalization; contains means all reference text is present with additional source text retained",
+    "matches": [
+      {
+        "page": "TruongDaihocSaiGon.SGU",
+        "link": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/pfbid0oLaDMmVa1qbqmm5xNkkMJ2WvnAtERYzMY7h9CLKYCkWWSzikDwGHwDbW1Zdv7DGPl",
+        "exact": false,
+        "additional_prefix": "",
+        "additional_suffix": "#TếtDươngLịchSGU2027"
+      }
+    ]
+  },
+  "status": "partial",
+  "output_format": "Latest JSON is a globally sorted array of link/context; by-page JSON preserves grouped format; archive retains all observations and metadata",
+  "export_index": [
+    {
+      "handle": "TuoitrekhoaCongngheThongtinSGU",
+      "post_id": "1692780475968831",
+      "page_id": "100057106853723",
+      "published_at": "2026-12-25T06:09:27+00:00",
+      "timestamp": 1798178967,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": "message.text",
+      "media_types": [],
+      "context_length": 4866,
+      "context_sha256": "96244142b59b02ba879139b0a5bc8176bd28f87f640d98fd13102f9c0a8cdcf2",
+      "is_shared": true,
+      "explicitly_truncated": false,
+      "last_seen_at": "2026-12-28T06:15:32.043187+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TuoitrekhoaCongngheThongtinSGU",
+      "post_id": "1690529142860631",
+      "page_id": "100057106853723",
+      "published_at": "2026-12-23T13:00:15+00:00",
+      "timestamp": 1798030815,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": null,
+      "media_types": [
+        "photo"
+      ],
+      "context_length": 1501,
+      "context_sha256": "f823a8a424bad8b7de18bc060fb06e53202372a4b9e8d61ba11914f2dad64206",
+      "is_shared": false,
+      "explicitly_truncated": false,
+      "last_seen_at": "2026-12-28T06:15:32.043187+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TuoitrekhoaCongngheThongtinSGU",
+      "post_id": "1689723366274542",
+      "page_id": "100057106853723",
+      "published_at": "2026-12-22T16:56:41+00:00",
+      "timestamp": 1797958601,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": null,
+      "media_types": [
+        "video"
+      ],
+      "context_length": 1466,
+      "context_sha256": "e3a91666facd730047e1911bb1540dbec02c8b10000d3619df0c8b4d3857dac0",
+      "is_shared": false,
+      "last_seen_at": "2026-12-28T05:50:29.970008+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TruongDaihocSaiGon.SGU",
+      "post_id": "1488059703478294",
+      "page_id": "100068228343950",
+      "published_at": "2026-12-22T07:30:19+00:00",
+      "timestamp": 1797924619,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": null,
+      "media_types": [],
+      "context_length": 1011,
+      "context_sha256": "1b986d121672680a1b2475044dcb09c749a42635613cf81cb4b114032285c760",
+      "is_shared": false,
+      "explicitly_truncated": false,
+      "last_seen_at": "2026-12-28T06:15:32.043187+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TuoitrekhoaCongngheThongtinSGU",
+      "post_id": "1688384316408447",
+      "page_id": "100057106853723",
+      "published_at": "2026-12-22T03:00:02+00:00",
+      "timestamp": 1797908402,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": null,
+      "media_types": [
+        "photo"
+      ],
+      "context_length": 1651,
+      "context_sha256": "6382d52cee1d196377afc1963c22829fca04815488b54a8c585fcb739955ae62",
+      "is_shared": false,
+      "explicitly_truncated": false,
+      "last_seen_at": "2026-12-28T06:15:32.043187+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TuoitrekhoaCongngheThongtinSGU",
+      "post_id": "1688968423016703",
+      "page_id": "100057106853723",
+      "published_at": "2026-12-22T01:00:00+00:00",
+      "timestamp": 1797901200,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": null,
+      "media_types": [
+        "photo"
+      ],
+      "context_length": 1170,
+      "context_sha256": "6a29bf1878cc323bc1b15df2b004a42c45ee1975e30068c49367138ac7b0fd81",
+      "is_shared": false,
+      "last_seen_at": "2026-12-28T05:50:29.970008+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TruongDaihocSaiGon.SGU",
+      "post_id": "1487325213551743",
+      "page_id": "100068228343950",
+      "published_at": "2026-12-21T15:37:15+00:00",
+      "timestamp": 1797867435,
+      "content_status": "photo_without_caption_in_response",
+      "content_origin": "not_provided",
+      "caption_path": null,
+      "shared_caption_path": null,
+      "media_types": [
+        "photo"
+      ],
+      "context_length": 0,
+      "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "is_shared": false,
+      "explicitly_truncated": false,
+      "last_seen_at": "2026-12-28T06:15:32.043187+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TruongDaihocSaiGon.SGU",
+      "post_id": "1484195333864731",
+      "page_id": "100068228343950",
+      "published_at": "2026-12-18T14:45:11+00:00",
+      "timestamp": 1797605111,
+      "content_status": "photo_without_caption_in_response",
+      "content_origin": "not_provided",
+      "caption_path": null,
+      "shared_caption_path": null,
+      "media_types": [
+        "photo"
+      ],
+      "context_length": 0,
+      "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "is_shared": false,
+      "explicitly_truncated": false,
+      "last_seen_at": "2026-12-28T06:15:32.043187+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TruongDaihocSaiGon.SGU",
+      "post_id": "1479866960964235",
+      "page_id": "100068228343950",
+      "published_at": "2026-12-14T11:31:50+00:00",
+      "timestamp": 1797247910,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": null,
+      "media_types": [
+        "photo"
+      ],
+      "context_length": 1500,
+      "context_sha256": "0ddfa3aa6fcc0f9dbc035aeceff310546f6fe79646b028a2df727c12cc793f70",
+      "is_shared": false,
+      "last_seen_at": "2026-12-28T05:50:29.970008+00:00",
+      "content_retained_from_earlier_observation": false
+    },
+    {
+      "handle": "TruongDaihocSaiGon.SGU",
+      "post_id": "1474217768195821",
+      "page_id": "100068228343950",
+      "published_at": "2026-12-09T08:38:51+00:00",
+      "timestamp": 1796805531,
+      "content_status": "provided",
+      "content_origin": "page_caption",
+      "caption_path": "message.text",
+      "shared_caption_path": null,
+      "media_types": [
+        "photo"
+      ],
+      "context_length": 436,
+      "context_sha256": "307d6600c1a9d184cedd14e03230214b4b1b0a6f720e1cdd21fa0c0d93c35fb0",
+      "is_shared": false,
+      "last_seen_at": "2026-12-28T05:50:29.970008+00:00",
+      "content_retained_from_earlier_observation": false
+    }
+  ],
+  "source_health": {
+    "TruongDaihocSaiGon.SGU": {
+      "last_success_at": "2026-12-28T05:50:29.970008+00:00",
+      "consecutive_failures": 1,
+      "name": "Trường Đại học Sài Gòn",
+      "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU",
+      "last_attempt_at": "2026-12-28T06:15:32.043187+00:00",
+      "last_status": "partial",
+      "stop_reason": "missing_cursor",
+      "source_warning_count": 1,
+      "last_error": null,
+      "newest_coverage": "unverified_public_window_only"
+    },
+    "TuoitrekhoaCongngheThongtinSGU": {
+      "last_success_at": "2026-12-28T05:50:29.970008+00:00",
+      "consecutive_failures": 1,
+      "name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+      "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU",
+      "last_attempt_at": "2026-12-28T06:15:32.043187+00:00",
+      "last_status": "partial",
+      "stop_reason": "missing_cursor",
+      "source_warning_count": 1,
+      "last_error": null,
+      "newest_coverage": "unverified_public_window_only"
+    }
+  }
+}

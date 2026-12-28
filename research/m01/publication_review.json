@@ -1,0 +1,29 @@
+{
+  "checks_passed": true,
+  "files_reviewed": 225,
+  "total_bytes": 2273048,
+  "findings": [],
+  "largest_files": [
+    {
+      "path": "experiments/runs/20261228T061659740022Z.json",
+      "bytes": 163248
+    },
+    {
+      "path": "experiments/runs/20261228T062253480006Z.json",
+      "bytes": 163061
+    },
+    {
+      "path": "screen.png",
+      "bytes": 161459
+    },
+    {
+      "path": "experiments/facebook_archive.json",
+      "bytes": 134297
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 128551
+    }
+  ],
+  "limits": "Known credential patterns and generated-path review; not a complete secret scanner or malware attestation"
+}

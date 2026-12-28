@@ -1,0 +1,3 @@
+# Explicit local profile: no DB, cache, scheduler or Telegram in M01.
+server:
+  address: 127.0.0.1
