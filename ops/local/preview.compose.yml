@@ -1,0 +1,47 @@
+name: latestevent-preview
+
+services:
+  backend:
+    image: maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+    entrypoint: [java]
+    command: [-jar, /app/backend.jar, "--spring.profiles.active=prod,foundation"]
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+    volumes:
+      - ../../backend/target/latesteventschool-backend.jar:/app/backend.jar:ro
+    user: "${LOCAL_UID:-65534}:${LOCAL_GID:-65534}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777"]
+    mem_limit: 768m
+    cpus: 2
+    pids_limit: 128
+    networks: [preview]
+
+  frontend:
+    image: node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+    entrypoint: [node]
+    command: [node_modules/vite/bin/vite.js, --host, 0.0.0.0, --port, "5173", --strictPort]
+    working_dir: /app
+    environment:
+      BACKEND_PROXY_TARGET: http://backend:8080
+    volumes:
+      - ../../frontend:/app:ro
+      - ../../frontend/node_modules:/app/node_modules
+    ports:
+      - 127.0.0.1:5173:5173
+    user: "${LOCAL_UID:-65534}:${LOCAL_GID:-65534}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777"]
+    mem_limit: 768m
+    cpus: 2
+    pids_limit: 128
+    networks: [preview, local]
+
+networks:
+  preview:
+    internal: true
+  local: {}

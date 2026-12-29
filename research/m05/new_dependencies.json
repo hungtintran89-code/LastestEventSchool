@@ -1,0 +1,62 @@
+[
+  {
+    "path": "redis/clients/jedis/8.0.2/jedis-8.0.2.jar",
+    "sha256": "34fb85c67291fd70cee4e2e86240b0c155ea8b998175975e264d86baaf54ffc2",
+    "bytes": 1288705
+  },
+  {
+    "path": "redis/clients/authentication/redis-authx-core/0.1.1-beta2/redis-authx-core-0.1.1-beta2.jar",
+    "sha256": "cc56edb08b3df8562cddac108dca61907d21cc4ad04de05e9f5d1b01058390af",
+    "bytes": 18264
+  },
+  {
+    "path": "org/springframework/security/spring-security-web/7.2.1/spring-security-web-7.2.1.jar",
+    "sha256": "fc5e327a70b0dbe7226342f4796b29865191b5fdc8322129a34f55ab82d173ee",
+    "bytes": 941913
+  },
+  {
+    "path": "org/springframework/security/spring-security-crypto/7.2.1/spring-security-crypto-7.2.1.jar",
+    "sha256": "121d3f29944aef02233274dfb791d02a961913fc7f8bcde376688747d5656901",
+    "bytes": 118828
+  },
+  {
+    "path": "org/springframework/security/spring-security-core/7.2.1/spring-security-core-7.2.1.jar",
+    "sha256": "720f15562b95ca381cb338a2101ac0a068f4dce5af9b0e32d1e7345ab2b0557a",
+    "bytes": 642942
+  },
+  {
+    "path": "org/springframework/security/spring-security-config/7.2.1/spring-security-config-7.2.1.jar",
+    "sha256": "dafaaf6ebcebb0fe0b56afbf8e14e264cd47ae6fac7e495ae22dfa3a97c37da0",
+    "bytes": 2188322
+  },
+  {
+    "path": "org/springframework/boot/spring-boot-starter-security/4.2.1/spring-boot-starter-security-4.2.1.jar",
+    "sha256": "3c540a6688bcd2843c9016b2e0fd19429a2fe3ed208487585d3786646ffcfa3d",
+    "bytes": 7171
+  },
+  {
+    "path": "org/springframework/boot/spring-boot-security/4.2.1/spring-boot-security-4.2.1.jar",
+    "sha256": "0b2484cd8e188379960b193513075b1ea5d0d11773c20c44fd41feca71a50de5",
+    "bytes": 105385
+  },
+  {
+    "path": "org/json/json/20260719/json-20260719.jar",
+    "sha256": "c243f45f9590c12694a4142ed3f07fc70dfb71e4daebd05ae234bf92a2da92a6",
+    "bytes": 90031
+  },
+  {
+    "path": "org/apache/commons/commons-pool2/2.13.1/commons-pool2-2.13.1.jar",
+    "sha256": "f77a5060d6936a9144023584232f9de3f2248f1abfe156e9d31795f18770674f",
+    "bytes": 156457
+  },
+  {
+    "path": "com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar",
+    "sha256": "b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855",
+    "bytes": 20255
+  },
+  {
+    "path": "com/google/code/gson/gson/2.14.0/gson-2.14.0.jar",
+    "sha256": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f",
+    "bytes": 313604
+  }
+]

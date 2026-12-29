@@ -1,6 +1,8 @@
 # chiến lược và nơi viết test
 
-**trạng thái hiện tại:** M00 có guard tests; M01 bổ sung React unit/component, backend HTTP health và integration Vite proxy → backend jar. lệnh thực tế ở [local/CI](../ops/local/README.md), kết quả ở [STATUS](../progress/STATUS.md). crawler nghiệp vụ/DB/browser E2E chưa được hiện thực. 49 test Python cũ là bằng chứng riêng, không đổi tên thành test Java.
+**xem theo milestone:** [test/M00–M09](../test/README.md) có kịch bản và runner M00–M05. unit test vẫn ở module; không copy hai bản test.
+
+**trạng thái hiện tại:** có guard/FE foundation/HTTP integration, DB/import/read API, parser/adapter và suite sync/recovery/Redis/admin. lệnh ở [local/CI](../ops/local/README.md), kết quả nghiệm thu ở [STATUS](../progress/STATUS.md); có suite không có nghĩa đã pass ở một revision mới. browser E2E nghiệp vụ thuộc M06. 49 test Python cũ là bằng chứng riêng, không đổi tên thành test Java.
 
 ## ownership
 

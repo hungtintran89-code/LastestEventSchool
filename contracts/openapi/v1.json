@@ -1,0 +1,506 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LatestEventSchool public read API",
+    "version": "1.2.0",
+    "description": "Public read API v1 implemented in M03 (keyset cursor feed, source status, public config, RFC 9457 Problem errors). Synthetic fixtures do not describe real SGU posts."
+  },
+  "paths": {
+    "/api/v1/announcements": {
+      "get": {
+        "operationId": "listAnnouncements",
+        "description": "Order displayTime DESC, id DESC; displayTime = publishedAt ?? firstSeenAt; excludes soft-hidden rows (hidden_at IS NOT NULL). Cursor is opaque, HMAC-authenticated, versioned and scoped to source/snapshot. Never sort by lastSeenAt. Optional facultyId includes common + linked sources. Cursor binds both sourceId and facultyId; changing either requires restarting pagination.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "in": "query",
+            "name": "sourceId",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "facultyId",
+            "description": "Include university-wide sources and sources linked to this faculty. Intersects sourceId when both are supplied. Unknown faculty returns 404.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feed page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed on read-only endpoint",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable; safe problem detail",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown faculty",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources": {
+      "get": {
+        "operationId": "listSources",
+        "responses": {
+          "200": {
+            "description": "Sources and safe freshness state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Source"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable; safe problem detail",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown faculty",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "facultyId",
+            "description": "Return common sources and sources linked to this faculty.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/public-config": {
+      "get": {
+        "operationId": "publicConfig",
+        "responses": {
+          "200": {
+            "description": "Public settings; Telegram remains disabled until configured in M07",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicConfig"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/faculties": {
+      "get": {
+        "operationId": "listFaculties",
+        "description": "Admin-configured faculty catalog, ordered name ASC, id ASC. Empty array when no faculties are configured. Public read-only route.",
+        "responses": {
+          "200": {
+            "description": "Public faculty identities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Faculties"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed on read-only endpoint",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable; safe problem detail",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Announcement": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sourceId",
+          "sourceName",
+          "sourceKind",
+          "label",
+          "excerpt",
+          "originalUrl",
+          "publishedAt",
+          "firstSeenAt",
+          "displayTime",
+          "dateBasis",
+          "contentState",
+          "publicationPrecision"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceKind": {
+            "type": "string",
+            "enum": [
+              "FACEBOOK_PAGE",
+              "WEBSITE"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "excerpt": {
+            "type": "string",
+            "maxLength": 280
+          },
+          "originalUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "firstSeenAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "displayTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dateBasis": {
+            "type": "string",
+            "enum": [
+              "PUBLISHED",
+              "FIRST_SEEN"
+            ]
+          },
+          "contentState": {
+            "type": "string",
+            "enum": [
+              "PRESENT",
+              "NO_CAPTION",
+              "UNAVAILABLE",
+              "PARTIAL"
+            ]
+          },
+          "publicationPrecision": {
+            "type": "string",
+            "enum": [
+              "SECOND",
+              "DAY",
+              "UNKNOWN"
+            ],
+            "description": "DAY must render as a date only; UNKNOWN uses firstSeenAt with an explicit discovery-date label."
+          }
+        }
+      },
+      "FeedPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "nextCursor",
+          "snapshotAt"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Announcement"
+            },
+            "maxItems": 100
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snapshotAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Source": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "url",
+          "status",
+          "stale",
+          "lastAttemptAt",
+          "lastSuccessAt",
+          "warningCodes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "FACEBOOK_PAGE",
+              "WEBSITE"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NEVER_FETCHED",
+              "OK",
+              "WARNING",
+              "ERROR",
+              "DISABLED"
+            ]
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "lastAttemptAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lastSuccessAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "warningCodes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z0-9_]{1,64}$"
+            }
+          }
+        }
+      },
+      "PublicConfig": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "facultyKey",
+          "facultyName",
+          "telegramEnabled",
+          "telegramChannelUrl"
+        ],
+        "properties": {
+          "facultyKey": {
+            "type": "string"
+          },
+          "facultyName": {
+            "type": "string"
+          },
+          "telegramEnabled": {
+            "type": "boolean"
+          },
+          "telegramChannelUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "code"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "detail": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]{1,64}$"
+          }
+        }
+      },
+      "Faculty": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "key",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Faculties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Faculty"
+        }
+      }
+    }
+  }
+}

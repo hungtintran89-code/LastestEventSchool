@@ -57,20 +57,21 @@ LatestEventSchool/
 │   │   └── lib/api/                    # fetch client + types từ OpenAPI
 │   └── tests/                         # unit/component; e2e liên phần ở root tests/e2e
 ├── pom.xml                            # Maven parent, modules backend + crawler
-├── backend/                           # Spring Boot executable
+├── backend/                           # Spring Boot executable (mô hình 3 lớp chuẩn)
 │   ├── pom.xml
 │   └── src/
 │       ├── main/java/vn/sgunotice/
 │       │   ├── Application.java
-│       │   ├── announcement/          # bài, truy vấn, phiên bản, REST DTO
-│       │   ├── source/                # nguồn và trạng thái
-│       │   ├── ingestion/             # đối chiếu K0, upsert, đọc bù
-│       │   ├── scheduling/            # hourly, lock, recovery
-│       │   ├── notification/          # Telegram client và outbox
-│       │   ├── config/                # DB/cache/security/CORS
-│       │   └── shared/                # lỗi chung, clock, ID
+│       │   ├── controller/            # tầng 1: REST API controllers (M03)
+│       │   ├── service/               # tầng 2: nghiệp vụ đọc feed, import, sync, outbox (M03–M07)
+│       │   ├── repository/            # tầng 3: Spring Data JPA repositories
+│       │   ├── entity/                # JPA entities (chỉ dùng giữa service <-> repository)
+│       │   ├── dto/                   # public API DTOs (chỉ dùng giữa controller <-> service)
+│       │   └── config/                # cấu hình Spring/DB/cache/security/CORS khi cần (M03–M05)
 │       ├── main/resources/
 │       │   ├── application.yml
+│       │   ├── application-foundation.yml
+│       │   ├── application-data.yml
 │       │   ├── application-local.yml
 │       │   ├── application-prod.yml
 │       │   └── db/migration/          # Flyway SQL; chủ sở hữu schema duy nhất
@@ -108,7 +109,7 @@ LatestEventSchool/
 └── research/                          # nghiên cứu/an toàn; không đưa repo cách ly vào image
 ```
 
-trong mỗi feature BE có thể chia `api/application/domain/infrastructure` khi đủ lớn; chưa cần tạo nhiều lớp rỗng cho mọi thư mục. Maven dependency: **backend → crawler**, crawler không import backend. FE chỉ phụ thuộc REST contract. tách folder không bắt buộc nhiều repo hoặc microservice.
+backend tổ chức theo **mô hình 3 lớp Java Spring Boot chuẩn** (`controller → service → repository`, tách `dto` cho ranh giới API và `entity` cho ranh giới DB) để dễ đọc, dễ bảo trì và không lồng package phức tạp. Maven dependency: **backend → crawler**, crawler không import backend. FE chỉ phụ thuộc REST contract. tách folder không bắt buộc nhiều repo hoặc microservice.
 
 ## 3. luồng tin mới và Telegram
 

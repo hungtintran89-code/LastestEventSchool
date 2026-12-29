@@ -14,4 +14,4 @@ thư mục này giúp nắm ý chính. **đặc tả hiện hành để code n�
 
 **muốn theo luồng toàn dự án:** đọc [workflow chung](../docs/02_WORKFLOW.md). **muốn bắt tay làm:** đọc [checklist](../docs/05_IMPLEMENTATION_CHECKLIST.md); phần chưa thiết kế xong được đánh mã `T-*`, không giấu thành yêu cầu ngầm.
 
-[dữ liệu hiện có](../experiments/facebook_latest_posts.md) chỉ là bản xem thử 5 bài/Page; lịch sử lưu không bị thay bằng bản xem này. website ứng dụng hoàn chỉnh chưa được xây.
+[mẫu Java M04](../experiments/m04/latest_posts.md) xem 5 mục/nguồn, JSON giữ toàn bộ batch; [mẫu Python cũ](../experiments/facebook_latest_posts.md) là baseline. DB/API đã có ở M02/M03; bảng tin hoàn chỉnh, sync/lịch/Telegram còn theo milestone sau. tiến độ thực tế luôn đọc STATUS.

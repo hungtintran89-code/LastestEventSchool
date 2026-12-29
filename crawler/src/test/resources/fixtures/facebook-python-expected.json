@@ -1,0 +1,60 @@
+{
+  "pageInfo": {
+    "end_cursor": "synthetic-next",
+    "has_next_page": true
+  },
+  "posts": [
+    {
+      "externalId": "100",
+      "originalUrl": "https://www.facebook.com/Fixture.Page/posts/100",
+      "content": "Thông báo {lớp học}\nGiữ \"dấu nháy\", \\ và for (;;); trong nội dung.",
+      "timestamp": 1700000000,
+      "explicitlyTruncated": false,
+      "mediaTypes": []
+    },
+    {
+      "externalId": "101",
+      "originalUrl": "https://www.facebook.com/Fixture.Page/posts/101",
+      "content": "Lời dẫn của khoa\n\n[nội dung bài được chia sẻ]\nNội dung của bài gốc được chia sẻ",
+      "timestamp": 1797924619,
+      "explicitlyTruncated": false,
+      "mediaTypes": []
+    },
+    {
+      "externalId": "102",
+      "originalUrl": "https://www.facebook.com/Fixture.Page/posts/102",
+      "content": "",
+      "timestamp": 1797924619,
+      "explicitlyTruncated": false,
+      "mediaTypes": [
+        "photo"
+      ]
+    },
+    {
+      "externalId": "103",
+      "originalUrl": "https://www.facebook.com/Fixture.Page/posts/103",
+      "content": "Video sinh hoạt công dân",
+      "timestamp": 1797924619,
+      "explicitlyTruncated": false,
+      "mediaTypes": [
+        "video"
+      ]
+    },
+    {
+      "externalId": "104",
+      "originalUrl": "https://www.facebook.com/Fixture.Page/posts/104",
+      "content": "Nội dung còn thiếu",
+      "timestamp": 1797924619,
+      "explicitlyTruncated": true,
+      "mediaTypes": []
+    },
+    {
+      "externalId": "105",
+      "originalUrl": "https://www.facebook.com/Fixture.Page/posts/105",
+      "content": "Nội dung đến muộn\nVẫn được giữ đầy đủ",
+      "timestamp": 1797924619,
+      "explicitlyTruncated": false,
+      "mediaTypes": []
+    }
+  ]
+}

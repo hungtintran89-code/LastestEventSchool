@@ -1,0 +1,118 @@
+package vn.sgunotice.repository;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import vn.sgunotice.entity.AnnouncementEntity;
+
+public interface AnnouncementRepository extends JpaRepository<AnnouncementEntity, UUID> {
+  @Query(
+      value =
+          """
+          SELECT a.* FROM announcements a
+          WHERE a.hidden_at IS NULL AND a.first_seen_at <= :snapshotAt
+            AND (CAST(:sourceId AS uuid) IS NULL OR a.source_id = CAST(:sourceId AS uuid))
+            AND EXISTS (SELECT 1 FROM sources s WHERE s.id = a.source_id AND
+              (s.university_wide OR EXISTS (SELECT 1 FROM source_faculties sf
+                WHERE sf.source_id = s.id AND sf.faculty_id = :facultyId)))
+          ORDER BY coalesce(a.published_at,a.first_seen_at) DESC,a.id DESC LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findFirstVisiblePageByFaculty(
+      @Param("facultyId") UUID facultyId,
+      @Param("sourceId") UUID sourceId,
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("limit") int limit);
+
+  @Query(
+      value =
+          """
+          SELECT a.* FROM announcements a
+          WHERE a.hidden_at IS NULL AND a.first_seen_at <= :snapshotAt
+            AND (CAST(:sourceId AS uuid) IS NULL OR a.source_id = CAST(:sourceId AS uuid))
+            AND (coalesce(a.published_at,a.first_seen_at),a.id) < (:cursorDisplayTime,:cursorId)
+            AND EXISTS (SELECT 1 FROM sources s WHERE s.id = a.source_id AND
+              (s.university_wide OR EXISTS (SELECT 1 FROM source_faculties sf
+                WHERE sf.source_id = s.id AND sf.faculty_id = :facultyId)))
+          ORDER BY coalesce(a.published_at,a.first_seen_at) DESC,a.id DESC LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findNextVisiblePageByFaculty(
+      @Param("facultyId") UUID facultyId,
+      @Param("sourceId") UUID sourceId,
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("cursorDisplayTime") Instant cursorDisplayTime,
+      @Param("cursorId") UUID cursorId,
+      @Param("limit") int limit);
+
+  Optional<AnnouncementEntity> findBySourceIdAndExternalId(UUID sourceId, String externalId);
+
+  @Query(
+      value =
+          """
+          SELECT * FROM announcements
+          WHERE hidden_at IS NULL
+            AND first_seen_at <= :snapshotAt
+          ORDER BY coalesce(published_at, first_seen_at) DESC, id DESC
+          LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findFirstVisiblePage(
+      @Param("snapshotAt") Instant snapshotAt, @Param("limit") int limit);
+
+  @Query(
+      value =
+          """
+          SELECT * FROM announcements
+          WHERE hidden_at IS NULL
+            AND first_seen_at <= :snapshotAt
+            AND (coalesce(published_at, first_seen_at), id) < (:cursorDisplayTime, :cursorId)
+          ORDER BY coalesce(published_at, first_seen_at) DESC, id DESC
+          LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findNextVisiblePage(
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("cursorDisplayTime") Instant cursorDisplayTime,
+      @Param("cursorId") UUID cursorId,
+      @Param("limit") int limit);
+
+  @Query(
+      value =
+          """
+          SELECT * FROM announcements
+          WHERE hidden_at IS NULL
+            AND source_id = :sourceId
+            AND first_seen_at <= :snapshotAt
+          ORDER BY coalesce(published_at, first_seen_at) DESC, id DESC
+          LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findFirstVisiblePageBySource(
+      @Param("sourceId") UUID sourceId,
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("limit") int limit);
+
+  @Query(
+      value =
+          """
+          SELECT * FROM announcements
+          WHERE hidden_at IS NULL
+            AND source_id = :sourceId
+            AND first_seen_at <= :snapshotAt
+            AND (coalesce(published_at, first_seen_at), id) < (:cursorDisplayTime, :cursorId)
+          ORDER BY coalesce(published_at, first_seen_at) DESC, id DESC
+          LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findNextVisiblePageBySource(
+      @Param("sourceId") UUID sourceId,
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("cursorDisplayTime") Instant cursorDisplayTime,
+      @Param("cursorId") UUID cursorId,
+      @Param("limit") int limit);
+}

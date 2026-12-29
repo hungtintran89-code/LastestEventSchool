@@ -1,6 +1,6 @@
 # 08 — lộ trình xây từng phần
 
-**kế hoạch hiện hành:** 10 milestone M00–M09, mỗi mốc 4 task. trạng thái thực tế duy nhất ở [progress/STATUS](../progress/STATUS.md); chi tiết task trong [state.json](../progress/state.json). đây không phải cam kết tất cả tính năng đã code.
+**kế hoạch hiện hành:** 10 milestone M00–M09, ban đầu mỗi mốc 4 task; follow-up có ID riêng được bổ sung khi cần (ví dụ M03-T05 — review theo yêu cầu anh). trạng thái thực tế duy nhất ở [progress/STATUS](../progress/STATUS.md); chi tiết task trong [state.json](../progress/state.json). đây không phải cam kết tất cả tính năng đã code.
 
 ## cây đang có và phần sẽ scaffold
 
@@ -8,7 +8,7 @@
 LatestEventSchool/
 ├── frontend/          # React/Vite/TypeScript + unit/component tests M01
 ├── backend/           # Maven + Spring Boot health; DB/API nghiệp vụ ở M02/M03
-├── crawler/           # Maven library đã build; chưa port parser
+├── crawler/           # Java parser/adapter M04; nguồn động mở rộng ở M05
 ├── contracts/         # vị trí openapi và fixtures; đóng contract ở M02
 ├── ops/               # toolchain/local helper; Compose/deploy ở M08
 ├── .github/           # project-checks + application-checks; CD ở M08
@@ -48,8 +48,8 @@ M01 hiện thực nền build/app; phần nghiệp vụ và Compose tiếp tục
 | M02 | schema + REST/adapter contract + fixture chuẩn | M01 | chốt thiếu ngày, paging, field, unique, outbox |
 | M03 | import dữ liệu lặp an toàn + REST đọc thật | M02 | truy vấn, response/error, kiểm tra thứ tự |
 | M04 | Java adapter/parser và đối chứng, website adapters | M02 | nguồn/budget/parser; giữ interface ổn định |
-| M05 | sync nhóm 5, đọc bù, hourly, lock, Redis | M03 + M04 | recovery/TTL/ngân sách có cấu hình |
-| M06 | UI Stitch nối API, responsive/e2e | M03 | màu/bố cục/trải nghiệm; không tự đổi API |
+| M05 | nguồn động, sync nhóm 5/đọc bù/hourly/lock/Redis, admin auth/API quản lý | M03 + M04 | recovery/ngân sách và quyền ghi admin rõ ràng |
+| M06 | UI Stitch nối API, chọn khoa, admin UI tối thiểu, responsive/e2e | M03 + M05 | màu/bố cục/trải nghiệm; không tự đổi API |
 | M07 | CTA + Telegram outbox, retry, không spam lịch sử | M05 + M06 | template/đích gửi; phải có test/secret an toàn |
 | M08 | stack máy đích, CD, health, backup/restore | M05 + M06 | topology và giới hạn tài nguyên; có thể demo khi Telegram tắt |
 | M09 | đối chiếu nhiều ngày, nghiệm thu v1 | M07 + M08 | quyết định public, sửa thiếu sót theo chủ sở hữu |
@@ -62,6 +62,7 @@ flowchart LR
     M03 --> M05
     M04 --> M05
     M03 --> M06
+    M05 --> M06
     M05 --> M07
     M06 --> M07
     M05 --> M08
@@ -70,7 +71,9 @@ flowchart LR
     M08 --> M09
 ```
 
-M03/M04 có thể làm độc lập sau M02. FE có thể dựng mock theo contract M02 trước, nhưng M06 chỉ hoàn thành khi nối API M03. Ops có thể chuẩn bị local từ M01; deploy thật M08 không phải đợi có kênh Telegram, tính năng chưa cấu hình phải tắt rõ ràng.
+M03/M04 có thể làm độc lập sau M02. FE có thể dựng mock theo contract trước, nhưng M06 chỉ hoàn thành khi nối API đọc M03 và API admin được bảo vệ M05-T06 theo D-22. Ops có thể chuẩn bị local từ M01; deploy thật M08 không phải đợi có kênh Telegram, tính năng chưa cấu hình phải tắt rõ ràng.
+
+**cập nhật D-22:** M03-T06 là follow-up API danh sách khoa/lọc theo khoa trên schema M02 hiện có. M05 bổ sung T05 cho nguồn/Page động (làm trước sync T01) và T06 cho admin auth/API quản lý khoa–nguồn; M06 bổ sung T05 cho UI admin sau M05-T06, còn bộ chọn khoa nằm trong T02. không đổi ID task cũ hoặc coi endpoint đọc là đã có quyền ghi admin. M04 vẫn giữ kết quả nghiệm thu nguồn ở thời điểm đó; không mở lại chỉ để đổi hồ sơ.
 
 ## workflow làm một milestone
 

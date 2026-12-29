@@ -36,5 +36,13 @@ jobs:
         run: python3 -B ops/local/foundation.py wrapper-check
       - name: Build Maven reactor and run real HTTP health tests
         run: python3 -B ops/local/foundation.py java-build
+      - name: Audit packaged Maven runtime dependencies against OSV
+        run: python3 -B ops/security/audit_maven.py
       - name: Test frontend proxy to packaged backend on internal network
         run: python3 -B tests/integration/foundation_smoke.py
+      - name: Validate public contract fixtures
+        run: python3 -B tests/contract/check_fixtures.py
+      - name: Test migrations, sync recovery, admin HTTP and cache on isolated PostgreSQL and Redis
+        run: python3 -B ops/local/database_checks.py
+      - name: Test packaged M03 CLI importer, live read API and 503 outage handling
+        run: python3 -B tests/integration/read_api_smoke.py

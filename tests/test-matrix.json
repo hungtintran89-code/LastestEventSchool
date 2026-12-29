@@ -74,32 +74,48 @@
       "id": "contracts-and-db",
       "introduced_in": "M02",
       "location": "tests/contract",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "test/M02/run.py"
+      ],
       "mode": "ci"
     },
     {
       "id": "api-and-import",
       "introduced_in": "M03",
       "location": "tests/integration",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "test/M03/run.py"
+      ],
       "mode": "ci"
     },
     {
       "id": "crawler-regression",
       "introduced_in": "M04",
       "location": "crawler/src/test",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "test/M04/run.py"
+      ],
       "mode": "ci"
     },
     {
       "id": "sync-recovery-cache",
       "introduced_in": "M05",
       "location": "backend/src/test",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "test/M05/run.py"
+      ],
       "mode": "ci"
     },
     {

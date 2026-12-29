@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "milestone": "M03",
+  "validated_at": "2026-12-28T19:01:00+00:00",
+  "checks_passed": true,
+  "environment": {
+    "execution_mode": "isolated non-root Docker containers, internal network only, zero host ports",
+    "postgresql_image": "postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+    "postgresql_version": "PostgreSQL 17.12",
+    "maven_image": "maven@sha256:88fd9791447f863c18c5abef5b822f1aa8374a6bcbb22382c598033d0c8594f1",
+    "node_image": "node@sha256:3fb3d86b6be13019801d21a8e4376d658a6d62099968c0837a294d4245e31d19",
+    "new_maven_dependencies_added": 0
+  },
+  "artifacts_sha256": {
+    "backend/target/latesteventschool-backend.jar": "8C6BCA4ED540E843D7EA29E6E92283EA823658251FEA3ABCE3A6B8CD03416624",
+    "crawler/target/crawler-0.1.0-SNAPSHOT.jar": "3A0C5996F6857BFA03D76BEBA3AEBBF9308851619A5E6D0221DC2978F5B167C8",
+    "backend/src/main/resources/db/migration/V1__notice_schema.sql": "807547EE0825FC25A1C29298546E1DF1E3AC57B4640E7E6B397B599C43F2A4D5",
+    "backend/src/main/resources/db/migration/V2__read_api_hardening.sql": "56F7B5BAB2D13C1E390C4DB2CB61345FE28C7BED8D681FBA351AE424D2608C44",
+    "contracts/openapi/v1.json": "AA59582237ABA05087186F460092CA64510656C12AF83090C1BD08CFC2D04105"
+  },
+  "results": {
+    "contract_fixtures": {
+      "command": "python -B tests/contract/check_fixtures.py",
+      "passed": true,
+      "public_fixtures": 4,
+      "negative_cases": 3
+    },
+    "backend_and_database_suite": {
+      "command": "python -B ops/local/database_checks.py",
+      "passed": true,
+      "crawler_tests": 6,
+      "backend_tests": 47,
+      "total_junit_tests": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "tests/reports/m02-database.json"
+    },
+    "packaged_jar_read_api_smoke": {
+      "command": "python -B tests/integration/read_api_smoke.py",
+      "passed": true,
+      "cli_dry_run_posts": 48,
+      "cli_first_import_inserted": 48,
+      "cli_reimport_unchanged": 48,
+      "outbox_rows_created": 0,
+      "feed_pages_traversed": 4,
+      "total_posts_read": 48,
+      "real_db_down_503": true,
+      "report": "tests/reports/m03-read-api-smoke.json"
+    },
+    "unforgiving_m03_pentest": {
+      "command": "python -B test/M03/pentest_m03.py",
+      "passed": true,
+      "tests_run": 12,
+      "failures": 0,
+      "errors": 0,
+      "report": "test/M03/TEST_CASES.md"
+    },
+    "regression_checks": {
+      "frontend_check": "passed (Prettier, ESLint 0 warnings, Vitest 11/11, tsc, Vite build)",
+      "foundation_smoke": "passed (prod,foundation; FE proxy -> backend UP; /actuator/env 404)",
+      "ci_unit_tests": "19/19 passed",
+      "application_policy": "passed",
+      "m01_pentest": "10/12 passed (closed M01-SEC-09 and M01-SEC-10; remaining 2 are M01-SEC-06 /tmp exec and M01-SEC-12 Maven CVE CI gate)"
+    }
+  },
+  "notes": [
+    "V1__notice_schema.sql remained untouched; all M03 schema additions live in V2__read_api_hardening.sql.",
+    "No live crawler, Redis cache, Telegram sending, or public deployment was enabled in M03."
+  ]
+}

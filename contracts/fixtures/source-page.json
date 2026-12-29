@@ -1,0 +1,25 @@
+{
+  "posts": [
+    {
+      "externalId": "synthetic-image",
+      "originalUrl": "https://example.invalid/posts/image",
+      "title": null,
+      "content": "",
+      "contentState": "NO_CAPTION",
+      "publishedAt": null,
+      "observedAt": "2026-12-29T00:00:00Z",
+      "media": [
+        {
+          "url": "https://example.invalid/image",
+          "kind": "IMAGE",
+          "altText": null
+        }
+      ]
+    }
+  ],
+  "nextCursor": "synthetic-next-cursor",
+  "boundary": "MORE",
+  "warningCodes": [
+    "SOURCE_WARNING"
+  ]
+}

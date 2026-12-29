@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-28T17:58:08+00:00",
+  "milestone": "M02",
+  "local_checks_passed": true,
+  "milestone_complete": true,
+  "postgresql": {
+    "image": "postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+    "version": "postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg12+1)",
+    "data_storage": "disposable tmpfs; no host data volume",
+    "public_host_ports": false
+  },
+  "checks": {
+    "contract_fixtures": {
+      "command": "python -B tests/contract/check_fixtures.py",
+      "exit_code": 0,
+      "public_fixtures": 3,
+      "negative_cases": 2
+    },
+    "maven_offline_verify": {
+      "command": "python -B ops/local/foundation.py java-check",
+      "exit_code": 0,
+      "spotless": "passed (10 crawler files, 14 backend files — 3-layer Spring Boot layout)"
+    },
+    "database_integration": {
+      "command": "python -B ops/local/database_checks.py",
+      "exit_code": 0,
+      "surefire": [
+        {
+          "suite": "vn.sgunotice.crawler.SourceContractTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "vn.sgunotice.FoundationHealthTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "vn.sgunotice.PublicContractTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "vn.sgunotice.DatabaseContractIT",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "total_java_tests": 30
+    },
+    "foundation_http_smoke_regression": {
+      "command": "python -B tests/integration/foundation_smoke.py",
+      "exit_code": 0,
+      "backend_health": "UP",
+      "frontend_http": 200,
+      "frontend_proxy_to_backend": "UP",
+      "actuator_env_exposed": false,
+      "public_host_ports": false
+    }
+  },
+  "safety": {
+    "defender": {
+      "command": "MpCmdRun.exe -Scan -ScanType 3 -File .cache/m2",
+      "exit_code": 0,
+      "result": "No threats found after resolving JPA/Flyway/PostgreSQL BOM dependencies"
+    },
+    "docker_socket_mounted_in_jvm": false,
+    "synthetic_fixtures_only": true,
+    "limits": "Local verification passed; remote GitHub Actions run for M02 changes has not been pushed yet. Defender/digest checks do not certify zero CVEs across all Maven transitive jars."
+  },
+  "artifacts": [
+    {
+      "path": "contracts/openapi/v1.json",
+      "bytes": 8676,
+      "sha256": "1cda3bdf1395666355989f4d32c72cfaaa5bd641f895f52a5e3b60c974cba9b1"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__notice_schema.sql",
+      "bytes": 5859,
+      "sha256": "807547ee0825fc25a1c29298546e1df1e3ac57b4640e7e6b397b599c43f2a4d5"
+    },
+    {
+      "path": "backend/target/latesteventschool-backend.jar",
+      "bytes": 55019646,
+      "sha256": "446a93143bd5934901de27d3017584bdfe384e73c1b13df27bdf9641536ecda1"
+    },
+    {
+      "path": "crawler/target/crawler-0.1.0-SNAPSHOT.jar",
+      "bytes": 14164,
+      "sha256": "3a0c5996f6857bfa03d76beba3aebbf9308851619a5e6d0221dc2978f5b167c8"
+    }
+  ],
+  "not_implemented": [
+    "REST feed/sources/public-config controllers (M03)",
+    "archive import command and upsert service (M03)",
+    "Java source adapters (M04)",
+    "hourly sync engine, ShedLock and Redis cache (M05)",
+    "full Stitch UI and Playwright E2E (M06)",
+    "Telegram CTA target, outbox dispatcher and secret delivery (M07)",
+    "production deployment, CD and backup/restore runbook (M08)"
+  ]
+}

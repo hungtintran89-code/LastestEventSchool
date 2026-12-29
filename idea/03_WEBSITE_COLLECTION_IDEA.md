@@ -1,6 +1,6 @@
 # 03 — ý tưởng lấy tin website
 
-đây là hướng làm, chưa phải adapter đã xây. hợp đồng dữ liệu và các đầu vào còn thiếu được quản lý tại [thiết kế kỹ thuật](../docs/03_TECHNICAL_PLAN.md).
+M04 đã có adapter Java lấy mẫu FIT/CTSV; hợp đồng và giới hạn ở [crawler](../crawler/README.md), tiến độ/bằng chứng thật theo [STATUS](../progress/STATUS.md). quy trình lưu DB/lịch/recovery bên dưới còn thuộc M05.
 
 **nguồn ưu tiên:** website khoa CNTT (`fit.sgu.edu.vn/site/`) và CTSV (`ctsv.sgu.edu.vn/`). tiếp theo là Phòng Đào tạo (`daotao.sgu.edu.vn/`) và cổng thông tin đào tạo (`thongtindaotao.sgu.edu.vn/#/`).
 
@@ -24,4 +24,4 @@ không có ngày đăng đáng tin thì để trống và đánh dấu; “lần
 
 đề xuất bắt đầu lấy mỗi 30–60 phút, điều chỉnh theo tần suất đăng và giới hạn nguồn. có timeout, retry hữu hạn, đối chiếu lại cửa sổ cũ và log lỗi. PDF/ảnh giữ link trước; đọc nội dung tệp là bước riêng có kiểm tra an toàn.
 
-**trạng thái:** đây là thiết kế đề xuất cho website; đợt sửa hiện tại chỉ triển khai bộ lấy Facebook, chưa xây đầy đủ các adapter website.
+**giới hạn hiện tại:** PDF/ảnh giữ link, chưa tải/đọc/OCR; website chỉ có nhãn ngày thì lưu precision DAY, không bịa giờ. FIT homepage có nhiều chuyên mục/bài cũ nên phải sort theo ngày và kiểm tra phạm vi, không lấy vị trí đầu trang làm bằng chứng mới nhất toàn site.

@@ -1,0 +1,58 @@
+{
+  "checksPassed": true,
+  "scope": "Saved output integrity/order/states only; not independent source completeness",
+  "sources": [
+    {
+      "sourceKey": "TruongDaihocSaiGon.SGU",
+      "posts": 6,
+      "preview": 5,
+      "contentStates": {
+        "PRESENT": 4,
+        "NO_CAPTION": 2
+      },
+      "warnings": [
+        "SOURCE_WARNING"
+      ]
+    },
+    {
+      "sourceKey": "TuoitrekhoaCongngheThongtinSGU",
+      "posts": 6,
+      "preview": 5,
+      "contentStates": {
+        "PRESENT": 6
+      },
+      "warnings": [
+        "SOURCE_WARNING"
+      ]
+    },
+    {
+      "sourceKey": "sgu-fit",
+      "posts": 22,
+      "preview": 5,
+      "contentStates": {
+        "PRESENT": 5,
+        "UNAVAILABLE": 17
+      },
+      "warnings": [
+        "PUBLICATION_DATE_ONLY",
+        "HOMEPAGE_CATEGORY_WINDOW"
+      ]
+    },
+    {
+      "sourceKey": "sgu-ctsv",
+      "posts": 15,
+      "preview": 5,
+      "contentStates": {
+        "UNAVAILABLE": 14,
+        "PRESENT": 1
+      },
+      "warnings": [
+        "PDF_CONTENT_NOT_FETCHED",
+        "CONTENT_UNAVAILABLE",
+        "PUBLICATION_DATE_ONLY"
+      ]
+    }
+  ],
+  "historicalCaptionDateComparisons": 10,
+  "historicalCaptionDateDifferences": []
+}

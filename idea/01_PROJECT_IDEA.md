@@ -22,7 +22,7 @@ với Telegram đề xuất: sau khi DB ghi bài mới thành công, bộ gửi 
 ## phạm vi
 
 - dùng ngay: bảng tin công khai, nguồn/link/ngày, lịch sử, trạng thái nguồn và tích hợp Telegram cơ bản theo đề xuất trên.
-- để sau: tài khoản sinh viên, CMS/Admin UI đầy đủ, AI, OCR, cá nhân hóa từng người, nhiều khoa và hạ tầng phân tán.
+- để sau: tài khoản sinh viên, CMS đầy đủ, AI, OCR, gửi thông báo cá nhân hóa và hạ tầng phân tán. D-22 bổ sung admin quản lý khoa/nguồn và người dùng chọn khoa để theo dõi; thay luồng sinh viên tự thêm Page của D-21, chưa phải chức năng đã code.
 - DB giữ nội dung đọc được để xử lý/đối chiếu; giao diện chủ yếu thông tin nhận biết và link gốc.
 
 ## cách xây đề xuất
@@ -31,6 +31,6 @@ React/TypeScript/Vite + Tailwind cho FE; Java Spring Boot cho BE; PostgreSQL/JPA
 
 ngân sách thuê dịch vụ **0đ**. ưu tiên tận dụng máy/server sẵn có; nếu chưa có nơi chạy liên tục thì chưa bảo đảm lấy tin mỗi giờ khi máy tắt. không hứa gói free chịu mọi mức tải hoặc mở công khai là tự động scale vô hạn.
 
-**đã có:** collector Python thử nghiệm/báo cáo, Stitch HTML/ảnh, cây khung, tiến độ và baseline CI kiểm tra cấu trúc. **chưa có:** FE/BE/DB ứng dụng, port Java, pipeline deploy thật, lịch hourly và Telegram hoạt động. lộ trình nằm trong [milestone](../docs/08_MILESTONES.md), bước tiếp tục tại [STATUS](../progress/STATUS.md).
+**đã có:** UI foundation, Spring Boot REST đọc/import, PostgreSQL/Flyway/JPA, collector Python baseline và adapter Java M04 có test/mẫu riêng. **chưa có:** UI bảng tin Stitch hoàn chỉnh, sync DB/lịch hourly/đọc bù, Telegram và deploy thật. lộ trình ở [milestone](../docs/08_MILESTONES.md), gate và bước tiếp tục tại [STATUS](../progress/STATUS.md); không coi demo lấy bài là sản phẩm đã vận hành ổn định.
 
 đọc [tech stack](../docs/03_TECHNICAL_PLAN.md), [sơ đồ/cây thư mục](../docs/07_ARCHITECTURE.md), [workflow](../docs/02_WORKFLOW.md) và [checklist](../docs/05_IMPLEMENTATION_CHECKLIST.md) để đi tiếp.

@@ -2,6 +2,22 @@
 
 hai đường chạy dùng cùng phiên bản ở [toolchains.json](../toolchains.json). không cần PostgreSQL, Redis, tài khoản Facebook hoặc Telegram cho M01.
 
+## xem giao diện ngay trên máy anh
+
+đã có backend JAR và frontend dependency từ M01, bật Docker Desktop rồi chạy tại root:
+
+```powershell
+docker compose -f ops/local/preview.compose.yml up -d --pull never
+```
+
+mở **http://127.0.0.1:5173**. đây là màn hình nền M01 (kết nối health, loading/error/retry, bảng tin trống), chưa phải thiết kế Stitch/bảng tin hoàn chỉnh. chỉ frontend bind loopback trên máy anh; backend ở network nội bộ. dừng khi xong:
+
+```powershell
+docker compose -f ops/local/preview.compose.yml down
+```
+
+preview dùng image ghim digest trong [toolchains](../toolchains.json), không tải lại với `--pull never`. nếu máy mới thiếu dependency/JAR, làm bước cài/build phía dưới trước; đây không phải cấu hình deploy M08. trên Linux đặt `LOCAL_UID`/`LOCAL_GID` theo user hiện tại nếu cần quyền ghi cache Vite.
+
 ## kiểm tra bằng Docker — phù hợp máy hiện tại
 
 chạy từ root, cần Docker Desktop Linux containers và Python 3.9+. helper chỉ mount module/cache cần thiết, không mount home, secret hoặc Docker socket vào container con. container chạy không phải root, có giới hạn tài nguyên và được dọn khi kết thúc; lần đầu cần mạng để tải image/dependency.
@@ -51,8 +67,66 @@ mở `http://127.0.0.1:5173`; Vite proxy `/actuator/health` về `http://127.0.0
 - FE build dùng đường health cùng origin; khi deploy phải route qua Nginx tới backend ở M08. Vite dev proxy không tồn tại trong `dist/`.
 - log local ở `research/m01/*.log`; Surefire ở `backend/target/surefire-reports/`; integration ở `tests/reports/foundation-smoke.json`. CI hiện ghi log vào từng step, chưa tự phát hành artifact/deploy.
 
+## chạy và kiểm chứng M03 (import kho JSON + REST API đọc cho FE)
+
+M03 bổ sung CLI import kho JSON (`experiments/facebook_archive.json`), migration Flyway V2 và 3 endpoint đọc công khai (`/api/v1/announcements`, `/api/v1/sources`, `/api/v1/public-config`). chạy kiểm chứng khép kín bằng Docker (không mở port host, PostgreSQL 17 tạm trên tmpfs):
+
+```powershell
+python -B test/M03/run.py
+```
+
+lệnh trên chạy lần lượt: kiểm tra contract/fixtures (`tests/contract/check_fixtures.py`), suite JUnit + DB + HTTP (`ops/local/database_checks.py`), và smoke end-to-end trên artifact JAR thật (`tests/integration/read_api_smoke.py`, gồm CLI dry-run, import 48 bài, re-import idempotent, gọi toàn bộ REST API và ngắt PostgreSQL thật để xác minh HTTP 503 an toàn).
+
+### mẫu chạy local để FE đọc API thật
+
+khi đã có PostgreSQL local (hoặc container nội bộ với `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` theo [backend/.env.example](../../backend/.env.example)):
+
+1. chạy thử **dry-run** trước (mặc định `dry-run=true`, không ghi DB):
+
+```powershell
+java -jar backend/target/latesteventschool-backend.jar `
+  --spring.profiles.active=local,data `
+  --spring.main.web-application-type=none `
+  --app.archive-import.enabled=true `
+  --app.archive-import.archive-path=experiments/facebook_archive.json `
+  --app.archive-import.allowed-base-dir=experiments `
+  --app.archive-import.dry-run=true
+```
+
+2. ghi dữ liệu thật (chạy lại nhiều lần vẫn idempotent, 0 dòng outbox):
+
+```powershell
+java -jar backend/target/latesteventschool-backend.jar `
+  --spring.profiles.active=local,data `
+  --spring.main.web-application-type=none `
+  --app.archive-import.enabled=true `
+  --app.archive-import.archive-path=experiments/facebook_archive.json `
+  --app.archive-import.allowed-base-dir=experiments `
+  --app.archive-import.dry-run=false
+```
+
+3. bật backend API đọc (chỉ bind `127.0.0.1:8080`, Vite dev server proxy sẵn `/actuator/health` và `/api` về `http://127.0.0.1:8080`):
+
+```powershell
+java -jar backend/target/latesteventschool-backend.jar --spring.profiles.active=local,data
+```
+
+4. kiểm tra nhanh các endpoint công khai cho FE:
+   - `GET http://127.0.0.1:8080/api/v1/announcements?limit=20` (dùng `nextCursor` trả về để tải trang kế tiếp; có thể lọc `&sourceId=<uuid>`)
+   - `GET http://127.0.0.1:8080/api/v1/sources`
+   - `GET http://127.0.0.1:8080/api/v1/public-config`
+
 ## GitHub CI
 
 [Application checks](../../.github/workflows/application-checks.yml) chạy frontend format/lint/test/typecheck/build, Maven reactor/HTTP tests và proxy integration trên push `main`, PR hoặc chạy tay. [Project checks](../../.github/workflows/project-checks.yml) kiểm tra kế hoạch và tài liệu riêng. cả hai dùng runner GitHub-hosted, checkout ghim SHA, quyền đọc, không secret và không auto-merge/deploy.
 
 repo anh cung cấp: [LastestEventSchool](https://github.com/hungtintran89-code/LastestEventSchool), private, nhánh `main`. đã nghiệm thu hai workflow trên main và PR #5; URL/commit/run ở [M01-T03](../../progress/tasks/M01-T03.md) và [evidence](../../progress/evidence/M01-github-validation.json). checkpoint sau M01 là M02-T01; không cần scaffold lại.
+# lấy mẫu nguồn M04
+
+M05 bổ sung [runbook đồng bộ/admin/Redis](../../docs/12_M05_RUNBOOK.md): `python -B test/M05/run.py` kiểm offline trên PostgreSQL/Redis dùng một lần; `python -B ops/local/sync_trial.py --live` là nghiệm thu nguồn thật có cấp quyền riêng. không dùng lệnh sample M04 để giả đã ingest hoặc bật lịch sản phẩm.
+
+`python -B test/M04/run.py` chạy kiểm thử offline. sau build, review code/phụ thuộc và quét antivirus, dùng `python -B ops/local/collector_sample.py --live --limit 5` để lấy mẫu 4 nguồn đã chốt. lệnh chạy main riêng trong JAR đã build, không mở Spring/DB hoặc Telegram. container non-root/read-only, chỉ mount JAR, giới hạn CPU/RAM/PID/thời gian; output JSON + Markdown được host ghi vào `experiments/m04/`.
+
+`--source sgu-ctsv` / `sgu-fit` / handle Page giúp kiểm tra một nguồn. tối đa 8 HTTP attempts/nguồn, 4 batch; không quét lịch sử sâu hoặc retry liên tục khi bị chặn. status FAILED/PARTIAL làm lệnh trả exit 1 nhưng vẫn lưu các batch đã nhận được; warning là dữ liệu cần xem xét, không phải cảnh báo virus. báo cáo live và gate adapter ở [trạng thái](../../progress/STATUS.md).
+
+launcher kiểm tra hash JAR và mã runtime/launcher với `research/m04/security_review.json` trước mỗi live run. hồ sơ này chỉ được cập nhật sau review, Defender exit 0 và runtime audit thật; artifact vừa build khác hash phải được kiểm tra lại. dùng lại kết quả scan cho đúng byte đã quét, không âm thầm tự chấp nhận binary mới; đây là guard tránh chạy nhầm/tamper, không bảo vệ khi kẻ tấn công sửa được cả code và hồ sơ review. JAR build lại có thể đổi hash dù source giống vì metadata build; cần xác minh/quét bản mới, không chép hash cho test xanh.

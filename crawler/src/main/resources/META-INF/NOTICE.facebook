@@ -1,0 +1,10 @@
+Facebook protocol and parser adapted from:
+https://github.com/mohdtalal3/facebook_post_comment_scraper
+upstream commit 0dccf9f378622930994ed9e7e7989f70fb9367a8
+Copyright (c) 2026 Muhammad Talal, MIT.
+See LICENSE.facebook-upstream in this directory.
+
+Ported through the locally reviewed Python baseline tools/facebook_collector.
+Java modifications include bounded transport, safe error codes, explicit content/date
+states, SourceAdapter contracts, pagination binding and preserving all batch extras.
+This is an unofficial, changing public endpoint, with no completeness guarantee.

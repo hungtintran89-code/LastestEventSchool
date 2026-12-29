@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-28T16:36:51.833090+00:00",
-  "markdown_files_checked": 79,
-  "local_links_checked": 357,
+  "checked_at": "2026-12-29T07:00:34.815563+00:00",
+  "markdown_files_checked": 128,
+  "local_links_checked": 588,
   "broken_links": [],
   "links_outside_workspace": [],
   "archived_documents_checked": 14,
@@ -9,5 +9,5 @@
   "changed_runtime_files": [],
   "checks_passed": true,
   "scope": "Documentation links, archive hashes and unchanged reviewed runtime; no network, scraper execution or application tests",
-  "build_readiness": "Pending T-01 through T-06; this check does not certify specification completeness"
+  "build_readiness": "See progress/STATUS.md and docs/06_DECISIONS.md; documentation checks do not certify production readiness"
 }

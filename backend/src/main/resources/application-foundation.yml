@@ -1,0 +1,5 @@
+# Explicit no-DB profile for the M01 shell and its health smoke test.
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+

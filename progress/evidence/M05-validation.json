@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-29T06:12:16+00:00",
+  "status": "passed",
+  "checksPassed": true,
+  "java": {
+    "crawler": 41,
+    "backend": 99,
+    "totalJunit": 140,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "databaseChecksPassed": true,
+    "postgresqlVersion": "PostgreSQL 17.12",
+    "redisImage": "redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
+  },
+  "frontend": {
+    "tests": 13,
+    "checkAndBuildPassed": true,
+    "foundationSmokePassed": true
+  },
+  "ciGuardTests": 30,
+  "applicationPolicyPassed": true,
+  "publicFixtures": 5,
+  "negativeContractCases": 3,
+  "packagedImportReadApi": {
+    "checked_at": "2026-12-29T05:59:30.769706+00:00",
+    "checks_passed": true,
+    "status": "passed",
+    "public_host_ports": false,
+    "postgresql_image": "postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+    "cli_dry_run": {
+      "dryRun": true,
+      "sourcesReceived": 2,
+      "sourcesInserted": 2,
+      "sourcesUpdated": 0,
+      "postsReceived": 48,
+      "postsInserted": 48,
+      "postsRevised": 0,
+      "postsUnchanged": 0,
+      "captionsPreserved": 0,
+      "outboxRowsCreated": 0,
+      "executedAt": "2026-12-29T05:59:41.978304708Z"
+    },
+    "cli_first_import": {
+      "dryRun": false,
+      "sourcesReceived": 2,
+      "sourcesInserted": 2,
+      "sourcesUpdated": 0,
+      "postsReceived": 48,
+      "postsInserted": 48,
+      "postsRevised": 0,
+      "postsUnchanged": 0,
+      "captionsPreserved": 0,
+      "outboxRowsCreated": 0,
+      "executedAt": "2026-12-29T05:59:52.756345822Z"
+    },
+    "cli_reimport": {
+      "dryRun": false,
+      "sourcesReceived": 2,
+      "sourcesInserted": 0,
+      "sourcesUpdated": 2,
+      "postsReceived": 48,
+      "postsInserted": 0,
+      "postsRevised": 0,
+      "postsUnchanged": 48,
+      "captionsPreserved": 0,
+      "outboxRowsCreated": 0,
+      "executedAt": "2026-12-29T06:00:02.097788974Z"
+    },
+    "live_api": {
+      "mode": "live",
+      "checks_passed": true,
+      "sources_count": 2,
+      "feed_pages_traversed": 4,
+      "total_posts_read": 48,
+      "cross_source_cursor_rejected": true,
+      "write_method_status": 405
+    },
+    "db_down_503": {
+      "mode": "db-down",
+      "checks_passed": true,
+      "feed_status": 503,
+      "sources_status": 503,
+      "code": "STORAGE_UNAVAILABLE"
+    }
+  },
+  "runtimeAudit": {
+    "checkedAt": "2026-12-29T06:00:26.599676+00:00",
+    "passed": true,
+    "packages": 90,
+    "findings": []
+  },
+  "antivirus": {
+    "scannedAt": "2026-12-29T06:06:52+00:00",
+    "engine": "Windows Defender",
+    "platform": "4.18.26110.10-0",
+    "target": ".cache/m05/review-bundle",
+    "fileCount": 111,
+    "exitCode": 0,
+    "result": "found no threats",
+    "log": "tests/reports/m05-defender.log",
+    "scope": "Exact inert copies of packaged JAR, first-party runtime and local launchers; no claim of malware-free or OS-CVE coverage"
+  },
+  "live": {
+    "checkedAt": "2026-12-29T06:07:05.509195+00:00",
+    "status": "passed",
+    "checksPassed": true,
+    "publicHostPorts": false,
+    "database": "disposable tmpfs",
+    "jvmProcesses": 2,
+    "outboxCount": 0,
+    "export": "experiments/m05/20261229T060756Z_sync_trial.json",
+    "exportMarkdown": "experiments/m05/20261229T060756Z_sync_trial.md",
+    "sources": [
+      {
+        "name": "Trường Đại học Sài Gòn",
+        "postCount": 12,
+        "pass1": { "status": "SUCCESS", "received": 12, "inserted": 12, "revised": 0, "warnings": ["SOURCE_WARNING", "WINDOW_ONLY"] },
+        "pass2": { "status": "SUCCESS", "received": 6, "inserted": 0, "revised": 0, "warnings": ["SOURCE_WARNING", "WINDOW_ONLY"] }
+      },
+      {
+        "name": "Tuổi trẻ khoa Công nghệ thông tin SGU",
+        "postCount": 12,
+        "pass1": { "status": "SUCCESS", "received": 12, "inserted": 12, "revised": 0, "warnings": ["SOURCE_WARNING", "WINDOW_ONLY", "ORDER_UNCERTAIN"] },
+        "pass2": { "status": "SUCCESS", "received": 6, "inserted": 0, "revised": 0, "warnings": ["SOURCE_WARNING", "WINDOW_ONLY"] }
+      },
+      {
+        "name": "Công tác sinh viên SGU",
+        "postCount": 15,
+        "pass1": { "status": "SUCCESS", "received": 15, "inserted": 15, "revised": 0, "warnings": ["PDF_CONTENT_NOT_FETCHED", "CONTENT_UNAVAILABLE", "PUBLICATION_DATE_ONLY", "WINDOW_ONLY"] },
+        "pass2": { "status": "SUCCESS", "received": 15, "inserted": 0, "revised": 0, "warnings": ["PDF_CONTENT_NOT_FETCHED", "CONTENT_UNAVAILABLE", "PUBLICATION_DATE_ONLY", "WINDOW_ONLY"] }
+      }
+    ],
+    "previousFailureResolved": "First attempt at 2026-12-29T04:36Z hit V2 SOURCE_TIMESTAMP_CONSTRAINT during live fetch elapsed time; fixed in SyncDataRepository.begin/finish with monotonic greatest() + regression test in SyncEngineIT"
+  },
+  "jarSha256": "636a2e534eff32c582906a43ab60d9d5c610f5cc805264f3a951e88336046df8",
+  "remoteCiExecutedForM05": false,
+  "limits": [
+    "Bounded public windows do not certify complete Facebook coverage or 99 percent reliability",
+    "No production deployment, Telegram delivery, full M06 UI or long-running polling",
+    "Website Dao tao adapters remain unsupported; FIT excluded from this live trial",
+    "Process crash and transaction rollback tested; physical disk/power-loss durability not certified"
+  ]
+}
