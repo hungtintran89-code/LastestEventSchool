@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     paths = set()
     excluded = {"node_modules", "target", "dist", ".git", ".venv", "__pycache__", "quarantine", "downloads"}
-    for name in ("docs", "idea", "progress", "frontend", "backend", "crawler", "contracts", "ops", "tests", ".github"):
+    for name in ("docs", "idea", "progress", "frontend", "backend", "crawler", "contracts", "ops", "tests", "test", ".github"):
         for directory, children, names in os.walk(ROOT / name):
             children[:] = [child for child in children if child not in excluded]
             paths.update(Path(directory) / file for file in names if file.endswith(".md") and
@@ -54,7 +54,7 @@ def main():
               "changed_runtime_files": changed_runtime,
               "checks_passed": not any([broken, escaped, changed_archive, changed_runtime]),
               "scope": "Documentation links, archive hashes and unchanged reviewed runtime; no network, scraper execution or application tests",
-              "build_readiness": "Pending T-01 through T-06; this check does not certify specification completeness"}
+              "build_readiness": "See progress/STATUS.md and docs/06_DECISIONS.md; documentation checks do not certify production readiness"}
     (ROOT / "research/documentation/validation_report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=True, indent=2))
     raise SystemExit(0 if result["checks_passed"] else 1)

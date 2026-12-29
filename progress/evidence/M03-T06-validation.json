@@ -1,0 +1,200 @@
+{
+  "checked_at": "2026-12-29T03:28:37.693319+00:00",
+  "checks_passed": true,
+  "scope": "D-22 read-only faculty catalog/filter follow-up; admin management and UI remain planned",
+  "java_total": 105,
+  "java_suites": [
+    {
+      "name": "vn.sgunotice.crawler.FacebookAdapterTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.FacebookParserTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.SourceContractTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.transport.SafeHttpTransportTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.WebsiteAdapterTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.ArchiveImportIT",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.CursorCodecTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.DatabaseContractIT",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.ExcerptBuilderTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.FacultyReadApiIT",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.FoundationHealthTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.LayerArchitectureTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.PublicContractTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.ReadApiIT",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "new_faculty_integration_tests": 8,
+  "ci_guard_tests": 27,
+  "contract_fixtures": 5,
+  "contract_negative_cases": 3,
+  "packaged_smoke": {
+    "checked_at": "2026-12-29T03:24:09.789559+00:00",
+    "checks_passed": true,
+    "status": "passed",
+    "public_host_ports": false,
+    "postgresql_image": "postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+    "cli_dry_run": {
+      "dryRun": true,
+      "sourcesReceived": 2,
+      "sourcesInserted": 2,
+      "sourcesUpdated": 0,
+      "postsReceived": 48,
+      "postsInserted": 48,
+      "postsRevised": 0,
+      "postsUnchanged": 0,
+      "captionsPreserved": 0,
+      "outboxRowsCreated": 0,
+      "executedAt": "2026-12-29T03:24:31.511188923Z"
+    },
+    "cli_first_import": {
+      "dryRun": false,
+      "sourcesReceived": 2,
+      "sourcesInserted": 2,
+      "sourcesUpdated": 0,
+      "postsReceived": 48,
+      "postsInserted": 48,
+      "postsRevised": 0,
+      "postsUnchanged": 0,
+      "captionsPreserved": 0,
+      "outboxRowsCreated": 0,
+      "executedAt": "2026-12-29T03:24:53.421794266Z"
+    },
+    "cli_reimport": {
+      "dryRun": false,
+      "sourcesReceived": 2,
+      "sourcesInserted": 0,
+      "sourcesUpdated": 2,
+      "postsReceived": 48,
+      "postsInserted": 0,
+      "postsRevised": 0,
+      "postsUnchanged": 48,
+      "captionsPreserved": 0,
+      "outboxRowsCreated": 0,
+      "executedAt": "2026-12-29T03:25:16.318938020Z"
+    },
+    "live_api": {
+      "mode": "live",
+      "checks_passed": true,
+      "sources_count": 2,
+      "feed_pages_traversed": 4,
+      "total_posts_read": 48,
+      "cross_source_cursor_rejected": true,
+      "write_method_status": 405
+    },
+    "db_down_503": {
+      "mode": "db-down",
+      "checks_passed": true,
+      "feed_status": 503,
+      "sources_status": 503,
+      "code": "STORAGE_UNAVAILABLE"
+    }
+  },
+  "faculty_route_assertions_in_smoke": [
+    "empty catalog after archive import, no invented faculty",
+    "safe 503 when disposable DB stopped"
+  ],
+  "runtime_audit": {
+    "checked_at": "2026-12-29T03:24:11.650859+00:00",
+    "packages": 79,
+    "findings": []
+  },
+  "no_migration_edits": true,
+  "no_new_dependencies": true,
+  "no_live_facebook_run": true,
+  "admin_write_routes_implemented": false,
+  "artifacts": {
+    "backend/target/latesteventschool-backend.jar": "17b9c0ef788707ebc32ab06afa1f196c14694edfcbb0e66f480754a1aafdfb66",
+    "contracts/openapi/v1.json": "f900cb47d842f914b95f79ff0bbc9bb2637964e13e3396ea585d6712982dde2c"
+  },
+  "limits": [
+    "No real faculty/source assignments seeded",
+    "No admin login/CRUD/UI or scheduler implemented in this follow-up",
+    "Local verification only; this revision not pushed or run on GitHub"
+  ],
+  "defender": {
+    "exit_code": 0,
+    "result": "found no threats",
+    "scope": "backend source and final packaged JAR",
+    "review_record": "research/m04/security_review.json"
+  }
+}

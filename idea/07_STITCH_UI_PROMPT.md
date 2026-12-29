@@ -1,6 +1,6 @@
 # prompt thiết kế giao diện bằng Stitch
 
-**trạng thái:** hướng thiết kế đề xuất, chưa phải giao diện đã được duyệt hoặc code. dựa trên [phạm vi v1](../docs/01_PRODUCT.md). copy nguyên khối dưới vào Stitch; kết quả thiết kế sẽ được đối chiếu lại với phạm vi trước khi triển khai.
+**trạng thái:** prompt tham khảo lịch sử cho mẫu một khoa, chưa phải giao diện đã code. D-22 đã bổ sung chọn khoa và admin quản lý nguồn; các dòng cấm bộ chọn/Admin trong prompt cũ không còn là yêu cầu hiện hành. trước khi dùng lại cần cập nhật theo [thiết kế hiện hành](02_DESIGN_IDEA.md) và [phạm vi v1](../docs/01_PRODUCT.md); không dùng nguyên khối cũ để bỏ mất các thay đổi mới. HTML/ảnh gốc vẫn giữ nguyên làm đầu vào.
 
 cập nhật: đã có [HTML Stitch](../code.html) và [ảnh desktop](../screen.png), đã đọc/xem; cần chuyển thành React/CSS build ở M06. mẫu anh cung cấp dùng xanh blue thay teal của prompt cũ, giữ làm đầu vào thay vì áp lại màu theo prompt. cần thêm CTA Telegram; chưa kiểm chứng mọi trạng thái hoặc chạy script trang.
 

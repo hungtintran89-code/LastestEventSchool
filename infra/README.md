@@ -1,6 +1,6 @@
-# Ops và triển khai
+# khung Ops cũ
 
-đã tạo nơi lưu `compose/`, `docker/`, `nginx/`, `cloudflare/`, `monitoring/`, `backup/`, `deploy/`; **chưa có Compose/deploy script thật**. M01 chuẩn bị cấu hình local tối thiểu, M08 vận hành máy đích/backup/CD.
+`infra/` chỉ còn placeholder lịch sử. cấu hình đang dùng thuộc **[ops/](../ops/local/README.md)**; không triển khai một bộ hạ tầng thứ hai tại đây. preview local đã có Compose, production/backup/CD vẫn thuộc M08.
 
 thông số không nhạy cảm có thể commit; token/DB password/.env thật không được commit. không mở PostgreSQL/Redis/Actuator chi tiết ra Internet. đọc [runbook đang hoàn thiện](../docs/04_OPERATIONS.md).
 

@@ -1,6 +1,6 @@
 # 02 — workflow chung của dự án
 
-**trạng thái:** luồng mục tiêu đã thống nhất; mức thực hiện hiện tại nằm cuối file. áp dụng cho một khoa trước; chưa chọn framework hay nhà cung cấp hạ tầng.
+**trạng thái:** luồng mục tiêu đã thống nhất; mức thực hiện hiện tại nằm cuối file. thí điểm CNTT, mở rộng theo khoa do admin cấu hình theo D-22 (thay D-21) ở [sản phẩm](01_PRODUCT.md). người dùng chỉ chọn khoa. stack đã chốt, hạ tầng public còn theo milestone vận hành.
 
 ## toàn hệ thống
 
@@ -19,7 +19,7 @@ nguồn lỗi chỉ ảnh hưởng nguồn đó. không xóa dữ liệu cũ ho�
 
 ## workflow Facebook đã chốt
 
-**nhịp mục tiêu: mỗi giờ một lượt cho mỗi Page đang bật.** không cần A/B/C bỏ phiếu trong mọi lượt. lịch chưa được cài.
+**nhịp mặc định: cách một giờ sau lượt thành công cho mỗi Page đang bật.** không cần A/B/C bỏ phiếu trong mọi lượt. M05 có scheduler nhưng mặc định tắt đến khi cấu hình volume/nguồn; chi tiết [runbook](12_M05_RUNBOOK.md).
 
 1. **bắt đầu:** kiểm tra chưa có lượt cùng nguồn đang chạy; tạo mã lượt và đọc tập ID đã lưu **trước lượt này**, gọi là `K0`.
 2. **lấy đầu Page:** gom một nhóm 5 bài để kiểm tra. số bài mỗi phản hồi HTTP có thể do Facebook quyết định; nếu nhận 6 thì giữ cả 6, không vứt bài dư.
@@ -27,7 +27,7 @@ nguồn lỗi chỉ ảnh hưởng nguồn đó. không xóa dữ liệu cũ ho�
 4. **đối chiếu toàn kho:** so ID bài với `K0`, không chỉ với 5 bài đang hiện. ID mới thì thêm; ID cũ nhưng đổi nội dung thì cập nhật/lưu phiên bản; giống hoàn toàn thì không tạo trùng. bản dư ngoài nhóm 5 cũng phải được xử lý.
 5. **quyết định đọc tiếp:** nếu cả 5 bài của nhóm đều chưa có trong `K0`, đọc nhóm phía sau. tiếp tục đến khi gặp vùng bài đã biết, nguồn xác nhận hết, gặp lỗi hoặc chạm ngân sách. trường hợp có dấu hiệu trả sai thứ tự/bài ghim bất thường phải ghi nhận và cân nhắc đối chiếu rộng, không xem một bài cũ là bằng chứng tuyệt đối đã đủ.
 6. **không tự nhận đã hoàn tất:** nếu hết ngân sách mà vẫn chưa gặp vùng cũ, lưu phần đã có và đánh dấu cần đọc bù. không tiến mốc “đã kiểm tra xong” qua khoảng chưa kiểm tra. cách tiếp tục và ngân sách triển khai cụ thể thuộc `T-03`.
-7. **kết thúc:** ghi số nhận được, số mới, số sửa, lỗi/cảnh báo và thời điểm thành công gần nhất. lấy 5 ID đầu đã xếp đúng ngày làm snapshot tham khảo lần sau; không thay kho bằng snapshot.
+7. **kết thúc:** ghi số nhận được, số mới, số sửa, lỗi/cảnh báo và thời điểm thành công gần nhất. lần sau vẫn dùng toàn kho để dựng K0; 5 bài đầu trên web chỉ là cách xem nhanh, không cần thêm một file snapshot làm nguồn quyết định.
 8. **hiển thị:** API đọc từ kho, trộn các nguồn và xếp ngày đăng giảm dần. người dùng xem lịch sử bằng phân trang, không bị giới hạn tổng cộng 5 bài.
 
 **lưu ý quan trọng:** ID mới được thêm trong lượt không được biến thành “ID cũ” khi quyết định đọc tiếp cùng lượt. dùng `K0` cố định để tránh dừng sớm. chống trùng trong chính lượt là một tập ID riêng.
@@ -65,6 +65,6 @@ con số trên là ID minh họa; thứ tự thực tế luôn theo **ngày đă
 
 ## thực hiện hiện tại so với mục tiêu
 
-collector **0.2.2** đã có kho JSON, ID, lịch sử nội dung, sắp xếp, báo cáo và chế độ đọc rộng thủ công. nhưng lượt thường vẫn chọn/lưu tối đa 5 bài/Page và chưa tự đọc bù như luồng trên; chưa có lịch mỗi giờ, DB/API/web hoàn chỉnh. phải làm `I-01` và các bước tiếp theo trong [checklist](05_IMPLEMENTATION_CHECKLIST.md).
+collector Python **0.2.2** giữ nguyên làm baseline. M02/M03 có DB/import/API đọc; M04 có adapter Java giữ bài dư. mã M05 bổ sung K0 bền, checkpoint/spool, lịch, Redis và API admin; kết quả nghiệm thu theo [STATUS](../progress/STATUS.md), cách chạy ở [runbook](12_M05_RUNBOOK.md). UI Stitch/Telegram/deploy thuộc M06–M08; có scheduler trong code chưa có nghĩa đang polling hoặc đã deploy.
 
 chưa đo tỷ lệ bỏ sót nhiều ngày. trường đăng thưa làm giảm rủi ro trôi khỏi cửa sổ 5 bài, không loại bỏ lỗi nguồn hoặc bài không được Facebook trả về.

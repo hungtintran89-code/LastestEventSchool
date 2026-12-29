@@ -2,10 +2,16 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import App from '../../src/app/App';
 
+const JSON_HEADERS = { 'Content-Type': 'application/json' };
+
 it('renders the feed shell and the successful connection state', async () => {
   vi.stubGlobal(
     'fetch',
-    vi.fn().mockResolvedValue(new Response('{"status":"UP"}')),
+    vi
+      .fn()
+      .mockResolvedValue(
+        new Response('{"status":"UP"}', { headers: JSON_HEADERS }),
+      ),
   );
   render(<App />);
   expect(
@@ -21,7 +27,9 @@ it('lets the user retry a failed connection', async () => {
   const fetchMock = vi
     .fn()
     .mockRejectedValueOnce(new TypeError('offline'))
-    .mockResolvedValueOnce(new Response('{"status":"UP"}'));
+    .mockResolvedValueOnce(
+      new Response('{"status":"UP"}', { headers: JSON_HEADERS }),
+    );
   vi.stubGlobal('fetch', fetchMock);
   render(<App />);
   await screen.findByText('Chưa kết nối được máy chủ. Bạn có thể thử lại.');

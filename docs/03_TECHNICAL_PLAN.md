@@ -31,8 +31,8 @@
 | persistence | Spring Data JPA/Hibernate + PostgreSQL 17.x | unique/index/transaction ở DB; quản lý ngày đăng, nội dung, lịch sử và lượt chạy |
 | migration | Flyway Community | SQL có phiên bản, `ddl-auto=validate`; migration là nơi đổi schema, không dùng Hibernate tự sửa production |
 | crawler | Java HttpClient + Jackson theo BOM + Jsoup | module thu thập/parse riêng; giữ Python làm baseline đối chứng tới khi bản Java đạt |
-| lịch | Spring `@Scheduled` + ShedLock JDBC/PostgreSQL | hourly theo `Asia/Ho_Chi_Minh`, khóa job bền ở DB; kiểm tra việc bỏ lỡ lịch khi khởi động lại |
-| Redis | Spring Data Redis/Lettuce, Redis 8.x | cache feed ngắn, có thể xóa và dựng lại; không phải nơi duy nhất lưu ID bài hoặc trạng thái gửi tin |
+| lịch | Spring `@Scheduled` + khóa advisory session PostgreSQL | quét nguồn đến hạn mỗi phút, mặc định cách một giờ sau lượt thành công; cùng kết nối giữ khóa và ghi sync |
+| Redis | Jedis theo BOM, Redis ghim digest | cache JSON ngắn, lỗi thì đọc DB; không giữ kho bài, quyền admin hoặc trạng thái gửi tin |
 | Telegram | Bot API qua HTTP, outbox trong PostgreSQL | chỉ BE giữ bot token; lưu yêu cầu gửi cùng transaction thêm bài để có thể gửi lại |
 | runtime/Ops | Docker Compose + Nginx; Cloudflare khi public | tách cấu hình Ops, network/volume rõ; bước đầu một JVM cho API và lịch để giảm tài nguyên |
 | CI/CD | GitHub Actions | PR kiểm tra, main build artifact/image, deploy theo môi trường khi máy đích đã sẵn sàng |
@@ -52,7 +52,7 @@ anh đã chọn BE Java riêng; UI hiện tại nhỏ, chưa yêu cầu SEO sâu
 
 ### dùng thiết kế Stitch thế nào?
 
-giữ thiết kế HTML/ảnh đã cung cấp làm đầu vào. HTML có Tailwind CDN/config inline, ảnh là bảng tin xanh hai cột và sidebar; M06 sẽ chuyển thành component và CSS build, sửa semantic/accessibility/responsive, thêm trạng thái và nối API. không coi HTML có sẵn là app React đã build hoặc toàn bộ scripts đã được rà production. xem [đầu vào thiết kế](../frontend/design/README.md); bổ sung CTA Telegram, chưa thêm CMS/Auth/AI.
+giữ thiết kế HTML/ảnh đã cung cấp làm đầu vào. HTML có Tailwind CDN/config inline, ảnh là bảng tin xanh hai cột và sidebar; M06 sẽ chuyển thành component và CSS build, sửa semantic/accessibility/responsive, thêm trạng thái và nối API. không coi HTML có sẵn là app React đã build hoặc toàn bộ scripts đã được rà production. xem [đầu vào thiết kế](../frontend/design/README.md); bổ sung CTA Telegram. D-22 bổ sung quản lý khoa/nguồn chỉ dành admin và lựa chọn khoa cho người dùng; cơ chế xác thực/phân quyền admin cần thiết kế trước khi triển khai. tài khoản sinh viên, CMS đầy đủ và AI chưa nằm trong phạm vi này.
 
 ## 3. ngân sách 0đ và các phương án hosting
 
@@ -73,8 +73,8 @@ không triển khai đồng thời mọi nhà cung cấp. public demo không có
 - giữ mọi bài hợp lệ đã lấy, metadata và phiên bản caption; không giới hạn DB ở 5 bài. PostgreSQL là nguồn chính, Redis hỏng thì API đọc DB.
 - unique Facebook theo Page ID + post ID; website theo nguồn + ID/URL chuẩn. JPA update có kiểm tra; DB unique/transaction chống race.
 - lịch mỗi giờ, chốt `K0` trước lượt; nhóm 5 dùng phát hiện/đọc bù, **không vứt bài thứ 6** do nguồn trả theo batch. không đánh dấu kiểm tra xong khi hết budget.
-- Redis cache feed đề xuất TTL 60 giây, invalidate sau commit thay đổi; không cache dữ liệu nhạy cảm. Redis không thay unique DB, outbox hoặc khóa job bền. [Spring Data Redis](https://redis.io/docs/latest/integrate/spring-framework-cache/).
-- lịch Java hoạt động khi tiến trình sống; ShedLock chỉ khóa, không tự tạo queue hoặc đọc bù lịch đã lỡ. lưu `last_success`, run status và đọc bù riêng. [Spring scheduling](https://docs.spring.io/spring-framework/reference/integration/scheduling.html), [ShedLock](https://github.com/lukas-krecan/ShedLock).
+- M05 dùng TTL cache mặc định 30 giây, tối đa 60, invalidate sau commit; Redis không thay unique DB, outbox hoặc khóa nguồn. Jedis được chọn để kiểm soát timeout/fail-open rõ và tránh Redis trở thành health dependency bắt buộc. [Jedis](https://redis.io/docs/latest/develop/clients/jedis/).
+- lịch Java chỉ hoạt động khi tiến trình sống. M05 chọn khóa session PostgreSQL thay đề xuất ShedLock ban đầu để mất khóa thì cùng kết nối ghi cũng mất; K0/checkpoint/spool xử lý đọc bù riêng. chi tiết và giới hạn ở [thiết kế M05](11_M05_IMPLEMENTATION.md), [Spring scheduling](https://docs.spring.io/spring-framework/reference/integration/scheduling.html).
 - mặc định đề xuất: không tải ảnh/video/PDF; giữ link. raw snapshot thành công tối đa 7 ngày, lỗi đã làm sạch tối đa 14 ngày; log 7 ngày, xoay theo dung lượng. bài/phiên bản không tự xóa trong v1; chỉnh retention khi có số đo.
 - `pg_dump` hằng ngày: đề xuất 7 bản ngày + 4 bản tuần nếu dung lượng cho phép; có đích ngoài máy và thử restore trước public. cùng ổ đĩa không đủ bảo vệ khi máy hỏng. nơi lưu ngoài máy còn thiếu đầu vào, không hứa đã có backup.
 

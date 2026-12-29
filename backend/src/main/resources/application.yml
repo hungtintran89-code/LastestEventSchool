@@ -1,17 +1,34 @@
 spring:
+  profiles:
+    default: foundation
   application:
     name: latesteventschool
   main:
     banner-mode: "off"
 server:
+  tomcat:
+    max-http-form-post-size: 16KB
   address: ${SERVER_ADDRESS:127.0.0.1}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        secure: ${APP_ADMIN_COOKIE_SECURE:true}
+        same-site: strict
   port: ${SERVER_PORT:8080}
   error:
+    whitelabel:
+      enabled: false
     include-message: never
+    include-binding-errors: never
     include-stacktrace: never
+    include-exception: false
 management:
   endpoints:
     web:
+      discovery:
+        enabled: false
       exposure:
         include: health
   endpoint:
@@ -19,3 +36,37 @@ management:
       show-details: never
       probes:
         enabled: true
+app:
+  cache:
+    enabled: ${APP_CACHE_ENABLED:false}
+    host: ${APP_CACHE_HOST:redis}
+    port: ${APP_CACHE_PORT:6379}
+    password: ${APP_CACHE_PASSWORD:}
+    ttl-seconds: ${APP_CACHE_TTL_SECONDS:30}
+  admin:
+    enabled: ${APP_ADMIN_ENABLED:false}
+    username: ${APP_ADMIN_USERNAME:}
+    password-hash: ${APP_ADMIN_PASSWORD_HASH:}
+  sync:
+    enabled: ${APP_SYNC_ENABLED:false}
+    spool-dir: ${APP_SYNC_SPOOL_DIR:}
+    max-batches: ${APP_SYNC_MAX_BATCHES:6}
+    max-http-requests: ${APP_SYNC_MAX_HTTP_REQUESTS:20}
+    interval: ${APP_SYNC_INTERVAL:PT1H}
+    max-duration: ${APP_SYNC_MAX_DURATION:PT2M}
+    cursor-ttl: ${APP_SYNC_CURSOR_TTL:PT30M}
+    facebook-document-id: ${APP_FACEBOOK_DOCUMENT_ID:28591463417151325}
+  public-config:
+    faculty-key: ${APP_FACULTY_KEY:sgu-cntt}
+    faculty-name: ${APP_FACULTY_NAME:Công nghệ thông tin}
+    telegram-enabled: ${APP_TELEGRAM_ENABLED:false}
+    telegram-channel-url: ${APP_TELEGRAM_CHANNEL_URL:}
+  sources:
+    stale-after: ${APP_SOURCES_STALE_AFTER:PT2H}
+  feed:
+    cursor-hmac-secret: ${APP_CURSOR_HMAC_SECRET:}
+  archive-import:
+    enabled: ${APP_ARCHIVE_IMPORT_ENABLED:false}
+    archive-path: ${APP_ARCHIVE_IMPORT_PATH:}
+    dry-run: ${APP_ARCHIVE_IMPORT_DRY_RUN:true}
+    allowed-base-dir: ${APP_ARCHIVE_IMPORT_BASE_DIR:}

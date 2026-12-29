@@ -1,0 +1,11 @@
+{
+  "scannedAt": "2026-12-29T06:06:52+00:00",
+  "engine": "Windows Defender",
+  "platform": "4.18.26110.10-0",
+  "target": ".cache/m05/review-bundle",
+  "fileCount": 111,
+  "exitCode": 0,
+  "result": "found no threats",
+  "log": "tests/reports/m05-defender.log",
+  "scope": "Exact inert copies of packaged JAR, first-party runtime and local launchers; no claim of malware-free or OS-CVE coverage"
+}

@@ -8,19 +8,115 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 NS = {"m": "http://maven.apache.org/POM/4.0.0"}
 
+SECRET_EXPR_RE = re.compile(r"\$\{\{[^}]*\bsecrets\b", re.I)
+UNTRUSTED_PR_EXPR_RE = re.compile(
+    r"\$\{\{[^}]*\bgithub\.(?:event\.(?:pull_request|issue|comment|commits|head_commit|discussion)\b|head_ref\b)",
+    re.I,
+)
+WRITE_PERM_RE = re.compile(r"(?:^|\s)(?:permissions:\s*write-all\b|[a-z-]+:\s*write\b)", re.I)
+
+
+def strip_yaml_comments(text):
+    cleaned = []
+    for raw_line in text.splitlines():
+        stripped = raw_line.lstrip()
+        if stripped.startswith("#"):
+            continue
+        # Remove inline YAML comments preceded by whitespace
+        line = re.sub(r"\s+#.*$", "", raw_line)
+        cleaned.append(line)
+    return "\n".join(cleaned)
+
 
 def validate_workflow(text):
     errors = []
-    if any(token in text for token in ("pull_request_target", "self-hosted", "continue-on-error", "${{ secrets.")):
+    active = strip_yaml_comments(text)
+    active_lines = active.splitlines()
+
+    if any(token in active for token in ("pull_request_target", "self-hosted", "continue-on-error")):
         errors.append("Application PR workflow contains a privileged or bypass configuration")
-    if "contents: read" not in text or "persist-credentials: false" not in text:
-        errors.append("Application PR checkout must have read-only credentials")
-    uses = re.findall(r"uses:\s*([^\s#]+)", text)
+    if SECRET_EXPR_RE.search(active):
+        errors.append("Application PR workflow must not reference secrets")
+    if UNTRUSTED_PR_EXPR_RE.search(active):
+        errors.append("Application PR workflow must not interpolate untrusted PR/event context")
+    if WRITE_PERM_RE.search(active):
+        errors.append("Application PR workflow must not grant write permissions")
+    if "contents: read" not in active:
+        errors.append("Application PR workflow must explicitly declare contents: read")
+
+    uses = re.findall(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", active, re.M)
     if not uses or any(not re.fullmatch(r"actions/checkout@[a-f0-9]{40}", value) for value in uses):
         errors.append("Review and pin every application workflow action")
-    for command in ("frontend-install", "frontend-audit", "frontend-check", "wrapper-check", "java-build", "foundation_smoke.py"):
-        if command not in text:
-            errors.append("Missing application gate: " + command)
+
+    # Verify EVERY actions/checkout step explicitly sets persist-credentials: false
+    for idx, line in enumerate(active_lines):
+        if re.search(r"uses:\s*actions/checkout@", line):
+            step_indent = len(line) - len(line.lstrip())
+            if line.lstrip().startswith("- "):
+                step_indent += 2
+            step_block = []
+            for follow in active_lines[idx + 1:]:
+                if not follow.strip():
+                    continue
+                follow_indent = len(follow) - len(follow.lstrip())
+                if follow_indent < step_indent or (follow_indent == step_indent and follow.lstrip().startswith("- ")):
+                    break
+                step_block.append(follow)
+            if not any(re.search(r"^\s*persist-credentials:\s*false\s*$", b) for b in step_block):
+                errors.append("Every actions/checkout step must set persist-credentials: false")
+
+    run_lines = [line for line in active_lines if re.search(r"^\s*(?:-\s*)?run:\s*", line)]
+    run_text = "\n".join(run_lines)
+    for command in ("frontend-install", "frontend-audit", "frontend-check", "wrapper-check", "java-build", "audit_maven.py", "foundation_smoke.py", "check_fixtures.py", "database_checks.py", "read_api_smoke.py"):
+        if command not in run_text:
+            errors.append("Missing active application gate: " + command)
+    return errors
+
+
+def validate_maven_wrapper(props_text, tools):
+    errors = []
+    props = {}
+    for line in props_text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        props[key.strip()] = value.strip()
+
+    expected_url = (
+        f"https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/"
+        f"{tools['maven']}/apache-maven-{tools['maven']}-bin.zip"
+    )
+    if props.get("distributionType") != "only-script":
+        errors.append("Maven wrapper must use distributionType=only-script")
+    if props.get("wrapperVersion") != tools["maven_wrapper"]:
+        errors.append("Maven wrapper version differs from toolchains")
+    if props.get("distributionUrl") != expected_url:
+        errors.append("Maven wrapper distributionUrl must point to pinned official Apache Maven ZIP")
+    if not re.fullmatch(r"[a-f0-9]{64}", props.get("distributionSha256Sum", "")):
+        errors.append("Maven wrapper must pin a 64-char SHA-256 distributionSha256Sum")
+    return errors
+
+
+def validate_npmrc(npmrc_text):
+    errors = []
+    entries = {}
+    for line in npmrc_text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        entries[key.strip()] = value.strip()
+
+    required = {
+        "ignore-scripts": "true",
+        "save-exact": "true",
+        "engine-strict": "true",
+        "registry": "https://registry.npmjs.org/",
+    }
+    for key, expected in required.items():
+        if entries.get(key) != expected:
+            errors.append(f"frontend/.npmrc must enforce {key}={expected}")
     return errors
 
 
@@ -55,9 +151,11 @@ def main():
         errors.append("TypeScript pin differs from toolchains")
     if package["packageManager"] != "npm@" + tools["npm"] or (ROOT / ".nvmrc").read_text().strip() != tools["node"]:
         errors.append("Node/npm toolchain pins differ")
+    errors += validate_maven_wrapper((ROOT / ".mvn/wrapper/maven-wrapper.properties").read_text(encoding="utf-8"), tools)
+    errors += validate_npmrc((ROOT / "frontend/.npmrc").read_text(encoding="utf-8"))
     errors += validate_workflow((ROOT / ".github/workflows/application-checks.yml").read_text(encoding="utf-8"))
     result = {"checks_passed": not errors, "errors": errors,
-              "scope": "Dependency direction, toolchain pins and CI policy; not application execution or remote CI"}
+              "scope": "Dependency direction, toolchain pins, wrapper/.npmrc integrity and CI policy; not application execution or remote CI"}
     print(json.dumps(result, indent=2))
     raise SystemExit(1 if errors else 0)
 

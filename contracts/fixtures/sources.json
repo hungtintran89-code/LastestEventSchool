@@ -1,0 +1,13 @@
+[
+  {
+    "id": "00000000-0000-0000-0000-000000000001",
+    "name": "Synthetic test source",
+    "kind": "FACEBOOK_PAGE",
+    "url": "https://example.invalid/page",
+    "status": "NEVER_FETCHED",
+    "stale": true,
+    "lastAttemptAt": null,
+    "lastSuccessAt": null,
+    "warningCodes": []
+  }
+]

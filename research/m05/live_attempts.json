@@ -1,0 +1,25 @@
+{
+  "attempts": [
+    {
+      "at": "2026-12-29T04:37:33.428070+00:00",
+      "status": "failed",
+      "code": "SOURCE_TIMESTAMP_CONSTRAINT",
+      "cause": "V2 requires last_attempt_at >= last_success_at; real time advanced during HTTP, unlike the fixed test clock",
+      "fix": "Advance last_attempt_at to latest checked time when committing success; add advancing-clock regression test",
+      "database": "disposable and removed"
+    },
+    {
+      "at": "2026-12-29T06:07:05.509195+00:00",
+      "status": "passed",
+      "jvmProcesses": 2,
+      "sources": [
+        "Trường Đại học Sài Gòn (12 -> 0)",
+        "Tuổi trẻ khoa Công nghệ thông tin SGU (12 -> 0)",
+        "Công tác sinh viên SGU (15 -> 0)"
+      ],
+      "outboxCount": 0,
+      "export": "experiments/m05/20261229T060756Z_sync_trial.json",
+      "database": "disposable and removed"
+    }
+  ]
+}

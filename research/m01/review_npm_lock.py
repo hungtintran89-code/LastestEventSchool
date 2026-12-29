@@ -14,7 +14,16 @@ def main():
         if not path:
             continue
         source = urlparse(row.get("resolved", ""))
-        if source.scheme != "https" or source.hostname != "registry.npmjs.org":
+        if (
+            source.scheme != "https"
+            or source.hostname != "registry.npmjs.org"
+            or source.username is not None
+            or source.password is not None
+            or source.port is not None
+            or source.query != ""
+            or source.fragment != ""
+            or not source.path.endswith(".tgz")
+        ):
             errors.append("Unreviewed package origin: " + path)
         if not row.get("integrity", "").startswith("sha512-"):
             errors.append("Missing SHA-512 integrity: " + path)

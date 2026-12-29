@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-12-28T20:08:02.153598995Z",
+  "purpose": "Bounded M04 adapter sample; not a completeness or production certificate",
+  "sources": [
+    {
+      "sourceKey": "TruongDaihocSaiGon.SGU",
+      "kind": "FACEBOOK_PAGE",
+      "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU",
+      "status": "WARNING",
+      "errorCode": null,
+      "requestCount": 2,
+      "batchCount": 2,
+      "boundary": "MORE",
+      "hasContinuation": true,
+      "warningCodes": [
+        "SOURCE_WARNING"
+      ],
+      "collectedCount": 6,
+      "previewLimit": 5,
+      "previewIds": [
+        "1494846752799589",
+        "1494695662814698",
+        "1488059703478294",
+        "1487325213551743",
+        "1484195333864731"
+      ],
+      "posts": [
+        {
+          "externalId": "1494846752799589",
+          "originalUrl": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1494846752799589",
+          "title": null,
+          "content": "#ThôngbáoSGU\nVề việc lịch thu học phí học kỳ II đối với sinh viên ngoài sư phạm và sinh viên sư phạm không đăng ký nghị định 116/NĐ-CP hệ Đại học chính quy năm học 2026-2027 \n-----\nSinh viên xem chi tiết tại văn bản đính kèm.\n\n-----\n#VB101_TB_KHTC #SGU28122026\n#PKHTCSGU #PKHTCSGU2026\n#HPSGU #HPSGU2026",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-28T12:37:32Z",
+          "observedAt": "2026-12-28T20:07:54.238820991Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1494846752799589",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1494695662814698",
+          "originalUrl": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1494695662814698",
+          "title": null,
+          "content": "#ThôngbáoSGU\nVề việc tổ chức dạy học trực tuyến trước và sau Tết Nguyên đán năm 2027\n-----\nSinh viên xem chi tiết tại văn bản đính kèm.\n\n-----\n#VB4150_TB_ĐHSG #SGU28122026\n#PĐTSGU #PĐTSGU2026",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-28T09:26:18Z",
+          "observedAt": "2026-12-28T20:07:54.238820991Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1494695662814698",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1488059703478294",
+          "originalUrl": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1488059703478294",
+          "title": null,
+          "content": "#ThôngBáoSGU\nVề lịch nghỉ tết Dương lịch năm 2027\n---\nCăn cứ thông báo số 4077/TB-ĐHSG ban hành ngày 22/12/2026 của Hiệu trưởng Trường Đại học Sài Gòn về việc treo cờ Tổ quốc và nghỉ tết Dương lịch năm 2027, Trường Đại học Sài Gòn thông báo đến toàn thể viên chức, người lao động (VCNLĐ) như sau:\n✳️Thời gian nghỉ tết Dương lịch\n- VCNLĐ nghỉ tết Dương lịch vào ngày 01/01/2027 (thứ Sáu).\n\n- Giảng viên, giáo viên căn cứ vào biên chế năm học để chủ động bố trí lịch dạy bù phù hợp nhằm đảm bảo kế hoạch giảng dạy, học tập; nghiêm túc thực hiện việc báo cáo lịch nghỉ và dạy bù về Phòng Kiểm tra – Pháp chế. Thông báo lịch nghỉ tết Dương lịch đến học sinh, sinh viên, học viên, nghiên cứu sinh (người học) để biết và thực hiện.\n- VCNLĐ và người học treo cờ Tổ quốc tại nơi cư trú; thực hiện tốt chủ trương nghỉ tết an toàn, tiết kiệm, lành mạnh và văn minh; giữ gìn trật tự an toàn xã hội, an toàn giao thông; phòng, chống cháy nổ; phòng, tránh các tệ nạn xã hội, tai nạn, thương tích.\n\n-----\n#TếtDươngLịchSGU2027",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-22T07:30:19Z",
+          "observedAt": "2026-12-28T20:07:54.238820991Z",
+          "publicationPrecision": "SECOND",
+          "media": []
+        },
+        {
+          "externalId": "1487325213551743",
+          "originalUrl": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1487325213551743",
+          "title": null,
+          "content": "",
+          "contentState": "NO_CAPTION",
+          "publishedAt": "2026-12-21T15:37:15Z",
+          "observedAt": "2026-12-28T20:07:55.070447498Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1487325213551743",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1484195333864731",
+          "originalUrl": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1484195333864731",
+          "title": null,
+          "content": "",
+          "contentState": "NO_CAPTION",
+          "publishedAt": "2026-12-18T14:45:11Z",
+          "observedAt": "2026-12-28T20:07:55.070447498Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1484195333864731",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1479866960964235",
+          "originalUrl": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1479866960964235",
+          "title": null,
+          "content": "[HỖ TRỢ TRUYỀN THÔNG]\n MỞ ĐĂNG KÝ CỔ VŨ🔥🔥🔥 TRẬN ĐẤU VÒNG BẢNG CÚP CÁC CLB ĐNÁ: CÔNG AN TP.HCM - KUCHING CITY (Malaysia)\n\n ⏰ Thời gian (CẬP NHẬT MỚI NHẤT): Ngày 16/12/2026 (thứ Tư)\n - Tập trung ổn định cđv: Từ 17g30.\n - Giờ thi đấu: Từ 18g00 - 20g00.\n💯 Có tặng áo cho CĐV.  Miễn phí vé vào cổng ‼️\n\n📍Địa điểm: SVĐ Thống Nhất, vào Cổng số 138 Đào Duy Từ hoặc Cổng số 30 Nguyễn Kim, phường Diên Hồng, TP.HCM.\n\n✅ Đăng ký tại đây: https://forms.gle/JMuhaKxkDSaf3xjw5\n\n✅ Số lượng huy động: 2000 cđv.\n\n💯 Quyền lợi cộng điểm rèn luyện và những lưu ý các em đọc kỹ chi tiết khi vào đường dẫn đăng ký nhé 😊\n\n🛜 Các em cần đem theo điện thoại thông minh cá nhân có đăng ký mạng 4G-5G, KHÔNG ĐIỂM DANH DÙM. \nĐi đúng giờ, check in đúng chỗ - check out đúng giờ kết thúc, hệ thống của Nhà trường yêu cầu điểm danh bắt buộc phải định vị vị trí chính xác, có lưu dấu thời gian, có lưu mã thiết bị, mã trình duyệt nên mỗi người cần tham gia nghiêm túc, không đi trễ quá 15p sau khi bắt đầu thi đấu!\n\n🆘 Cách thức điểm danh: \nSV vào sân ổn định chỗ ngồi -> Đến giờ mở hệ thống: đăng nhập tài khoản mssv cá nhân và mật khẩu tại trang điện tử (website) phòng CTSV -> kéo xuống tab bên trái phần “Điểm danh hoạt động” -> Chọn hoạt động “Trận CATP 16-12” -> bấm Điểm danh khi hệ thống được mở theo giờ quy định -> Đến giờ ra về hệ thống sẽ mở trước 15p để các em vào lại hoạt động như cũ, bấm Check out dần dần để không bị dồn 1 lúc nghẽn mạng sập hệ thống, sau đó đúng giờ có thể ra về. \nLưu ý vẫn giữ đúng vị trí quy định!",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-14T11:31:50Z",
+          "observedAt": "2026-12-28T20:07:55.070447498Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1479866960964235",
+              "kind": "IMAGE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "TuoitrekhoaCongngheThongtinSGU",
+      "kind": "FACEBOOK_PAGE",
+      "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU",
+      "status": "WARNING",
+      "errorCode": null,
+      "requestCount": 2,
+      "batchCount": 2,
+      "boundary": "MORE",
+      "hasContinuation": true,
+      "warningCodes": [
+        "SOURCE_WARNING"
+      ],
+      "collectedCount": 6,
+      "previewLimit": 5,
+      "previewIds": [
+        "1692780475968831",
+        "1690529142860631",
+        "1688384316408447",
+        "1688968423016703",
+        "1688010276445851"
+      ],
+      "posts": [
+        {
+          "externalId": "1692780475968831",
+          "originalUrl": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1692780475968831",
+          "title": null,
+          "content": "🚀 AWS STUDENT BUILDER GROUP SGU - TUYỂN THÀNH VIÊN 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) trân trọng thông báo chính thức mở đơn tuyển thành viên mới. Đây là cơ hội dành cho những bạn trẻ không chỉ có niềm yêu thích với Cloud và AI, mà còn mang trong mình tư duy của một người kiến tạo (Builder) – dám thử thách, không ngừng học hỏi và khao khát biến ý tưởng thành sản phẩm thực tế. Dù bạn đang tìm kiếm một môi trường để trau dồi chuyên môn, rèn luyện kỹ năng hay đơn giản là tìm những người đồng đội cùng tần số để gắn bó dài lâu, ASBG SGU luôn sẵn sàng chào đón bạn cùng viết nên hành trình rực rỡ phía trước.\n\n📅 THÔNG TIN ĐỢT TUYỂN\n   👤 Đối tượng: Tất cả sinh viên Khoa Công nghệ Thông tin đang theo học tại Trường Đại học Sài Gòn (SGU).\n\n    ⏱️ Thời gian dự kiến: \n         - Mở đơn đăng ký: 25/12/2026 - 04/01/2027 \n         - Chuỗi Training: Dự kiến 4 buổi trong 1 tháng \n\n    📩 Link đơn ứng tuyển: https://forms.gle/cGbyzutgueNEkQq69 \n\n_________________________________ \n📌 CÁC BAN TRONG AWS STUDENT BUILDER GROUP SGU\n   💻 Ban Phát triển Kỹ thuật (Technical Development) \n   🎨 Ban Truyền thông và Đối ngoại (Media & External Relations)\n_________________________________ \n🧭 LỘ TRÌNH TRỞ THÀNH THÀNH VIÊN CHÍNH THỨC\n  1️⃣ Bước 1 – Đăng ký Form (Online): Ứng viên điền đầy đủ thông tin trong form đăng ký, chia sẻ về sự quan tâm của bạn dành cho Cloud, AI, tinh thần học hỏi và định hướng gắn bó lâu dài cùng CLB.\n\n  2️⃣ Bước 2 – Tham gia chuỗi Training (4 buổi/tháng): Chuỗi hoạt động đầu tiên của CLB, giúp bạn trang bị kiến thức nền tảng trước khi bước vào thực chiến.\n\n  3️⃣ Bước 3 – Đánh giá sau Training: Sau chuỗi Training, các bạn sẽ hoàn thành một bài kiểm tra ngắn để tổng kết kiến thức. Kết quả này sẽ giúp CLB phân công công việc và định hướng bạn vào ban phù hợp nhất với thế mạnh của bản thân.\n_________________________________ \n🔥 CƠ HỘI KHI TRỞ THÀNH THÀNH VIÊN\n  - Tham gia các dự án, workshop và sự kiện độc quyền cùng cộng đồng AWS.\n  - Được đào tạo từ cơ bản đến nâng cao về Cloud, AI/ML, DevOps, Generative AI,...\n  - Rèn luyện kỹ năng làm việc nhóm, sáng tạo nội dung, thiết kế, đối ngoại và quản lý dự án.\n🌟 Cùng AWS Student Builder Group SGU khởi đầu hành trình khám phá, học hỏi và bứt phá cùng công nghệ điện toán đám mây! 🚀\n=============================\n🚀 AWS STUDENT BUILDER GROUP SGU - NEW MEMBER RECRUITMENT 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) is excited to announce the official opening of new member recruitment. This is an opportunity for young talents who are not only passionate about Cloud and AI, but also carry the mindset of a Builder – daring to take on challenges, continuously learning, and eager to turn ideas into real-world products. Whether you are looking for an environment to sharpen your expertise, hone your skills, or simply find like-minded teammates for a long-term journey, ASBG SGU is always ready to welcome you as we write the next brilliant chapter together.\n\n📅 RECRUITMENT INFORMATION\n  👤 Eligibility: All current students of the Faculty of Information Technology at Saigon University (SGU).\n\n  ⏱️ Timeline:\n      - Application Form: Dec 25, 2026 – Jan 04, 2027 \n      - Training Series: 4 sessions over 1 month\n  📩 Application Form Link: https://forms.gle/cGbyzutgueNEkQq69 \n_________________________________ \n📌 DEPARTMENTS IN AWS STUDENT BUILDER GROUP SGU\n  💻 Technical Development \n  🎨 Media & External Relations\n_________________________________ \n🧭 RECRUITMENT JOURNEY\n  1️⃣ Step 1 – Application Form (Online): Fill out the registration form completely, sharing your interest in Cloud & AI, willingness to learn, and commitment to growing with the club.\n\n  2️⃣ Step 2 – Training Series (4 sessions/month): Our very first event series, designed to equip you with foundational knowledge before diving into hands-on projects.\n\n  3️⃣ Step 3 – Post-Training Assessment: After the training series, you will complete a short assessment to wrap up what you have learned. The results will help the club assign tasks and match you with the department that best fits your strengths.\n_________________________________ \n🔥 BENEFITS OF BECOMING A MEMBER\n  - Participate in exclusive projects, workshops, and events with the AWS community.\n  - Receive training from basics to advanced levels in Cloud, AI/ML, DevOps, Generative AI,...\n  - Develop teamwork, content creation, design, external relations, and project management skills.\n🌟 Join AWS Student Builder Group SGU to kickstart your journey of exploration, learning, and growth with cloud technology! 🚀\n_________________________________ \n✨ Connect – Learn – Lead.\n 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: AWS Student Builder Group Saigon University\n 𝐄𝐦𝐚𝐢𝐥: awsstudentbuildergroup.sgu@gmail.com \n 𝐋𝐢𝐧𝐤𝐞𝐝𝐈𝐧: https://www.linkedin.com/company/aws-cloud-club-sgu/ \n 𝐌𝐞𝐞𝐭𝐮𝐩: https://www.meetup.com/aws-cloud-club-at-saigon-university/ \n\n#SGU #AWSStudentBuilderGroupSGU #ASBGSGU",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-25T06:09:27Z",
+          "observedAt": "2026-12-28T20:07:55.915719210Z",
+          "publicationPrecision": "SECOND",
+          "media": []
+        },
+        {
+          "externalId": "1690529142860631",
+          "originalUrl": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1690529142860631",
+          "title": null,
+          "content": "🇻🇳 MINIGAME 22/12 - CÔNG BỐ ĐÁP ÁN: TIẾP LỬA TRUYỀN THỐNG 🇻🇳\n\n📣 Trong kỷ nguyên số không ngừng chuyển mình, việc giữ vững bản lĩnh và phát huy tinh thần “Bộ đội Cụ Hồ” của thế hệ cha anh trên không gian mới là trách nhiệm đầy tự hào của tuổi trẻ. Hưởng ứng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân, Minigame ô chữ đã hoàn thành sứ mệnh tạo ra một sân chơi bổ ích, giúp sinh viên ôn lại những dấu mốc lịch sử hào hùng và củng cố niềm tự hào dân tộc. ❣️\n\n💌 Sau thời gian diễn ra sôi nổi và nhận được sự hưởng ứng nhiệt tình từ các bạn sinh viên, Ban Chấp hành Đoàn - Hội Khoa Công nghệ Thông tin trân trọng công bố đáp án chính thức của Minigame \"Tiếp lửa truyền thống\".\n\n🛎️ Mời các bạn cùng đối chiếu kết quả của 10 câu hỏi hàng ngang và từ khóa hàng dọc bí ẩn thông qua hình ảnh đính kèm bên dưới bài viết này.\n\n💙 Công nghệ giúp chúng ta vươn xa hơn, nhưng chính truyền thống lịch sử và lòng biết ơn mới là nền tảng vững chắc cho mỗi bước tiến. Ngày 22/12 không chỉ là dịp để chúng ta giải đố, mà còn là cơ hội để mỗi sinh viên CNTT nuôi dưỡng tinh thần trách nhiệm, sẵn sàng dùng trí tuệ để bảo vệ và xây dựng Tổ quốc trong thời đại mới.\n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#ITSGU #CNTT #QDNDVN2212 #MINIGAME #TIEPLUATRUYENTHONG #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-23T13:00:15Z",
+          "observedAt": "2026-12-28T20:07:55.915719210Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1690529142860631",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1688384316408447",
+          "originalUrl": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1688384316408447",
+          "title": null,
+          "content": "✨ MỖI NGÀY MỘT TIN TỐT – MỖI TUẦN MỘT CÂU CHUYỆN ĐẸP ✨\n\n🚀 DẤU ẤN CNTT SGU TẠI HACKATHON HCM-UTE MỞ RỘNG LẦN IX – 2026 🚀 \n\n🏆Tại Hackathon HCM-UTE mở rộng lần IX – năm 2026 vừa qua, bốn mảnh ghép đến từ Khoa Công nghệ Thông tin – Trường Đại học Sài Gòn đã cùng nhau viết nên một hành trình thật đáng nhớ: tranh luận không ngừng, sửa lỗi liên tục, chạy đua với thời gian và rồi vỡ òa khi được gọi tên ở vị trí cao nhất — Giải Nhất chung cuộc!\n\n💫Đằng sau kết quả ấy là sự đồng hành của bốn bạn sinh viên: \n    🏅Sinh viên Đỗ Duy Quý – Lớp: DCT1231\n    🏅Sinh viên Dương Tùng Thiện – Lớp: DCT1232\n    🏅Sinh viên Nguyễn Hoàng Anh – Lớp: DCT1236\n    🏅Sinh viên Võ Thành Tài – Lớp: DCT1241\n\n🔥Không chỉ là một chiếc cúp hay một giải thưởng, đây còn là minh chứng rõ nét nhất cho tinh thần: “Dám thử thách – Dám sáng tạo – Dám bứt phá” của tuổi trẻ Khoa Công nghệ Thông tin SGU. Cảm ơn các bạn vì đã tạo nên một \"câu chuyện đẹp\" đầy cảm hứng, tiếp lửa cho bao thế hệ sinh viên IT tự tin vươn ra những sân chơi lớn! \n\n--------------------------------------------\n📥 \"Hộp thư tin tốt\" Khoa CNTT vẫn luôn mở!\nBạn có vừa bắt gặp một hành động tử tế, một khoảnh khắc đẹp hay một thành tích đáng tự hào của sinh viên Khoa mình? Đừng giữ riêng, gửi ngay về cho Đoàn - Hội Khoa CNTT tại: https://forms.gle/pcNKFBpuXbMpvPvF7 để chúng mình cùng lan tỏa năng lượng tích cực nhé! \n--------------------------------------------\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#SGUnghidungsongdep #ITSGU #CNTT #HackathonHCMUTE2026 #SGU #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-22T03:00:02Z",
+          "observedAt": "2026-12-28T20:07:55.915719210Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1688384316408447",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1688968423016703",
+          "originalUrl": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1688968423016703",
+          "title": null,
+          "content": "🇻🇳 TỰ HÀO 82 NĂM NGÀY THÀNH LẬP QUÂN ĐỘI NHÂN DÂN VIỆT NAM (22/12/1944 – 22/12/2026) 🇻🇳 \n\n📍 Ngày 22/12 là dấu mốc lịch sử vẻ vang, ghi dấu 82 năm xây dựng, chiến đấu và trưởng thành của Quân đội Nhân dân Việt Nam – lực lượng anh hùng của dân tộc. \n\n🏅 Với tinh thần “Trung thành – Dũng cảm – Kiên cường – Đoàn kết”, các thế hệ cán bộ, chiến sĩ đã không ngại gian khổ, hy sinh, cống hiến hết mình vì độc lập, tự do và chủ quyền thiêng liêng của Tổ quốc. \n\n💐 Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam, Tuổi trẻ Khoa Công nghệ Thông tin SGU xin gửi lời tri ân sâu sắc đến các thế hệ anh hùng, liệt sĩ và những người chiến sĩ đã và đang ngày đêm bảo vệ bình yên cho đất nước. \n\n💌 Là thế hệ trẻ hôm nay, chúng ta nguyện tiếp nối truyền thống vẻ vang của cha anh bằng tinh thần học tập, sáng tạo, đoàn kết và cống hiến, góp phần xây dựng và bảo vệ Tổ quốc Việt Nam ngày càng giàu mạnh. \n\n 🇻🇳 82 năm – Tự hào truyền thống, vững bước tương lai! \n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-22T01:00:00Z",
+          "observedAt": "2026-12-28T20:07:56.660041383Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1688968423016703",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1688010276445851",
+          "originalUrl": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1688010276445851",
+          "title": null,
+          "content": "✨ MỖI NGÀY MỘT TIN TỐT - MỖI TUẦN MỘT CÂU CHUYỆN ĐẸP ✨\n\n🎊 CHÚC MỪNG SINH VIÊN KHOA CÔNG NGHỆ THÔNG TIN ĐẠT GIẢI KHUYẾN KHÍCH TẠI GIẢI THƯỞNG SINH VIÊN NGHIÊN CỨU KHOA HỌC EURÉKA LẦN THỨ 28 - NĂM 2026 🎊\n\n💪 Vừa qua, tại Giải thưởng Sinh viên Nghiên cứu Khoa học Euréka lần thứ 28 năm 2026, nhóm sinh viên đến từ Trường Đại học Sài Gòn đã xuất sắc ghi dấu ấn và mang về Giải Khuyến khích (lĩnh vực Khoa học Giáo dục) với đề tài: “Thiết kế trò chơi điện tử nhằm giúp trẻ mẫu giáo 5–6 tuổi làm quen với các nét chữ viết Tiếng Việt”.\n\n💫 Xin nhiệt liệt chúc mừng 03 gương mặt xuất sắc của Khoa CNTT trong nhóm tác giả: \n    🏅 Sinh viên Ngô Tuấn Hưng – Lớp: DKP1221\n    🏅 Sinh viên Nguyễn Minh Phúc – Lớp: DKP1221\n    🏅 Sinh viên Nguyễn Văn Thường – Lớp: DCT1223\n\n🏆 Thành tích này là quả ngọt của tinh thần đam mê nghiên cứu, sự sáng tạo không ngừng và nỗ lực bền bỉ của các bạn sinh viên. Hy vọng rằng câu chuyện đẹp này sẽ không chỉ là niềm tự hào của riêng nhóm tác giả mà còn tiếp thêm nguồn cảm hứng mạnh mẽ cho các bạn sinh viên Khoa CNTT trên hành trình học tập, nghiên cứu khoa học và ứng dụng công nghệ vào những giá trị thiết thực cho cộng đồng.\n__________________________________\n🎈 Thân mời các bạn sinh viên chia sẻ về cho Đoàn - Hội Khoa những khoảnh khắc tử tế, những thành tích đáng tự hào hay những câu chuyện truyền cảm hứng mà bạn đã chứng kiến hoặc trải nghiệm qua đường link sau:\nhttps://forms.gle/pcNKFBpuXbMpvPvF7 \n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#SGUnghidungsongdep #ITSGU #CNTT #Eureka2026 #SGU #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-21T03:00:19Z",
+          "observedAt": "2026-12-28T20:07:56.660041383Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1688010276445851",
+              "kind": "IMAGE"
+            }
+          ]
+        },
+        {
+          "externalId": "1687389299841282",
+          "originalUrl": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1687389299841282",
+          "title": null,
+          "content": "🔥 [MINIGAME] TIẾP LỬA TRUYỀN THỐNG – KỶ NIỆM 82 NĂM NGÀY THÀNH LẬP QUÂN ĐỘI NHÂN DÂN VIỆT NAM (22/12/1944 – 22/12/2026) 🔥\n  \n📣 Trong kỷ nguyên số không ngừng chuyển mình, nếu thế hệ cha anh đã anh dũng, quả cảm, hi sinh xương máu để giữ vững từng tấc đất, vùng trời, biển đảo thiêng liêng của Tổ quốc, thì hôm nay tuổi trẻ tiếp nối ngọn lửa ấy bằng trí tuệ và công nghệ để bảo vệ những giá trị bền vững trên không gian mới. Tinh thần \"Bộ đội Cụ Hồ\" bất diệt vẫn luôn là điểm tựa, tiếp thêm bản lĩnh cho mỗi sinh viên trên hành trình rèn luyện và cống hiến. ❤️‍🔥\n\n💌 Hòa chung không khí tự hào chào mừng kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân, BCH Đoàn - Hội Khoa Công nghệ Thông tin trân trọng mang đến Minigame ô chữ, tạo sân chơi bổ ích và ý nghĩa dành cho sinh viên Khoa Công nghệ Thông tin.\n💡 Với 10 câu hỏi xoay quanh những dấu mốc lịch sử hào hùng, bản lĩnh người chiến sĩ và tư duy công nghệ của sinh viên IT, mỗi đáp án sẽ là một mảnh ghép đưa bạn đến gần hơn với từ khóa bí ẩn. Liệu bạn có thể kết nối tất cả những gợi ý để khám phá thông điệp đặc biệt được gửi gắm phía sau?\n__________________________________\n\n📝 THỂ LỆ VÀ CÁCH THỨC THAM GIA:\n- Bước 1: Like và share bài viết này ở chế độ công khai với hashtag #ITSGU #QDNDVN #TiepLuaTruyenThong, đồng thời tag 02 người bạn vào phần bình luận dưới bài viết.\n- Bước 2: Điền thông tin và trả lời 10 câu hỏi ô chữ trong Form: https://forms.gle/jcA5mUqJkigcMnkg7 \n__________________________________\n\n🔔 LƯU Ý:\n- Trả lời đúng ít nhất 8/10 câu hỏi ô chữ và điền đầy đủ thông tin theo yêu cầu để được ghi nhận tham gia.\n- Ghép các chữ cái đặc biệt tại cột dọc theo đúng thứ tự từ trên xuống dưới để tìm ra từ khóa hàng dọc cuối cùng.\n- Thời gian: Từ ngày 20/12/2026 đến 22g00 ngày 22/12/2026.\n\n💬 Ngọn lửa truyền thống từ khu rừng Trần Hưng Đạo năm xưa vẫn luôn rực cháy, soi đường và tiếp thêm động lực cho thế hệ trẻ hôm nay vững bước làm chủ tri thức. Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam 22/12, hãy cùng tham gia Minigame, thử thách khả năng suy luận và giải mã từ khóa đầy ý nghĩa đang ẩn mình sau những ô chữ nhé!\n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#ITSGU #CNTT #QDNDVN #MINIGAME #TIEPLUATRUYENTHONG #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-20T13:00:10Z",
+          "observedAt": "2026-12-28T20:07:56.660041383Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU/posts/1687389299841282",
+              "kind": "IMAGE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "sgu-fit",
+      "kind": "WEBSITE",
+      "url": "https://fit.sgu.edu.vn/site/",
+      "status": "WARNING",
+      "errorCode": null,
+      "requestCount": 6,
+      "batchCount": 1,
+      "boundary": "MORE",
+      "hasContinuation": true,
+      "warningCodes": [
+        "PUBLICATION_DATE_ONLY",
+        "HOMEPAGE_CATEGORY_WINDOW"
+      ],
+      "collectedCount": 22,
+      "previewLimit": 5,
+      "previewIds": [
+        "url:d9d110e0bd7da14f68900cea4c50a50276dd6664202a0817ec174eee679d8586",
+        "url:9c96495881bd21f38aab4d9356f1c75337c2865150de031b27c4630c84278a59",
+        "url:2857607250e70988ddf8787acc7b08c1f8b748f6027855d355952a795e91e878",
+        "url:b4b93a61670b6b55b5d8f532245f3f55e441a6aef02f070beae6cf3ddc86770a",
+        "url:bcc876769d9f2cea4695a9eba25c3d1764afc46473106a1c29d219b23a88d023"
+      ],
+      "posts": [
+        {
+          "externalId": "url:d9d110e0bd7da14f68900cea4c50a50276dd6664202a0817ec174eee679d8586",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thong-bao-hoan-tien-bao-hiem-y-te-cho-sinh-vien-khoa-26-the-3-thang-nam-2026/",
+          "title": "Thông báo: Hoàn tiền Bảo hiểm y tế cho sinh viên khóa 26, thẻ 3 tháng năm 2026",
+          "content": "Khoa gửi các bạn sinh viên khóa 26 Thông báo số 4133 về việc hoàn tiền Bảo hiểm y tế Thẻ 03 tháng năm 2026 cho sinh viên từ Trạm Y tế;\n\nDanh sách sinh viên khóa 26 hoàn tiền được gửi cho CVHT khóa 26;\n\nKhoa đề nghị các bạn sinh viên khóa 26 thực hiện đúng như thời hạn trong thông báo.",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-24T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://drive.google.com/file/d/1IKDPDdRBsMqTt_41OxXgUdHIs3sSXTY8/view?usp=sharing",
+              "kind": "LINK"
+            }
+          ]
+        },
+        {
+          "externalId": "url:9c96495881bd21f38aab4d9356f1c75337c2865150de031b27c4630c84278a59",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thong-tin-bo-tai-lieu-huong-dan-su-dung-tai-lieu-giao-duc-phong-chong-ma-tuy-cho-sinh-vien/",
+          "title": "Thông tin: Bộ tài liệu hướng dẫn sử dụng tài liệu giáo dục phòng chống ma túy cho sinh viên",
+          "content": "Khoa gửi các bạn sinh viên tài liệu hướng dẫn sử dụng tài liệu giáo dục phòng chống ma túy cho học sinh sinh viên trong công tác tuyên truyền giáo dục phòng chống ma túy của Bộ Giáo dục và Đào tạo./.",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-21T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://drive.google.com/file/d/1qnaK69PR-PZu78hkULkNhzLHzgxNnxom/view?usp=sharing",
+              "kind": "LINK"
+            }
+          ]
+        },
+        {
+          "externalId": "url:2857607250e70988ddf8787acc7b08c1f8b748f6027855d355952a795e91e878",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thong-bao-khan-tuan-sinh-hoat-cong-dan-sinh-vien-khoa-23/",
+          "title": "Thông báo (Khẩn): Tuần sinh hoạt công dân – sinh viên khóa 23",
+          "content": "Phòng Công tác sinh viên gửi Thông báo (Khẩn) đến các bạn sinh viên khóa 23.\n\nHiện nay còn 582 sinh viên chưa tham gia Tuần sinh hoạt CD-SV khóa 23. Khoa đề nghị các bạn sinh viên chưa hoàn thành cần vào tham gia gấp. Cổng Sinh hoạt Công dân Sinh viên sẽ đóng vào lúc 17g00, thứ Hai hôm nay, ngày 21/12/2026./.",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-20T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:b4b93a61670b6b55b5d8f532245f3f55e441a6aef02f070beae6cf3ddc86770a",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thong-bao-lan-2-ve-viec-cung-cap-thong-tin-tai-khoan-ca-nhan-sinh-vien-du-dieu-kien-huong-hoc-bong-theo-nghi-dinh-so-179-2026-nd-cp-cua-chinh-phu/",
+          "title": "Thông báo (LẦN 2): Về việc cung cấp thông tin tài khoản cá nhân sinh viên đủ điều kiện hưởng học bổng theo Nghị định số 179/2026/NĐ-CP của Chính phủ",
+          "content": "Khoa gửi các bạn sinh viên!\nSau thời gian triển khai thông tin đến các sinh viên đủ điều kiện đăng ký học bổng theo Nghị định 179/2026/NĐ-CP của Chính phủ từ ngày 10/12-15/12;\n\nHiện nay còn một số sinh viên chưa nộp phiếu cung cấp thông tin cá nhân về phòng CTSV (danh sách gửi CVHT);\nKhoa nhắc lại các bạn sinh viên có tên trong danh sách.\n***Hình thức, thời gian nộp bổ sung:\n    – Sinh viên điền đầy đủ thông tin, ký tên và đến nộp trực tiếp tại phòng Công tác Sinh viên (D.001 cơ sở chính): 01 Phiếu cung cấp thông tin tài khoản cá nhân nhận học bổng theo quy định tại Nghị định số 179/2026/NĐ-CP của Chính phủ.\n    – Hạn chót nộp bổ sung đơn đến 17g00 ngày 21/12/2026 (thứ Hai) – Liên hệ trong giờ hành chính (Thứ 7, Chủ nhật nghỉ).\n\nMọi thắc mắc liên quan, sinh viên vui lòng liên hệ trực tiếp Phòng Công tác Sinh viên để được hỗ trợ;\nSau thời gian bổ sung lần 2, nếu sinh viên vẫn không cung cấp thông tin tài khoản cá nhân xem như chưa có nhu cầu nhận học bổng NĐ179 trong năm học 2026 – 2027 (sinh viên vẫn được xem xét ở các năm học tiếp theo nếu đáp ứng đủ điều kiện theo thông báo của Nhà trường vào năm học sau)./.",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-17T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:bcc876769d9f2cea4695a9eba25c3d1764afc46473106a1c29d219b23a88d023",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thong-bao-tuan-sinh-hoat-cong-dan-sinh-vien-khoa-23/",
+          "title": "Thông báo: Tuần sinh hoạt công dân – sinh viên khóa 23",
+          "content": "Khoa gửi các bạn sinh viên khóa 23!\n\nSau vài ngày tổ chức Tuần sinh hoạt công dân – sinh viên khóa 23, mới chỉ có 2199 sinh viên tham gia. Khoa đề nghị các bạn sinh viên khóa 23 tham gia, tránh dồn vào những ngày cuối dẫn đến quá tải đường truyền./.",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-16T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:101b575c77d7f321070a060c547a67e9501baa0fb63fe804b6413a59e5f12e9d",
+          "originalUrl": "https://fit.sgu.edu.vn/site/tttn-sinh-vien-chuan-bi-dang-ky-thuc-tap-tot-nghiep-hk2-nam-hoc-2026-2027/",
+          "title": "[TTTN] Sinh viên chuẩn bị đăng ký thực tập Tốt nghiệp HK2 năm học 2026-2027",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-12-09T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:9158fdf0ce9fc097e9b1f5a8f6afbb988c6a75cd9c76520471a20dca460057f0",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thong-bao-hop-lop-voi-dct1264-voi-co-van-hoc-tap/",
+          "title": "Thông báo họp lớp với DCT1264 với Cố vấn học tập",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-10-19T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:ff26f19ab7118fc3ad26d3fe42c4f3b7292968b3400c0bc37e655d6b03908345",
+          "originalUrl": "https://fit.sgu.edu.vn/site/cung-cap-noi-thuc-tap-hk1-nam-hoc-2026-2027/",
+          "title": "Cung cấp nơi thực tập HK1 năm học 2026-2027.",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-09-24T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:281183b3c1e0d3a3e6d6860168c85c4a1363adf412e78aeb487e90758cda51da",
+          "originalUrl": "https://fit.sgu.edu.vn/site/tttn-sinh-vien-chuan-bi-dang-ky-thuc-tap-tot-nghiep-hk1-nam-hoc-2026-2027/",
+          "title": "[TTTN] Sinh viên chuẩn bị đăng ký thực tập Tốt nghiệp HK1 năm học 2026-2027.",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-07-23T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:dbfcbba3d3efde8233846977b7892d5009ddef7683ca6e26201d2156b6a1516f",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thong-bao-ve-viec-dang-ky-cac-hoc-phan-thuoc-khoi-kien-thuc-chuyen-nganh-khoa-24-25-nganh-cntt-ktpm/",
+          "title": "Thông báo về việc đăng ký các học phần thuộc khối kiến thức chuyên ngành khóa 24, 25 ngành CNTT, KTPM",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-07-19T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:49cd9be314ddc89573ed8caa8b5eb5196c579f696065b1de7087ed4a01c4ce8a",
+          "originalUrl": "https://fit.sgu.edu.vn/site/cung-cap-noi-thuc-tap-hk3-nam-hoc-2025-2026/",
+          "title": "Cung cấp nơi thực tập HK3 năm học 2025-2026.",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-06-13T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:8a9a0cd961de09eedac2236cabaee4cb8bfcac560fbda5390bcc6cde117f89a3",
+          "originalUrl": "https://fit.sgu.edu.vn/site/dxc-vietnam-is-hiring-for-servicenow-decp_jan-2026/",
+          "title": "DXC Vietnam is Hiring For: ServiceNow DECP_Jan 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-01-11T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:47c2555b4e0683c5fbb9ca682809bc8728d783f75ce70e1e0924e77a3842c186",
+          "originalUrl": "https://fit.sgu.edu.vn/site/tuyen-dung-vi-tri-junior-java-developers-tai-nha-trang/",
+          "title": "Tuyển dụng vị trí Junior Java Developers tại Nha Trang",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2025-11-11T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:2edc5499400109713d278d318d44b30316315f63cbd60aea858a5a75ff188fb5",
+          "originalUrl": "https://fit.sgu.edu.vn/site/program-servicenow-developer-decp-in-july-2025/",
+          "title": "PROGRAM: SERVICENOW DEVELOPER DECP IN JULY 2025",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2025-07-01T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:8f406d4c78d5ee8254c8374eb2cc22e638c5ead4cac5718764bf4a8604c69fbf",
+          "originalUrl": "https://fit.sgu.edu.vn/site/tma-industry-internship-tuyen-thuc-tap-sinh-thang-4-2023/",
+          "title": "[TMA Industry Internship] Tuyển Thực tập sinh tháng 4/2023",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2023-04-04T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:4ecd25bc36482dc78c893c36343ffe8cd3b742eb5bc0526648daa61a4b37702e",
+          "originalUrl": "https://fit.sgu.edu.vn/site/weebpal-tuyen-lap-trinh-vien-thuc-tap/",
+          "title": "[WeebPal] Tuyển Lập Trình Viên Thực Tập",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2023-01-31T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:1d5ef3c207b9835d3e1c388858cbf88940362c6a22be29267931155d13d0f5a1",
+          "originalUrl": "https://fit.sgu.edu.vn/site/hoi-thao-xu-huong-cong-nghe-chuyen-doi-so-trong-nganh-y-te/",
+          "title": "Hội thảo “Xu hướng công nghệ chuyển đổi số trong ngành Y tế”",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2021-11-20T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:e51cb55b9155fe9427116cff0028e56c2c57ad0e05f6b408a9e67c7b9dece864",
+          "originalUrl": "https://fit.sgu.edu.vn/site/hoi-thao-ten-mien-hosting-website-kiem-soat-tot-cong-cu-chuyen-doi-so/",
+          "title": "HỘI THẢO TÊN MIỀN – HOSTING – WEBSITE & KIỂM SOÁT TỐT CÔNG CỤ CHUYỂN ĐỔI SỐ",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2021-10-03T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:f84921d01e7ffaf77df675d47d4a326089853f51300113aa22b79426220cd976",
+          "originalUrl": "https://fit.sgu.edu.vn/site/hoi-thao-truc-tuyen-vindr-giai-phap-tri-tue-nhan-tao-toan-dien-trong-chan-doan-anh-y-te/",
+          "title": "Hội thảo trực tuyến “VINDR – GIẢI PHÁP TRÍ TUỆ NHÂN TẠO TOÀN DIỆN TRONG CHẨN ĐOÁN ẢNH Y TẾ”",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2021-07-13T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:2ed0545cf924c47be8c2c564a19da13818e0f5b139fbec2a1b6b762e08bb1c19",
+          "originalUrl": "https://fit.sgu.edu.vn/site/hoi-thao-khoa-hoc-imcom2022/",
+          "title": "Hội thảo khoa học IMCOM2022",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2021-05-25T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:0b66cd447cfbf484cf575483f952b33d1440b3f64d50066369b62b6f9446b299",
+          "originalUrl": "https://fit.sgu.edu.vn/site/hoi-thao-khoa-hoc-khoa-cong-nghe-thong-tin/",
+          "title": "Hội thảo khoa học Khoa Công nghệ Thông Tin",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2021-04-21T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        },
+        {
+          "externalId": "url:10877611a6f4094e021b5324c62a838470ca3debee198513ea0d4300dc707c29",
+          "originalUrl": "https://fit.sgu.edu.vn/site/thu-moi-tham-du-to-khuc-mua-nhung-net-son-thanh-pho-mang-ten-bac/",
+          "title": "Thư mời tham dự Tổ khúc múa: Những nét son Thành Phố mang tên Bác",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2020-12-17T17:00:00Z",
+          "observedAt": "2026-12-28T20:07:57.786661918Z",
+          "publicationPrecision": "DAY",
+          "media": []
+        }
+      ]
+    },
+    {
+      "sourceKey": "sgu-ctsv",
+      "kind": "WEBSITE",
+      "url": "https://ctsv.sgu.edu.vn/",
+      "status": "WARNING",
+      "errorCode": null,
+      "requestCount": 2,
+      "batchCount": 1,
+      "boundary": "MORE",
+      "hasContinuation": true,
+      "warningCodes": [
+        "PDF_CONTENT_NOT_FETCHED",
+        "CONTENT_UNAVAILABLE",
+        "PUBLICATION_DATE_ONLY"
+      ],
+      "collectedCount": 15,
+      "previewLimit": 5,
+      "previewIds": [
+        "url:98c3b75cd13ce15090b3695f72e4d15593aefb273ce56f58ab61cacb44f94d62",
+        "url:20dc0ce0db1c99e201f7c0df1cfd8b20ab45eadc4de9c60e59b17e96939cedda",
+        "url:d71cf3210a626f45cb364e0f9b403b0ac6a26a63f619a5825e5efa3f6d2d48bd",
+        "url:7690f4ff94634b2dcaa23e1c2923d3fc373a321d896ffaf1c3bcbb5389e326e8",
+        "url:c271b1e9704a827fdcd15de4ea275884dfb1e778377d78695aabb90af3f7d289"
+      ],
+      "posts": [
+        {
+          "externalId": "url:98c3b75cd13ce15090b3695f72e4d15593aefb273ce56f58ab61cacb44f94d62",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/gdct/gdct17.pdf",
+          "title": "Thông báo tổ chức Tuần sinh hoạt công dân - sinh viên cho sinh viên các khóa, học kỳ I, năm học 2025 - 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-12-08T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/gdct/gdct17.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:20dc0ce0db1c99e201f7c0df1cfd8b20ab45eadc4de9c60e59b17e96939cedda",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbc/tbc41.pdf",
+          "title": "Lễ bế mạc trao giải hội thao truyền thống sinh viên Đại học Sài Gòn năm học 2026 – 2027 (giai đoạn 1)",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-12-01T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbc/tbc41.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:d71cf3210a626f45cb364e0f9b403b0ac6a26a63f619a5825e5efa3f6d2d48bd",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs14.pdf",
+          "title": "Danh sách sinh viên thuộc diện chế độ chính sách được miễn giảm học phí, nhận trợ cấp tại Trường học kỳ I, năm học 2026 – 2027 (chính thức)",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-12-01T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs14.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:7690f4ff94634b2dcaa23e1c2923d3fc373a321d896ffaf1c3bcbb5389e326e8",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbc/tbc40.pdf",
+          "title": "Lễ Khai mạc Hội thao truyền thống sinh viên Đại học Sài Gòn năm học 2026 - 2027",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-11-05T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbc/tbc40.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:c271b1e9704a827fdcd15de4ea275884dfb1e778377d78695aabb90af3f7d289",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbc/tbc38.pdf",
+          "title": "Thông báo về lịch tổ chức khám sức khỏe cho sinh viên hệ đại học chính quy Trường Đại học Sài Gòn năm 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-10-22T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbc/tbc38.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:f5935f628fe42d246cc13a4396bd734bc11ba4d9d8b05d3213d82920405e9adc",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbc/tbc37.pdf",
+          "title": "Kế hoạch về việc tổ chức khám sức khỏe cho sinh viên hệ đại học chính quy Trường Đại học Sài Gòn năm 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-10-18T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbc/tbc37.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:ad1a1a58a338ce533ae1d4859d6542bb77adfee41c4cf574538717604503a68b",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbc/tbc36.pdf",
+          "title": "Thông báo về học bổng Vì Nữ sinh viên vượt khó, học giỏi năm 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-10-14T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbc/tbc36.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:fc34a4bee1a5d90ab7af461a822a7502c893b4ce3de23da903a525b591d31d33",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs13.pdf",
+          "title": "Thông báo về việc thực hiện chế độ chính sách cho sinh viên hệ Đại học chính quy các khóa, học kỳ I năm học 2026 - 2027",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-10-08T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs13.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:dc3512fe89de3000b6561250ed2be48ddf48d70e56363f2df5cb65e43d4a06b6",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/gdct/gdct16.pdf",
+          "title": "Thông báo tổ chức Tuần sinh hoạt công dân - sinh viên cho sinh viên khóa 24 học kỳ III, năm học 2025 - 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-05-12T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/gdct/gdct16.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:1da635878da46ff7099834ce8fce26abacb03b1a3f1772d5e3d33c6aefe3d71e",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/gdct/gdct15.pdf",
+          "title": "Thông báo tổ chức Tuần sinh hoạt công dân - sinh viên cho sinh viên khóa 23 học kỳ II, năm học 2025 - 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-05-02T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/gdct/gdct15.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:9a39e4d7610ae6682b8ff1aad9c063bcc2d76bdea9896497bdecaaa422fc7223",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs12.pdf",
+          "title": "Danh sách sinh viên thuộc diện chế độ chính sách được miễn giảm học phí, nhận trợ cấp tại Trường học kỳ II và học kỳ III, năm học 2025 – 2026 (chính thức)",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-04-16T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs12.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:ee84116734edf9bdca2759191ec476bee4497a5154a3f5b457400c50b8d273cb",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/gdct/gdct14.pdf",
+          "title": "Thông báo tổ chức Tuần sinh hoạt công dân - sinh viên cho sinh viên khóa 22 học kỳ II, năm học 2025 - 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-04-09T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/gdct/gdct14.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:7a7cc2b823fdb1869a72bb513723819c640b0b95132dedf6164106d718ddddf2",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/gdct/gdct13.pdf",
+          "title": "Thông báo tổ chức Tuần sinh hoạt công dân - sinh viên cho sinh viên khóa 25 học kỳ II, năm học 2025 - 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2026-03-11T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/gdct/gdct13.pdf",
+              "kind": "PDF"
+            }
+          ]
+        },
+        {
+          "externalId": "url:194090273e663557728034e685ca21f27fffb723abc636b0aeefcbbe49d49d74",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs10.php",
+          "title": "Danh sách sinh viên thuộc diện chế độ chính sách được miễn giảm học phí, nhận trợ cấp tại Trường học kỳ I, năm học 2025 – 2026 (chính thức)",
+          "content": "Danh sách sinh viên thuộc diện chế độ chính sách được miễn giảm học phí, nhận trợ cấp tại Trường học kỳ I, năm học 2025 – 2026 (chính thức)\r\n  \n\r\n  \r\n   \r\n \r\n   (Sinh viên vui lòng đọc kỹ từng mục)\r\n    \r\n    \r\n    1. Sinh viên đăng nhập vào trang thông tin cá nhân trên website phòng Công tác Sinh viên để tra cứu thông tin diện chính sách của mình. \r\n    \r\n    \n\r\n    \n\r\n    2. Thắc mắc về diện chính sách, sinh viên liên hệ thầy Huỳnh Duy Hải – chuyên viên phụ trách phòng Công tác Sinh viên (SĐT/Zalo: 0987.600.247) hoặc đến trực tiếp phòng Công tác Sinh viên, phòng D.001 dãy D, cơ sở chính \r\n    \r\n    (SĐT: 028.38.305.570 - email: congtacsinhvien@sgu.edu.vn) \r\n    \r\n    để được tư vấn hỗ trợ.\r\n    \n\r\n    \n\r\n\r\n    3. Đối với sinh viên thuộc diện hỗ trợ chi phí học tập, trợ cấp dân tộc và trợ cấp xã hội tại Trường: Dự kiến từ ngày 10/01 đến ngày 20/01/2026, sinh viên theo dõi thông báo điền số tài khoản cá nhân để nhận cá loại trợ cấp trên tại website phòng Kế hoạch Tài chính nhà trường \r\n   \r\n    https://pkhtc.sgu.edu.vn/ \r\n    \r\n    hoặc xem thông tin trên các Fanpage chính thức của Nhà trường.",
+          "contentState": "PRESENT",
+          "publishedAt": "2025-12-24T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://pkhtc.sgu.edu.vn/",
+              "kind": "LINK"
+            }
+          ]
+        },
+        {
+          "externalId": "url:859e5db8df50c9d1a4532bcfae612e6f767bd7662cac823eea864ee2224b6ac6",
+          "originalUrl": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs11.pdf",
+          "title": "Thông báo v/v thực hiện chế độ chính sách cho sinh viên các khóa học kỳ II, năm học 2025 - 2026",
+          "content": "",
+          "contentState": "UNAVAILABLE",
+          "publishedAt": "2025-02-01T17:00:00Z",
+          "observedAt": "2026-12-28T20:08:02.130677589Z",
+          "publicationPrecision": "DAY",
+          "media": [
+            {
+              "url": "https://ctsv.sgu.edu.vn/data/tbcdcs/tbcdcs11.pdf",
+              "kind": "PDF"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

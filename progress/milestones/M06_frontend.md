@@ -4,16 +4,19 @@
 
 ## phụ thuộc và phạm vi
 
-phụ thuộc: [M03](M03_read-api.md).
+phụ thuộc: [M03](M03_read-api.md), [M05](M05_sync-jobs.md). D-22 bổ sung API ghi/xác thực admin ở M05-T06; toàn milestone M06 chỉ hoàn tất sau phần này, không nối màn hình quản trị vào endpoint tạm không bảo vệ.
 
-frontend/; dựa contract, code.html/screen.png, không tự thêm Auth/CMS/AI.
+frontend/; dựa contract, code.html/screen.png. cập nhật phạm vi theo D-22: người dùng chỉ chọn khoa có sẵn; phần thêm khoa/nguồn chỉ dành admin, không có form sinh viên tự thêm Page. xác thực/phân quyền admin và API ghi cần được thiết kế, đăng ký task/contract trước khi triển khai; chưa coi các task UI cũ đã bao phủ phần này. không tự mở rộng CMS đầy đủ, đăng ký tài khoản sinh viên hoặc AI.
 
 ## task
 
 - **M06-T01:** chuyển Stitch thành component và CSS build, bỏ runtime CDN.
 - **M06-T02:** nối REST, phân trang, source status và Telegram config chưa bật.
+- T02 bao gồm chọn khoa từ GET faculties, lọc feed/sources bằng facultyId và reset cursor khi đổi khoa; không có form người dùng thêm Page. bản đầu lọc một khoa mỗi request; theo dõi nhiều khoa/đồng bộ thiết bị là yêu cầu riêng nếu anh bổ sung.
+- UX D-23 đề xuất: lần đầu xem tin toàn trường, sau chọn khoa mặc định trộn chung + khoa, có tab Tất cả/Toàn trường/Khoa. chưa chốt toàn bộ UX; nếu triển khai cần bổ sung API common-only/faculty-only và cursor/contract/tests trước, vì thiếu facultyId hiện là feed tổng mọi nguồn. không lọc client sau phân trang để giả lập các tab. nguồn đào tạo chưa có adapter phải hiển thị đúng trạng thái chưa kết nối; khoa khác chưa có Page không được hiện thành không có bài.
 - **M06-T03:** bổ sung loading/empty/error/stale, accessibility và mobile.
 - **M06-T04:** test e2e với API, không chỉ chụp UI mock.
+- **M06-T05:** D-22 — giao diện admin tối thiểu cho thêm/sửa khoa, gắn Page, lấy thử/bật/tắt nguồn và xem lỗi; chỉ tích hợp sau M05-T06. test quyền admin/khách, trạng thái lỗi/đang chạy và logout; không xây CMS tổng quát.
 
 ## demo / điều kiện hoàn thành
 

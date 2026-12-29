@@ -48,15 +48,20 @@ def main():
             return ["docker", "run", "-d", "--name", name, "--network", network, "--network-alias", alias,
                     "--read-only", "--user", user, "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
                     "--memory", "768m", "--cpus", "2", "--pids-limit", "128",
-                    "--tmpfs", "/tmp:rw,exec,nosuid,size=128m,mode=1777"]
+                    "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777"]
         command = common(backend, "backend") + mount(jar, "/app/backend.jar")
         command += ["--env", "SERVER_ADDRESS=0.0.0.0", "--entrypoint", "java", TOOLS["images"]["maven"],
-                    "-jar", "/app/backend.jar", "--spring.profiles.active=prod"]
+                    "-jar", "/app/backend.jar", "--spring.profiles.active=prod,foundation"]
         call(command)
+        for mountpoint in ("frontend/node_modules/.vite-temp", "frontend/node_modules/.vite"):
+            (ROOT / mountpoint).mkdir(parents=True, exist_ok=True)
         command = common(frontend, "frontend") + mount(ROOT / "frontend", "/app")
-        command += mount(ROOT / "frontend/node_modules", "/app/node_modules", False)
+        command += mount(ROOT / "frontend/node_modules", "/app/node_modules", True)
+        command += ["--tmpfs", "/app/node_modules/.vite-temp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+                    "--tmpfs", "/app/node_modules/.vite:rw,noexec,nosuid,nodev,size=64m,mode=1777"]
         command += mount(ROOT / "tests/integration/foundation-probe.mjs", "/checks/probe.mjs")
-        command += ["--env", "BACKEND_PROXY_TARGET=http://backend:8080", "--workdir", "/app", "--entrypoint", "node",
+        command += ["--env", "BACKEND_PROXY_TARGET=http://backend:8080", "--env", "VITE_CACHE_DIR=/tmp/vite-cache",
+                    "--workdir", "/app", "--entrypoint", "node",
                     TOOLS["images"]["node"], "node_modules/vite/bin/vite.js", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
         call(command)
         output = call(["docker", "exec", frontend, "node", "/checks/probe.mjs"], timeout=150)

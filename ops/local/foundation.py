@@ -25,7 +25,7 @@ def base(name, network="none", memory="1536m"):
     return ["docker", "run", "--rm", "--name", name, "--read-only", "--user", user,
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", memory,
             "--cpus", "2", "--pids-limit", "128", "--network", network,
-            "--tmpfs", "/tmp:rw,exec,nosuid,size=256m,mode=1777"]
+            "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777"]
 
 
 def java_command(name, action):
@@ -33,9 +33,12 @@ def java_command(name, action):
         (ROOT / relative).mkdir(parents=True, exist_ok=True)
     online = action in {"java-resolve", "java-tooling-resolve", "java-build", "wrapper-bootstrap"}
     command = base(name, "bridge" if online else "none")
+    # Jansi loads its reviewed native library here; the general /tmp stays noexec.
+    command += ["--tmpfs", "/native:rw,exec,nosuid,nodev,size=32m,mode=1777"]
     command += bind("pom.xml", "/workspace/pom.xml", True)
     command += bind(".mvn", "/workspace/.mvn", True)
     command += bind("mvnw", "/workspace/mvnw", True)
+    command += bind("contracts", "/workspace/contracts", True)
     command += bind("target", "/workspace/target")
     if action == "java-tooling-resolve":
         command += bind("research/m01/build-tools-pom.xml", "/workspace/build-tools-pom.xml", True)
@@ -46,7 +49,7 @@ def java_command(name, action):
     command += bind(".cache/m2", "/cache/m2")
     command += bind(".cache/wrapper", "/cache/wrapper")
     command += ["--env", "MAVEN_CONFIG=/tmp/m2", "--env", "MAVEN_USER_HOME=/cache/wrapper",
-                "--env", "MAVEN_OPTS=-Duser.home=/tmp/home", "--workdir", "/workspace"]
+                "--env", "MAVEN_OPTS=-Duser.home=/tmp/home -Djansi.tmpdir=/native", "--workdir", "/workspace"]
     goals = {"java-resolve": ["dependency:go-offline", "-DskipTests"],
              "java-tooling-resolve": ["-f", "/workspace/build-tools-pom.xml", "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:resolve"],
              "java-format": ["spotless:apply"], "java-check": ["verify"], "java-build": ["verify"],
@@ -64,14 +67,16 @@ def java_command(name, action):
 
 
 def frontend_command(name, action):
-    for relative in (".cache/npm", "frontend/node_modules", "frontend/dist"):
+    for relative in (".cache/npm", "frontend/node_modules", "frontend/node_modules/.vite-temp", "frontend/node_modules/.vite", "frontend/dist"):
         (ROOT / relative).mkdir(parents=True, exist_ok=True)
     online = action in {"frontend-lock", "frontend-audit", "frontend-install"}
     write_source = action in {"frontend-lock", "frontend-format", "frontend-install"}
     command = base(name, "bridge" if online else "none", "1024m")
     command += bind("frontend", "/workspace/frontend", not write_source)
     if not write_source:
-        command += bind("frontend/node_modules", "/workspace/frontend/node_modules")
+        command += bind("frontend/node_modules", "/workspace/frontend/node_modules", True)
+        command += ["--tmpfs", "/workspace/frontend/node_modules/.vite-temp:rw,noexec,nosuid,nodev,size=16m,mode=1777",
+                    "--tmpfs", "/workspace/frontend/node_modules/.vite:rw,noexec,nosuid,nodev,size=64m,mode=1777"]
         command += bind("frontend/dist", "/workspace/frontend/dist")
     command += bind(".cache/npm", "/cache/npm")
     commands = {
@@ -81,7 +86,8 @@ def frontend_command(name, action):
         "frontend-format": ["run", "format"],
         "frontend-check": ["run", "check"],
     }
-    return command + ["--env", "npm_config_cache=/cache/npm", "--workdir", "/workspace/frontend",
+    return command + ["--env", "npm_config_cache=/cache/npm", "--env", "VITE_CACHE_DIR=/tmp/vite-cache",
+                      "--workdir", "/workspace/frontend",
                       "--entrypoint", "npm", TOOLCHAINS["images"]["node"]] + commands[action]
 
 

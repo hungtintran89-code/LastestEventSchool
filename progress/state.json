@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:35:48.816392+00:00",
-  "active_milestone": "M02",
-  "next_task": "M02-T01",
+  "updated_at": "2026-12-29T06:13:00+00:00",
+  "active_milestone": "M06",
+  "next_task": "M06-T01",
   "milestones": [
     {
       "id": "M00",
@@ -99,7 +99,7 @@
     {
       "id": "M02",
       "title": "hợp đồng dữ liệu và schema",
-      "status": "planned",
+      "status": "done",
       "depends_on": [
         "M01"
       ],
@@ -108,33 +108,51 @@
         {
           "id": "M02-T01",
           "title": "chốt DTO, API phân trang/thứ tự/thiếu ngày và SourceAdapter",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M02-T01.md",
+            "contracts/README.md",
+            "contracts/openapi/v1.json",
+            "progress/evidence/M02-validation.json"
+          ]
         },
         {
           "id": "M02-T02",
           "title": "tạo schema Flyway gồm lịch sử, run/checkpoint và outbox",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M02-T02.md",
+            "backend/src/main/resources/db/migration/V1__notice_schema.sql",
+            "progress/evidence/M02-validation.json"
+          ]
         },
         {
           "id": "M02-T03",
           "title": "viết fixtures và test migration/unique/contract",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M02-T03.md",
+            "test/M02/run.py",
+            "test/M02/TEST_CASES.md",
+            "progress/evidence/M02-validation.json"
+          ]
         },
         {
           "id": "M02-T04",
           "title": "đóng các quyết định liên quan T-02 và chính sách import không spam",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M02-T04.md",
+            "docs/06_DECISIONS.md",
+            "progress/evidence/M02-validation.json"
+          ]
         }
       ]
     },
     {
       "id": "M03",
       "title": "kho dữ liệu, import và API đọc",
-      "status": "planned",
+      "status": "done",
       "depends_on": [
         "M02"
       ],
@@ -143,33 +161,76 @@
         {
           "id": "M03-T01",
           "title": "làm import có dry-run và upsert an toàn, giữ lịch sử",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M03-T01.md",
+            "backend/src/main/resources/db/migration/V2__read_api_hardening.sql",
+            "backend/src/main/java/vn/sgunotice/service/ArchiveImportService.java",
+            "backend/src/test/java/vn/sgunotice/ArchiveImportIT.java"
+          ]
         },
         {
           "id": "M03-T02",
           "title": "triển khai REST feed/status/public-config theo contract",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M03-T02.md",
+            "backend/src/main/java/vn/sgunotice/controller/AnnouncementController.java",
+            "backend/src/main/java/vn/sgunotice/service/FeedReadService.java",
+            "backend/src/main/java/vn/sgunotice/service/CursorCodec.java",
+            "backend/src/main/java/vn/sgunotice/config/SecurityHeadersFilter.java"
+          ]
         },
         {
           "id": "M03-T03",
           "title": "test thứ tự, phân trang, nhập lại và lỗi dữ liệu",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M03-T03.md",
+            "backend/src/test/java/vn/sgunotice/ReadApiIT.java",
+            "tests/integration/read_api_smoke.py",
+            "test/M03/run.py"
+          ]
         },
         {
           "id": "M03-T04",
           "title": "xuất OpenAPI, fixtures API và mẫu chạy cho FE",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M03-T04.md",
+            "contracts/openapi/v1.json",
+            "contracts/fixtures/problem.json",
+            "ops/local/README.md",
+            "progress/evidence/M03-validation.json"
+          ]
+        },
+        {
+          "id": "M03-T05",
+          "title": "review and harden M00-M03 before M04",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M03-T05.md",
+            "progress/evidence/M00-M03-review.json",
+            "docs/09_REVIEW_M00_M03.md"
+          ]
+        },
+        {
+          "id": "M03-T06",
+          "title": "D-22: danh sách khoa và API đọc lọc theo khoa",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M03-T06.md",
+            "progress/evidence/M03-T06-validation.json",
+            "backend/src/test/java/vn/sgunotice/FacultyReadApiIT.java",
+            "contracts/openapi/v1.json"
+          ]
         }
       ]
     },
     {
       "id": "M04",
       "title": "adapter nguồn và port crawler",
-      "status": "planned",
+      "status": "done",
       "depends_on": [
         "M02"
       ],
@@ -178,33 +239,49 @@
         {
           "id": "M04-T01",
           "title": "rà baseline Python và trích fixtures sạch, không chuyển secret",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M04-T01.md",
+            "progress/evidence/M04-validation.json",
+            "crawler/src/test/resources/fixtures/README.md",
+            "crawler/src/test/resources/fixtures/facebook-python-expected.json"
+          ]
         },
         {
           "id": "M04-T02",
           "title": "port Facebook HTTP/parser sang Java theo contract, giữ bài dư",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M04-T02.md",
+            "progress/evidence/M04-validation.json",
+            "crawler/src/test/java/vn/sgunotice/crawler/FacebookParserTest.java",
+            "experiments/m04/20261228T195556Z_all.json"
+          ]
         },
         {
           "id": "M04-T03",
           "title": "xác minh và làm adapter website CNTT/CTSV bằng mẫu thực",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M04-T03.md",
+            "progress/evidence/M04-validation.json"
+          ]
         },
         {
           "id": "M04-T04",
           "title": "đối chứng offline, review/scan và live smoke giới hạn; quyết định Java hay fallback Python có sửa hợp đồng",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M04-T04.md",
+            "progress/evidence/M04-validation.json"
+          ]
         }
       ]
     },
     {
       "id": "M05",
       "title": "đồng bộ, đọc bù, lịch và Redis",
-      "status": "planned",
+      "status": "done",
       "depends_on": [
         "M03",
         "M04"
@@ -214,26 +291,70 @@
         {
           "id": "M05-T01",
           "title": "làm sync engine với K0 và đọc nhóm tiếp, giữ mọi bài nhận được",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M05-T01.md",
+            "backend/src/main/resources/db/migration/V3__sync_and_source_configuration.sql",
+            "backend/src/main/java/vn/sgunotice/service/SyncService.java",
+            "progress/evidence/M05-validation.json"
+          ]
         },
         {
           "id": "M05-T02",
           "title": "thêm hourly/ShedLock và trạng thái chưa hoàn tất/recovery",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M05-T02.md",
+            "backend/src/main/java/vn/sgunotice/config/SyncScheduler.java",
+            "backend/src/main/java/vn/sgunotice/repository/SyncStore.java",
+            "backend/src/main/java/vn/sgunotice/service/SyncSpool.java",
+            "progress/evidence/M05-validation.json"
+          ]
         },
         {
           "id": "M05-T03",
           "title": "thêm Redis cache TTL/fail-open/invalidate sau commit",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M05-T03.md",
+            "backend/src/main/java/vn/sgunotice/service/PublicReadCache.java",
+            "backend/src/test/java/vn/sgunotice/RedisCacheIT.java",
+            "progress/evidence/M05-validation.json"
+          ]
         },
         {
           "id": "M05-T04",
           "title": "test 0/2/7 bài, dư batch, lỗi giữa chừng, chạy chồng và restart",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M05-T04.md",
+            "test/M05/run.py",
+            "test/M05/TEST_CASES.md",
+            "progress/evidence/M05-validation.json"
+          ]
+        },
+        {
+          "id": "M05-T05",
+          "title": "D-22: danh mục nguồn và Page động do admin cấu hình",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M05-T05.md",
+            "backend/src/main/java/vn/sgunotice/service/SourceAdminService.java",
+            "backend/src/main/java/vn/sgunotice/service/HttpSourceGateway.java",
+            "progress/evidence/M05-validation.json"
+          ]
+        },
+        {
+          "id": "M05-T06",
+          "title": "D-22: xác thực admin và API quản lý khoa/nguồn",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M05-T06.md",
+            "backend/src/main/java/vn/sgunotice/config/AdminSecurityConfig.java",
+            "backend/src/main/java/vn/sgunotice/controller/AdminController.java",
+            "contracts/admin-api.md",
+            "progress/evidence/M05-validation.json"
+          ]
         }
       ]
     },
@@ -242,7 +363,8 @@
       "title": "giao diện Stitch và tích hợp bảng tin",
       "status": "planned",
       "depends_on": [
-        "M03"
+        "M03",
+        "M05"
       ],
       "spec": "progress/milestones/M06_frontend.md",
       "tasks": [
@@ -267,6 +389,12 @@
         {
           "id": "M06-T04",
           "title": "test e2e với API, không chỉ chụp UI mock",
+          "status": "planned",
+          "evidence": []
+        },
+        {
+          "id": "M06-T05",
+          "title": "D-22: giao diện admin tối thiểu và kiểm thử phân quyền",
           "status": "planned",
           "evidence": []
         }
@@ -402,10 +530,9 @@
       "id": "B-03",
       "status": "open",
       "affects": [
-        "M04",
         "M09"
       ],
-      "detail": "API Facebook vẫn cảnh báo; kiểm thử cũ chưa chứng minh thu đủ bài/độ ổn định nhiều ngày; Java chưa port."
+      "detail": "Java đã port và lấy mẫu thật được cả hai Page; API còn cảnh báo nguồn. chưa đo độ bao phủ/ổn định nhiều ngày để nghiệm thu production, không cam kết đủ 99%."
     },
     {
       "id": "B-04",

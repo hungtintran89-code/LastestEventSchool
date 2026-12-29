@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "id": "00000000-0000-0000-0000-000000000003",
+      "sourceId": "00000000-0000-0000-0000-000000000001",
+      "sourceName": "Synthetic test source",
+      "sourceKind": "FACEBOOK_PAGE",
+      "label": "Synthetic notice",
+      "excerpt": "Synthetic excerpt for contract tests.",
+      "originalUrl": "https://example.invalid/posts/unknown",
+      "publishedAt": null,
+      "firstSeenAt": "2026-12-29T00:00:00Z",
+      "displayTime": "2026-12-29T00:00:00Z",
+      "dateBasis": "FIRST_SEEN",
+      "contentState": "PRESENT",
+      "publicationPrecision": "UNKNOWN"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "sourceId": "00000000-0000-0000-0000-000000000001",
+      "sourceName": "Synthetic test source",
+      "sourceKind": "FACEBOOK_PAGE",
+      "label": "Synthetic notice",
+      "excerpt": "Synthetic excerpt for contract tests.",
+      "originalUrl": "https://example.invalid/posts/known",
+      "publishedAt": "2026-12-28T22:00:00Z",
+      "firstSeenAt": "2026-12-29T00:00:00Z",
+      "displayTime": "2026-12-28T22:00:00Z",
+      "dateBasis": "PUBLISHED",
+      "contentState": "PRESENT",
+      "publicationPrecision": "SECOND"
+    }
+  ],
+  "nextCursor": null,
+  "snapshotAt": "2026-12-29T00:05:00Z"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "https://sgunotice.invalid/problems/invalid-cursor",
+  "title": "Invalid cursor",
+  "status": 400,
+  "detail": "Cursor signature verification failed.",
+  "code": "INVALID_CURSOR"
+}

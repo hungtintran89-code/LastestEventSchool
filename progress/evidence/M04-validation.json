@@ -1,0 +1,211 @@
+{
+  "checked_at": "2026-12-28T20:11:44.452623+00:00",
+  "checks_passed": true,
+  "scope": "M04 Java adapters and bounded public sample; not production completeness acceptance",
+  "java_suites": [
+    {
+      "name": "vn.sgunotice.crawler.FacebookAdapterTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.FacebookParserTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.SourceContractTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.transport.SafeHttpTransportTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.crawler.WebsiteAdapterTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.ArchiveImportIT",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.CursorCodecTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.DatabaseContractIT",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.ExcerptBuilderTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.FoundationHealthTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.LayerArchitectureTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.PublicContractTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vn.sgunotice.ReadApiIT",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "java_total": 95,
+  "ci_guard_tests": 27,
+  "frontend_tests_from_review": 13,
+  "postgresql": {
+    "version": "postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg12+1)",
+    "isolated_tmpfs": true,
+    "public_host_ports": false,
+    "checks_passed": true
+  },
+  "packaged_api_smoke": {
+    "checks_passed": true,
+    "posts_imported": 48,
+    "reimport_unchanged": 48,
+    "outbox_created": 0,
+    "feed_pages": 4,
+    "db_down_status": 503,
+    "checked_at": "2026-12-28T20:05:15.775500+00:00"
+  },
+  "live_sample": "experiments/m04/20261228T200802Z_all.json",
+  "live_sample_exit_code": 0,
+  "live_output_validation": {
+    "checksPassed": true,
+    "scope": "Saved output integrity/order/states only; not independent source completeness",
+    "sources": [
+      {
+        "sourceKey": "TruongDaihocSaiGon.SGU",
+        "posts": 6,
+        "preview": 5,
+        "contentStates": {
+          "PRESENT": 4,
+          "NO_CAPTION": 2
+        },
+        "warnings": [
+          "SOURCE_WARNING"
+        ]
+      },
+      {
+        "sourceKey": "TuoitrekhoaCongngheThongtinSGU",
+        "posts": 6,
+        "preview": 5,
+        "contentStates": {
+          "PRESENT": 6
+        },
+        "warnings": [
+          "SOURCE_WARNING"
+        ]
+      },
+      {
+        "sourceKey": "sgu-fit",
+        "posts": 22,
+        "preview": 5,
+        "contentStates": {
+          "PRESENT": 5,
+          "UNAVAILABLE": 17
+        },
+        "warnings": [
+          "PUBLICATION_DATE_ONLY",
+          "HOMEPAGE_CATEGORY_WINDOW"
+        ]
+      },
+      {
+        "sourceKey": "sgu-ctsv",
+        "posts": 15,
+        "preview": 5,
+        "contentStates": {
+          "UNAVAILABLE": 14,
+          "PRESENT": 1
+        },
+        "warnings": [
+          "PDF_CONTENT_NOT_FETCHED",
+          "CONTENT_UNAVAILABLE",
+          "PUBLICATION_DATE_ONLY"
+        ]
+      }
+    ],
+    "historicalCaptionDateComparisons": 10,
+    "historicalCaptionDateDifferences": []
+  },
+  "baseline": "crawler/src/test/resources/fixtures/facebook-python-expected.json",
+  "baseline_execution": "hash-verified reviewed Python parser; non-root Docker, network none, read-only mounts; exit 0",
+  "first_live_failure_preserved": "experiments/m04/20261228T195556Z_all.json",
+  "security": {
+    "defender_exit_code": 0,
+    "defender_result": "found no threats",
+    "runtime_audit_checked_at": "2026-12-28T20:05:18.162247+00:00",
+    "runtime_packages": 79,
+    "runtime_advisories": 0,
+    "review_record": "research/m04/security_review.json"
+  },
+  "artifacts": {
+    "backend/target/latesteventschool-backend.jar": "bc5e3948d7aa6edae68d6a0c1ead78f557351e7464ea9e120b1e0a887a9bf356",
+    "contracts/openapi/v1.json": "aa59582237aba05087186f460092ca64510656c12af83090c1bd08cfc2d04105"
+  },
+  "limits": [
+    "Single bounded live acceptance, not 99% coverage or multi-day stability",
+    "API source warnings retained; no cookies, login, paid provider, proxy or challenge bypass",
+    "Website DAY precision not yet persisted in DB; M05 must add migration/public DTO before ingest",
+    "Image/PDF assets not downloaded or OCRed; metadata-only posts retained",
+    "No hourly scheduling, new sample ingestion, public deployment or Telegram",
+    "M02-M04/review changes remain local; remote CI for this revision has not run"
+  ],
+  "frontend_runtime_audit": {
+    "provider": "npm audit",
+    "total_vulnerabilities": 0,
+    "packages_in_audit": 251
+  },
+  "frontend_backend_http_smoke": {
+    "checks_passed": true,
+    "frontend_http": 200,
+    "proxy_health": "UP",
+    "no_public_host_ports_in_test": true,
+    "checked_at": "2026-12-28T20:12:51.215396+00:00"
+  }
+}
