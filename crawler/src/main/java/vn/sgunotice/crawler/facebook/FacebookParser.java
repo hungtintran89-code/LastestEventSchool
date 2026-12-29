@@ -14,6 +14,8 @@ import vn.sgunotice.crawler.spi.*;
 /** Inert JSON/Relay parser ported from the reviewed MIT Python baseline. */
 public final class FacebookParser {
   private static final JsonMapper JSON = JsonMapper.builder().build();
+  private static final java.util.regex.Pattern FB_PHOTO_FBID =
+      java.util.regex.Pattern.compile("/[0-9]{4,}_([1-9][0-9]{9,22})_[0-9]{4,}_");
 
   private FacebookParser() {}
 
@@ -300,6 +302,138 @@ public final class FacebookParser {
     return node == null
         ? null
         : node.isString() ? node.asString() : node.isNumber() ? node.toString() : null;
+  }
+
+  /**
+   * Inertly extracts the official public Facebook Page Plugin ({@code plugins/page.php}) JSON
+   * {@code timelinePosts} array. Returns an empty list if the page has no plugin timeline (e.g.
+   * numeric-only New Pages Experience) or unexpected structure; never executes scripts.
+   */
+  public static List<SourcePost> parsePagePlugin(String html, URI pageUrl, Instant observed) {
+    if (html == null || html.isEmpty() || html.length() > 5 * 1024 * 1024 || pageUrl == null) {
+      return List.of();
+    }
+    var doc = Jsoup.parse(html);
+    for (var script : doc.select("script")) {
+      String data = script.data();
+      int marker = data.indexOf("\"timelinePosts\":[");
+      if (marker < 0) continue;
+      int arrayStart = data.indexOf('[', marker);
+      if (arrayStart < 0) continue;
+      String slice = extractBalancedJsonArray(data, arrayStart);
+      if (slice == null) continue;
+      try {
+        JsonNode array = JSON.readTree(slice);
+        if (!array.isArray()) continue;
+        List<SourcePost> results = new ArrayList<>();
+        Set<Long> seenTimes = new HashSet<>();
+        for (JsonNode item : array) {
+          if (!item.isObject()) continue;
+          SourcePost post = normalizePluginPost(item, pageUrl, observed);
+          if (post != null
+              && post.publishedAt() != null
+              && seenTimes.add(post.publishedAt().getEpochSecond())) {
+            results.add(post);
+          }
+        }
+        if (!results.isEmpty()) return results;
+      } catch (Exception ignored) {
+        // Best-effort supplement only; GraphQL remains the primary source.
+      }
+    }
+    return List.of();
+  }
+
+  private static String extractBalancedJsonArray(String raw, int start) {
+    int depth = 0;
+    boolean quoted = false, escaped = false;
+    int limit = Math.min(raw.length(), start + 2 * 1024 * 1024);
+    for (int i = start; i < limit; i++) {
+      char c = raw.charAt(i);
+      if (quoted) {
+        if (escaped) escaped = false;
+        else if (c == '\\') escaped = true;
+        else if (c == '"') quoted = false;
+      } else if (c == '"') {
+        quoted = true;
+      } else if (c == '[' || c == '{') {
+        if (++depth > 64) return null;
+      } else if (c == ']' || c == '}') {
+        if (--depth == 0) return raw.substring(start, i + 1);
+      }
+    }
+    return null;
+  }
+
+  private static SourcePost normalizePluginPost(JsonNode item, URI pageUrl, Instant observed) {
+    JsonNode created = item.get("createdTime");
+    if (created == null || !created.isNumber()) return null;
+    long seconds = created.asLong();
+    if (seconds < 1072915200L || seconds > observed.getEpochSecond() + 86400) return null;
+    Instant published = Instant.ofEpochSecond(seconds);
+
+    String own = text(item.get("message"));
+    own = own == null ? "" : own.strip();
+    String linkTitle = text(item.get("linkTitle"));
+    if (own.isBlank() && linkTitle != null && !linkTitle.isBlank()) own = linkTitle.strip();
+
+    JsonNode attached = item.get("attachedStory");
+    String shared = attached != null && attached.isObject() ? text(attached.get("message")) : null;
+    shared = shared == null ? "" : shared.strip();
+
+    String content = own;
+    if (!shared.isBlank() && !normalized(own).contains(normalized(shared))) {
+      content = own.isBlank() ? shared : own + "\n\n[nội dung bài được chia sẻ]\n" + shared;
+    }
+    boolean partial = false;
+    if (content.length() > 200000) {
+      content = content.substring(0, 200000);
+      partial = true;
+    }
+
+    URI targetUrl = resolvePluginPostUrl(item, pageUrl);
+    Set<MediaReference.Kind> kinds = new LinkedHashSet<>();
+    String attType = text(item.get("attachmentType"));
+    if (attType != null) {
+      switch (attType.toLowerCase(Locale.ROOT)) {
+        case "photo", "album" -> kinds.add(MediaReference.Kind.IMAGE);
+        case "video", "reel" -> kinds.add(MediaReference.Kind.VIDEO);
+        case "link", "share" -> kinds.add(MediaReference.Kind.LINK);
+        default -> {}
+      }
+    }
+    if (kinds.isEmpty()
+        && (text(item.get("photoURL")) != null || item.path("albumPhotoCount").asInt(0) > 0)) {
+      kinds.add(MediaReference.Kind.IMAGE);
+    }
+    List<MediaReference> refs = new ArrayList<>();
+    for (var kind : kinds) refs.add(new MediaReference(targetUrl, kind, null));
+
+    ContentState state;
+    if (!content.isBlank()) state = partial ? ContentState.PARTIAL : ContentState.PRESENT;
+    else if (kinds.contains(MediaReference.Kind.IMAGE)) state = ContentState.NO_CAPTION;
+    else state = ContentState.UNAVAILABLE;
+
+    return new SourcePost(
+        "plugin-" + seconds, targetUrl, null, content, state, published, observed, refs);
+  }
+
+  private static URI resolvePluginPostUrl(JsonNode item, URI pageUrl) {
+    List<String> photoUrls = new ArrayList<>();
+    String single = text(item.get("photoURL"));
+    if (single != null) photoUrls.add(single);
+    JsonNode album = item.get("albumPhotoURLs");
+    if (album != null && album.isArray() && !album.isEmpty()) {
+      String first = text(album.get(0));
+      if (first != null) photoUrls.add(first);
+    }
+    for (String candidate : photoUrls) {
+      var matcher = FB_PHOTO_FBID.matcher(candidate);
+      if (matcher.find()) {
+        return URI.create("https://www.facebook.com/photo/?fbid=" + matcher.group(1));
+      }
+    }
+    return pageUrl;
   }
 
   public static SourcePage embedded(String html, String handle, Instant observed)

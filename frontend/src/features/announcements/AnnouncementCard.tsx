@@ -46,6 +46,14 @@ export function AnnouncementCard({ item, isNewest }: AnnouncementCardProps) {
       </div>
 
       <div className="notice-card-body">
+        {item.hasDrl === true && (
+          <span
+            className="pill-ok"
+            title="Xem điều kiện và đối tượng được ghi nhận điểm tại bài gốc"
+          >
+            Có thông tin cộng ĐRL
+          </span>
+        )}
         <div>
           {isNoCaption ? (
             <div className="notice-media-note">

@@ -1,0 +1,92 @@
+{
+  "id": "real-admin-source-check",
+  "finish": false,
+  "steps": [
+    {
+      "action": "login"
+    },
+    {
+      "action": "assertCurrentUi"
+    },
+    {
+      "action": "click",
+      "source": "Trường Đại học Sài Gòn",
+      "text": "Kiểm chứng"
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "click",
+      "source": "Trường Đại học Sài Gòn",
+      "text": "Bật nguồn",
+      "optional": true
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "click",
+      "source": "Trường Đại học Sài Gòn",
+      "text": "Đồng bộ ngay"
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "assertLatestSync",
+      "source": "Trường Đại học Sài Gòn"
+    },
+    {
+      "action": "click",
+      "source": "Trường Đại học Sài Gòn",
+      "text": "Lịch sử & Checkpoint"
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "snapshot"
+    },
+    {
+      "action": "click",
+      "source": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+      "text": "Kiểm chứng"
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "click",
+      "source": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+      "text": "Bật nguồn",
+      "optional": true
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "click",
+      "source": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+      "text": "Đồng bộ ngay"
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "assertLatestSync",
+      "source": "Tuổi trẻ Khoa Công nghệ Thông tin SGU"
+    },
+    {
+      "action": "click",
+      "source": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+      "text": "Lịch sử & Checkpoint"
+    },
+    {
+      "action": "assertNoError"
+    },
+    {
+      "action": "snapshot"
+    }
+  ]
+}

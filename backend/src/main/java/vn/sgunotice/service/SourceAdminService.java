@@ -77,8 +77,23 @@ public class SourceAdminService {
     }
   }
 
+  public void deleteFaculty(UUID id, String actor) {
+    try (var session = locked(id)) {
+      session.transaction(j -> {
+        if (!catalog.facultyExists(j, id)) throw new OperationException(404, "FACULTY_NOT_FOUND");
+        if (catalog.countSourcesForFaculty(j, id) > 0)
+          throw new OperationException(409, "FACULTY_IN_USE");
+        catalog.deleteFaculty(j, id);
+        audit(j, actor, "DELETE_FACULTY", id, "DELETED");
+        return null;
+      });
+      cache.invalidate();
+    }
+  }
+
   public SourceGateway.Inspection preview(AdminSourceInput input) {
-    validate(input);
+    // Reading a sample verifies the remote source; audience is required only when saving it.
+    validateAddress(input);
     if (!inspections.tryAcquire()) throw new OperationException(409, "INSPECTION_BUSY");
     try {
       return gateway.inspect(input.kind(), input.url());
@@ -90,6 +105,7 @@ public class SourceAdminService {
   }
 
   public SourceConfiguration create(AdminSourceInput input, String actor) {
+    validate(input);
     var preview = preview(input);
     String key =
         input.kind() == SourceKind.FACEBOOK_PAGE
@@ -186,6 +202,19 @@ public class SourceAdminService {
     }
   }
 
+  public void deleteSource(UUID id, long version, String actor) {
+    try (var session = locked(id)) {
+      session.transaction(j -> {
+        var s = required(SyncStore.source(j, id));
+        if (s.version() != version) throw new OperationException(409, "STALE_CONFIGURATION");
+        catalog.deleteSourceCascade(j, id);
+        audit(j, actor, "DELETE_SOURCE", id, "DELETED");
+        return null;
+      });
+      cache.invalidate();
+    }
+  }
+
   public List<AdminRunView> runs(UUID id) {
     required(store.source(id));
     return catalog.runs(id);
@@ -218,6 +247,13 @@ public class SourceAdminService {
   }
 
   private static void validate(AdminSourceInput i) {
+    validateAddress(i);
+    if (i.universityWide() && !i.facultyIds().isEmpty()
+        || !i.universityWide() && i.facultyIds().isEmpty())
+      throw new OperationException(400, "INVALID_SOURCE_AUDIENCE");
+  }
+
+  private static void validateAddress(AdminSourceInput i) {
     if (i == null
         || i.kind() == null
         || i.url() == null
@@ -227,9 +263,6 @@ public class SourceAdminService {
       throw new OperationException(400, "INVALID_SOURCE");
     text(i.name());
     normalize(i.kind(), i.url());
-    if (i.universityWide() && !i.facultyIds().isEmpty()
-        || !i.universityWide() && i.facultyIds().isEmpty())
-      throw new OperationException(400, "INVALID_SOURCE_AUDIENCE");
   }
 
   private static URI normalize(SourceKind kind, URI input) {

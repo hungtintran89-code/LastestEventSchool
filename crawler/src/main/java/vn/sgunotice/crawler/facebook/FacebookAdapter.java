@@ -4,6 +4,7 @@ import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.*;
 import tools.jackson.databind.json.JsonMapper;
 import vn.sgunotice.crawler.model.*;
@@ -18,13 +19,20 @@ public final class FacebookAdapter implements SourceAdapter {
   private final HttpTransport http;
   private final Clock clock;
   private final String documentId;
+  private final boolean supplementFromPagePlugin;
 
   public FacebookAdapter(HttpTransport http, Clock clock, String documentId) {
+    this(http, clock, documentId, false);
+  }
+
+  public FacebookAdapter(
+      HttpTransport http, Clock clock, String documentId, boolean supplementFromPagePlugin) {
     if (documentId == null || !documentId.matches("[1-9][0-9]{5,49}"))
       throw new IllegalArgumentException("Invalid document ID");
     this.http = http;
     this.clock = clock;
     this.documentId = documentId;
+    this.supplementFromPagePlugin = supplementFromPagePlugin;
   }
 
   public SourceKind kind() {
@@ -74,6 +82,9 @@ public final class FacebookAdapter implements SourceAdapter {
     SourcePage parsed = FacebookParser.parse(response.text(), pageId, clock.instant());
     List<SourcePost> posts = new ArrayList<>(parsed.posts());
     List<String> warnings = new ArrayList<>(parsed.warningCodes());
+    if (supplementFromPagePlugin && after == null) {
+      mergePagePluginSupplement(address.url(), posts);
+    }
     boolean detailFailed = false;
     int details = 0;
     for (int i = 0; i < posts.size() && details < 2; i++) {
@@ -149,6 +160,62 @@ public final class FacebookAdapter implements SourceAdapter {
     } catch (java.io.IOException e) {
       throw new IllegalStateException("Cannot read protocol resource", e);
     }
+  }
+
+  private void mergePagePluginSupplement(URI pageUrl, List<SourcePost> posts) {
+    try {
+      URI pluginUri =
+          URI.create(
+              "https://www.facebook.com/plugins/page.php?href="
+                  + encode(pageUrl.toString())
+                  + "&tabs=timeline&width=500&height=800&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false");
+      var pluginResp = http.request("GET", pluginUri, Map.of(), null);
+      List<SourcePost> pluginPosts =
+          FacebookParser.parsePagePlugin(pluginResp.text(), pageUrl, clock.instant());
+      if (pluginPosts.isEmpty()) return;
+
+      boolean added = false;
+      for (SourcePost candidate : pluginPosts) {
+        if (!matchesExisting(posts, candidate)) {
+          posts.add(candidate);
+          added = true;
+        }
+      }
+      if (added) {
+        posts.sort(
+            Comparator.comparing(
+                SourcePost::publishedAt, Comparator.nullsLast(Comparator.reverseOrder())));
+      }
+    } catch (SourceAccessException | RuntimeException ignored) {
+      // Page plugin is a best-effort supplement; never fail GraphQL collection on plugin issues.
+    }
+  }
+
+  private static boolean matchesExisting(List<SourcePost> existing, SourcePost candidate) {
+    Instant candTime = candidate.publishedAt();
+    String candPrefix = normalizedPrefix(candidate.content());
+    for (SourcePost p : existing) {
+      if (p.externalId().equals(candidate.externalId())) return true;
+      if (candTime != null && p.publishedAt() != null) {
+        long diff = Math.abs(candTime.getEpochSecond() - p.publishedAt().getEpochSecond());
+        if (diff <= 2) return true;
+      }
+      if (!candPrefix.isEmpty() && candPrefix.equals(normalizedPrefix(p.content()))) {
+        if (candTime == null
+            || p.publishedAt() == null
+            || Math.abs(candTime.getEpochSecond() - p.publishedAt().getEpochSecond()) <= 3600) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  private static String normalizedPrefix(String text) {
+    if (text == null || text.isBlank()) return "";
+    String collapsed = text.replaceAll("(?U)\\s+", " ").strip();
+    if (collapsed.length() < 24) return "";
+    return collapsed.substring(0, Math.min(80, collapsed.length())).toLowerCase(Locale.ROOT);
   }
 
   private static String encode(String value) {

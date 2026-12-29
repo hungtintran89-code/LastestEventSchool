@@ -47,7 +47,7 @@ class SyncEngineIT {
     jdbc.execute("DROP TRIGGER IF EXISTS fail_sync ON announcements");
     jdbc.execute("DROP FUNCTION IF EXISTS fail_sync()");
     jdbc.execute(
-        "TRUNCATE processed_sync_batches,sync_cycle_posts,admin_audit_events,notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties");
+        "TRUNCATE processed_sync_batches,sync_cycle_posts,admin_audit_events,notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties CASCADE");
     Files.createDirectories(SPOOL);
     try (var files = Files.list(SPOOL)) {
       for (var p : files.toList()) Files.delete(p);
@@ -560,5 +560,117 @@ class SyncEngineIT {
                       "Unsafe", SourceKind.WEBSITE, URI.create(url), true, List.of())))
           .isInstanceOf(OperationException.class);
     assertThat(admin.checkpoint(a.id())).doesNotContainKeys("resume_cursor", "scan_state");
+  }
+
+  @Test
+  void importedUnscopedSourceCanBeInspectedButCannotBeEnabledUntilScoped() {
+    UUID id = UUID.randomUUID();
+    jdbc.update(
+        "INSERT INTO sources(id,source_key,name,kind,url) VALUES(?,?,?,'FACEBOOK_PAGE',?)",
+        id,
+        "legacy-page",
+        "Imported Page",
+        "https://www.facebook.com/LegacySchoolPage");
+    var input =
+        new AdminSourceInput(
+            "Imported Page",
+            SourceKind.FACEBOOK_PAGE,
+            URI.create("https://www.facebook.com/LegacySchoolPage"),
+            false,
+            List.of());
+    assertThat(admin.preview(input).posts()).isNotEmpty();
+    assertThatThrownBy(() -> admin.create(input, "tester")).hasMessage("INVALID_SOURCE_AUDIENCE");
+    var validated = admin.validateExisting(id, "tester");
+    assertThat(validated.validatedAt()).isNotNull();
+    assertThatThrownBy(() -> admin.enabled(id, true, validated.version(), "tester"))
+        .hasMessage("SOURCE_WITHOUT_AUDIENCE");
+    var scoped =
+        admin.update(
+            id,
+            new AdminSourceInput(input.name(), input.kind(), input.url(), true, List.of()),
+            validated.version(),
+            "tester");
+    assertThat(admin.enabled(id, true, scoped.version(), "tester").enabled()).isTrue();
+  }
+
+  @Test
+  void pluginAndGraphQlPostsAtSameTimestampDeduplicateAndUpgradeInPlaceWithoutDuplicates() {
+    var s = source();
+    Instant postTime = Instant.parse("2026-12-29T19:45:55Z");
+    Instant olderTime = Instant.parse("2026-12-29T19:30:00Z");
+
+    // Sync 1: Page Plugin captures post while GraphQL omits it, plus one normal GraphQL post
+    fake.fetch =
+        c ->
+            new SourcePage(
+                List.of(
+                    new SourcePost(
+                        "plugin-" + postTime.getEpochSecond(),
+                        URI.create("https://www.facebook.com/photo/?fbid=1834784288651894"),
+                        null,
+                        "Streamer tỷ phú nửa đêm cầu cứu Anthropic cấp thêm quota Claude",
+                        ContentState.PRESENT,
+                        postTime,
+                        clock.instant(),
+                        List.of()),
+                    new SourcePost(
+                        "1834886905308299",
+                        URI.create(
+                            "https://www.facebook.com/TestUniversity/posts/1834886905308299"),
+                        null,
+                        "Bài GraphQL bình thường đã có numeric ID chuẩn",
+                        ContentState.PRESENT,
+                        olderTime,
+                        clock.instant(),
+                        List.of())),
+                null,
+                SourcePage.Boundary.END_REPORTED,
+                List.of());
+    var run1 = sync.run(s.id(), false);
+    assertThat(run1.status()).isEqualTo("SUCCESS");
+    assertThat(run1.inserted()).isEqualTo(2);
+    assertThat(posts()).isEqualTo(2);
+
+    // Sync 2: GraphQL later returns numeric ID for the plugin post, AND plugin re-reports the
+    // existing GraphQL post -> MUST keep exactly 2 rows and upgrade plugin row in place!
+    fake.fetch =
+        c ->
+            new SourcePage(
+                List.of(
+                    new SourcePost(
+                        "1834784185318571",
+                        URI.create(
+                            "https://www.facebook.com/TestUniversity/posts/1834784185318571"),
+                        null,
+                        "Streamer tỷ phú nửa đêm cầu cứu Anthropic cấp thêm quota Claude",
+                        ContentState.PRESENT,
+                        postTime,
+                        clock.instant(),
+                        List.of()),
+                    new SourcePost(
+                        "plugin-" + olderTime.getEpochSecond(),
+                        URI.create("https://www.facebook.com/TestUniversity"),
+                        null,
+                        "Bài GraphQL bình thường đã có numeric ID chuẩn",
+                        ContentState.PRESENT,
+                        olderTime,
+                        clock.instant(),
+                        List.of())),
+                null,
+                SourcePage.Boundary.END_REPORTED,
+                List.of());
+    var run2 = sync.run(s.id(), false);
+    assertThat(run2.status()).isEqualTo("SUCCESS");
+    assertThat(run2.inserted()).isZero();
+    assertThat(posts()).isEqualTo(2);
+    var rows =
+        jdbc.queryForList(
+            "SELECT external_id, canonical_url FROM announcements ORDER BY published_at DESC");
+    assertThat(rows.get(0).get("external_id")).isEqualTo("1834784185318571");
+    assertThat(rows.get(0).get("canonical_url"))
+        .isEqualTo("https://www.facebook.com/TestUniversity/posts/1834784185318571");
+    assertThat(rows.get(1).get("external_id")).isEqualTo("1834886905308299");
+    assertThat(rows.get(1).get("canonical_url"))
+        .isEqualTo("https://www.facebook.com/TestUniversity/posts/1834886905308299");
   }
 }

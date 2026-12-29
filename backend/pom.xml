@@ -101,6 +101,7 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
+              <argLine>-Dspring.test.context.cache.maxSize=2</argLine>
               <includes>
                 <include>**/*Test.java</include>
                 <include>**/*IT.java</include>

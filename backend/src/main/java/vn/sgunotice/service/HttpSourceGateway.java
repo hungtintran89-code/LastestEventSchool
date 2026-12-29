@@ -40,7 +40,7 @@ public class HttpSourceGateway implements SourceGateway {
       }
       SourceAdapter adapter =
           kind == SourceKind.FACEBOOK_PAGE
-              ? new FacebookAdapter(http, clock, properties.facebookDocumentId())
+              ? new FacebookAdapter(http, clock, properties.facebookDocumentId(), true)
               : new SguWebsiteAdapter(http, clock);
       List<SourcePost> posts = new ArrayList<>();
       Set<String> ids = new HashSet<>(), warnings = new LinkedHashSet<>();
@@ -67,7 +67,7 @@ public class HttpSourceGateway implements SourceGateway {
         new SafeHttpTransport(properties.maxHttpRequests(), properties.maxDuration());
     SourceAdapter adapter =
         source.kind() == SourceKind.FACEBOOK_PAGE
-            ? new FacebookAdapter(http, clock, properties.facebookDocumentId())
+            ? new FacebookAdapter(http, clock, properties.facebookDocumentId(), true)
             : new SguWebsiteAdapter(http, clock);
     return new Session() {
       public SourcePage fetch(String cursor) throws SourceAccessException {

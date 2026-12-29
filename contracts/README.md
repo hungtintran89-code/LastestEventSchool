@@ -1,5 +1,7 @@
 # hợp đồng giữa các phần
 
+**D-26, OpenAPI 1.4.0:** thêm `hasDrl:boolean|null`, `drlStatus` và query `drlOnly`; bộ lọc xử lý trước phân trang, cursor/cache ràng buộc cùng cờ. null là chưa kết luận, không phải false. schema V5 chỉ cộng thêm cột/index; endpoints admin ở [admin API](admin-api.md), quy tắc ở [đặc tả ĐRL](../docs/13_DRL_FILTER.md).
+
 M02 sở hữu [OpenAPI v1](openapi/v1.json), SourceAdapter/SourcePost/SourcePage và [fixtures tổng hợp](fixtures/). từ M03, các route đọc `/api/v1/announcements`, `/api/v1/sources` và `/api/v1/public-config` đã được hiện thực tại backend theo contract này.
 
 - `openapi/`: response/query/error/paging/source-status và public-config; M03 hiện thực và kiểm chứng HTTP thực trên PostgreSQL 17.
@@ -7,6 +9,12 @@ M02 sở hữu [OpenAPI v1](openapi/v1.json), SourceAdapter/SourcePost/SourcePag
 - kiểu/domain Java thuộc module sở hữu, FE nhận DTO, không expose JPA entity hoặc Python response thô.
 
 thêm field tùy chọn có thể tương thích. đổi tên/kiểu/ý nghĩa hoặc xóa field cần impact note, cập nhật producer/consumer/tests và version/migration khi cần. không để FE sửa mock một mình rồi coi API đã đổi.
+
+## impact note M07 — D-27 (outbox Telegram bền, tái sử dụng bảng V1)
+
+- public API `/api/v1/public-config` giữ nguyên contract (`telegramEnabled`, `telegramChannelUrl`), mặc định tắt và không bao giờ trả `botToken` hay `chatId`.
+- tái sử dụng trọn vẹn `notification_policies` và `notification_outbox` từ migration V1 (không cần sửa V1–V5 hoặc thêm migration mới). `SyncService` chỉ ghi outbox trong cùng transaction PostgreSQL cho bài mới sau bootstrap có `published_at >= activate_from` và không bị ẩn; import lịch sử tạo 0 dòng outbox.
+- bổ sung nhóm route quản trị được bảo vệ session + CSRF dưới `/api/admin/telegram/*` (trạng thái/chính sách/hàng đợi outbox/chạy gửi/retry/hủy/gửi tin thử `[TEST]`): chi tiết tại [admin-api.md](admin-api.md).
 
 ## impact note M06 — D-25 (OpenAPI 1.3.0, migration cộng thêm V4)
 

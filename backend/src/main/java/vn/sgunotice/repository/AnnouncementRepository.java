@@ -14,6 +14,31 @@ public interface AnnouncementRepository extends JpaRepository<AnnouncementEntity
   @Query(
       value =
           """
+          SELECT a.* FROM announcements a JOIN sources s ON s.id=a.source_id
+          WHERE a.hidden_at IS NULL AND a.first_seen_at <= :snapshotAt
+            AND a.has_drl IS TRUE AND a.drl_status='CLASSIFIED' AND a.drl_input_hash=a.content_hash
+            AND (CAST(:sourceId AS uuid) IS NULL OR a.source_id=CAST(:sourceId AS uuid))
+            AND (:commonOnly=false OR s.university_wide)
+            AND (:hasFaculties=false OR s.university_wide OR EXISTS
+              (SELECT 1 FROM source_faculties sf WHERE sf.source_id=s.id AND sf.faculty_id IN (:facultyIds)))
+            AND (:hasCursor=false OR (coalesce(a.published_at,a.first_seen_at),a.id)<(:displayTime,:cursorId))
+          ORDER BY coalesce(a.published_at,a.first_seen_at) DESC,a.id DESC LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findDrlPage(
+      @Param("sourceId") UUID sourceId,
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("commonOnly") boolean commonOnly,
+      @Param("hasFaculties") boolean hasFaculties,
+      @Param("facultyIds") Collection<UUID> facultyIds,
+      @Param("hasCursor") boolean hasCursor,
+      @Param("displayTime") Instant displayTime,
+      @Param("cursorId") UUID cursorId,
+      @Param("limit") int limit);
+
+  @Query(
+      value =
+          """
           SELECT a.* FROM announcements a
           WHERE a.hidden_at IS NULL AND a.first_seen_at <= :snapshotAt
             AND (CAST(:sourceId AS uuid) IS NULL OR a.source_id = CAST(:sourceId AS uuid))

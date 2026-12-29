@@ -365,6 +365,20 @@ async function run() {
       'new faculty created',
     );
 
+    // Source controls: explicit scope edit, prerequisites and actual AdminRunView field names.
+    await cdp.eval(`(()=>{[...document.querySelectorAll('[role="tab"]')].find(t=>t.textContent.startsWith('Nguồn tin')).click();})()`);
+    await cdp.waitFor('document.body.innerText.includes("Danh sách nguồn tin")','source tab');
+    const scopedControls=await cdp.eval(`(()=>{const row=[...document.querySelectorAll('.admin-row')].find(r=>r.innerText.includes('Trường Đại học Sài Gòn'));return {canEdit:[...row.querySelectorAll('button')].some(b=>b.textContent.trim()==='Sửa'),syncDisabled:[...row.querySelectorAll('button')].find(b=>b.textContent.trim()==='Đồng bộ').disabled};})()`);
+    assert.equal(scopedControls.canEdit,true);assert.equal(scopedControls.syncDisabled,true,'Unvalidated source must explain prerequisites before sync');
+    await cdp.eval(`(()=>{const row=[...document.querySelectorAll('.admin-row')].find(r=>r.innerText.includes('Trường Đại học Sài Gòn'));[...row.querySelectorAll('button')].find(b=>b.textContent.trim()==='Sửa').click();})()`);
+    await cdp.waitFor('document.body.innerText.includes("Cập nhật tên / phạm vi nguồn tin")','source editor');
+    await cdp.eval(`(()=>{const input=[...document.querySelectorAll('#new-source-heading + form input[type="checkbox"]')][0];input.click();})()`);
+    assert.equal(await cdp.eval(`[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Lưu phạm vi').disabled`),true,'Unscoped source cannot be saved');
+    await cdp.eval(`(()=>{document.querySelector('#new-source-heading + form input[type="checkbox"]').click();[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Lưu phạm vi').click();})()`);
+    await cdp.waitFor('Boolean(document.querySelector("[role=status]")) && document.body.innerText.includes("Đã cập nhật phạm vi")','source scope saved');
+    await cdp.eval(`(()=>{const row=[...document.querySelectorAll('.admin-row')].find(r=>r.innerText.includes('Trường Đại học Sài Gòn'));[...row.querySelectorAll('button')].find(b=>b.textContent.trim()==='Xem lịch sử').click();})()`);
+    await cdp.waitFor('document.body.innerText.includes("Checkpoint") && /nhận\\s+12, thêm\\s+12/.test(document.body.innerText)','source run counts');
+
     // Inspect feedback tab & confirm XSS string rendered strictly as plain text
     await cdp.eval(`(() => {
       const tab = [...document.querySelectorAll('[role="tab"]')].find(t => t.textContent.includes('Góp ý người dùng'));
@@ -390,6 +404,24 @@ async function run() {
       'document.body.innerText.includes("Đã chuyển góp ý")',
       'feedback marked READ',
     );
+
+    // DRL classification runs automatically via backend pipeline (Nhãn ĐRL manual tab removed per D-29).
+    const clickText = async (text) => cdp.eval(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===${JSON.stringify(text)});if(!b||b.disabled)throw new Error('Missing enabled button');b.click();})()`);
+    const hasManualDrlTab = await cdp.eval(`[...document.querySelectorAll('[role="tab"]')].some(b=>b.textContent.trim()==='Nhãn ĐRL')`);
+    assert.equal(hasManualDrlTab, false, 'Manual Nhãn ĐRL tab should be removed from /admin (D-29)');
+    const processed = await cdp.eval(`(async()=>{const c=await (await fetch('/api/admin/auth/csrf')).json();const r=await fetch('/api/admin/drl/process',{method:'POST',credentials:'same-origin',headers:{[c.headerName]:c.token}});if(!r.ok)throw new Error('DRL process failed: '+r.status);return r.json();})()`);
+    assert.ok(processed.processed >= 1, 'DRL automatic classifier should process pending announcements');
+    const drlBefore=await cdp.eval(`(async()=>{const r=await fetch('/api/v1/announcements?drlOnly=true');if(!r.ok)throw new Error('DRL feed failed');return r.json();})()`);
+    assert.equal(drlBefore.items.length,1);assert.equal(drlBefore.items[0].hasDrl,true);
+    await cdp.navigate(`${FRONTEND_BASE}/`);
+    await cdp.waitFor('document.querySelectorAll("[data-testid=announcement-card]").length>1','all posts before DRL filter');
+    await clickText('Có thông tin cộng ĐRL');
+    await cdp.waitFor(`document.querySelectorAll('[data-testid=announcement-card]').length===1 && !document.body.innerText.includes('Đang tải…')`,'server-side DRL public filter');
+    assert.equal(await cdp.eval(`document.querySelector('[data-testid=announcement-card]').innerText.includes('Có thông tin cộng ĐRL')`),true);
+    await clickText('Tất cả bài');
+    await cdp.waitFor('document.querySelectorAll("[data-testid=announcement-card]").length>1','clear DRL filter');
+    await cdp.navigate(`${FRONTEND_BASE}/admin`);
+    await cdp.waitFor(`document.body.innerText.includes('Đang đăng nhập với tài khoản')`,'admin before logout');
 
     // Logout & verify session cleared
     await cdp.eval(`(() => {
@@ -429,6 +461,7 @@ async function run() {
         multi_faculty_and_common_only_persisted: true,
         feedback_xss_safe_and_admin_read: true,
         admin_auth_csrf_faculty_logout: true,
+        drl_classify_review_filter_and_reset: true,
         mobile_horizontal_overflow: mobileMetrics.scrollWidth > mobileMetrics.innerWidth,
         uncaught_js_exceptions: cdp.exceptions.length,
       }),

@@ -134,8 +134,12 @@
       "id": "telegram-outbox",
       "introduced_in": "M07",
       "location": "backend/src/test",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "test/M07/run.py"
+      ],
       "mode": "ci"
     },
     {

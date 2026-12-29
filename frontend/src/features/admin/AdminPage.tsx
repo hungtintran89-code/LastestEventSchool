@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { TelegramAdminPanel } from './TelegramAdminPanel';
 import {
   adminLogin,
   adminLogout,
   createAdminSource,
+  deleteAdminFaculty,
   deleteAdminFeedback,
+  deleteAdminSource,
   fetchAdminFaculties,
   fetchAdminFeedback,
   fetchAdminSession,
@@ -15,9 +18,16 @@ import {
   toggleAdminSourceEnabled,
   triggerAdminSync,
   updateAdminFeedbackStatus,
+  updateAdminSource,
   validateAdminSource,
 } from '../../lib/api/adminApi';
 import { ApiError } from '../../lib/api/client';
+import {
+  adminErrorMessage,
+  hasSourceAudience,
+  sourceNextStep,
+  syncResultMessage,
+} from '../../lib/adminWorkflow';
 import type {
   AdminFeedbackItem,
   AdminPreviewResult,
@@ -37,24 +47,7 @@ import {
   safeExternalHttpsUrl,
 } from '../../lib/format';
 
-type AdminTab = 'sources' | 'faculties' | 'feedback';
-
-function friendlyAdminError(err: unknown): string {
-  if (err instanceof ApiError) {
-    if (err.status === 401)
-      return 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.';
-    if (err.status === 403)
-      return 'Yêu cầu bị từ chối (CSRF hoặc không đủ quyền).';
-    if (err.status === 409) return `Xung đột trạng thái: ${err.message}`;
-    if (err.status === 422) return `Nguồn không hợp lệ: ${err.message}`;
-    if (err.status === 429)
-      return 'Quá nhiều yêu cầu liên tiếp. Vui lòng thử lại sau.';
-    if (err.status === 503)
-      return 'Dịch vụ quản trị hoặc cơ sở dữ liệu tạm thời chưa sẵn sàng.';
-    return err.message;
-  }
-  return 'Không thể kết nối máy chủ quản trị.';
-}
+type AdminTab = 'sources' | 'faculties' | 'feedback' | 'telegram';
 
 export function AdminPage() {
   const [session, setSession] = useState<AdminSession | null>(null);
@@ -81,7 +74,10 @@ export function AdminPage() {
   const [facultyKey, setFacultyKey] = useState('');
   const [facultyName, setFacultyName] = useState('');
 
-  // Source create / preview form state
+  // Source create / edit / preview form state
+  const [editingSource, setEditingSource] = useState<AdminSourceConfig | null>(
+    null,
+  );
   const [sourceName, setSourceName] = useState('');
   const [sourceKind, setSourceKind] = useState<SourceKind>('FACEBOOK_PAGE');
   const [sourceUrl, setSourceUrl] = useState('');
@@ -93,6 +89,12 @@ export function AdminPage() {
   const [inspectedSourceId, setInspectedSourceId] = useState<string | null>(
     null,
   );
+  const [confirmDeleteSourceId, setConfirmDeleteSourceId] = useState<
+    string | null
+  >(null);
+  const [confirmDeleteFacultyId, setConfirmDeleteFacultyId] = useState<
+    string | null
+  >(null);
   const [runs, setRuns] = useState<AdminRunItem[]>([]);
   const [checkpoint, setCheckpoint] = useState<Record<string, unknown> | null>(
     null,
@@ -121,7 +123,7 @@ export function AdminPage() {
         setFeedback(fbList);
       } catch (err) {
         if (!handleUnauthorized(err)) {
-          setNotice({ kind: 'error', text: friendlyAdminError(err) });
+          setNotice({ kind: 'error', text: adminErrorMessage(err) });
         }
       }
     },
@@ -165,7 +167,7 @@ export function AdminPage() {
       if (err instanceof ApiError && err.status === 401) {
         setAuthError('Sai tài khoản hoặc mật khẩu quản trị.');
       } else {
-        setAuthError(friendlyAdminError(err));
+        setAuthError(adminErrorMessage(err));
       }
     } finally {
       setAuthBusy(false);
@@ -209,7 +211,7 @@ export function AdminPage() {
       await loadWorkspace();
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -237,30 +239,73 @@ export function AdminPage() {
       });
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
     }
   };
 
+  const resetSourceForm = () => {
+    setEditingSource(null);
+    setSourceName('');
+    setSourceKind('FACEBOOK_PAGE');
+    setSourceUrl('');
+    setUniversityWide(true);
+    setSourceFacultyIds([]);
+    setPreview(null);
+  };
+
+  const handleEditSource = (src: AdminSourceConfig) => {
+    setEditingSource(src);
+    setSourceName(src.name);
+    setSourceKind(src.kind);
+    setSourceUrl(src.url);
+    setUniversityWide(src.universityWide);
+    setSourceFacultyIds(src.facultyIds);
+    setPreview(null);
+    setNotice(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleCreateSource = async (event: React.FormEvent) => {
     event.preventDefault();
-    setBusyKey('create-source');
+    setBusyKey(editingSource ? 'update-source' : 'create-source');
     setNotice(null);
     try {
-      const created = await createAdminSource(buildSourceInput());
-      setNotice({
-        kind: 'success',
-        text: `Đã tạo nguồn "${created.name}" (mặc định tắt — cần kiểm chứng rồi mới bật).`,
-      });
-      setSourceName('');
-      setSourceUrl('');
-      setPreview(null);
+      if (editingSource) {
+        const updated = await updateAdminSource(
+          editingSource.id,
+          buildSourceInput(),
+          editingSource.version,
+        );
+        setNotice({
+          kind: 'success',
+          text: `Đã cập nhật phạm vi nguồn "${updated.name}" (v${updated.version}).`,
+        });
+      } else {
+        const created = await createAdminSource(buildSourceInput());
+        if (sources.some((source) => source.id === created.id)) {
+          setEditingSource(created);
+          setSourceKind(created.kind);
+          setSourceUrl(created.url);
+          setNotice({
+            kind: 'error',
+            text: 'Nguồn này đã có trong danh sách. Đã mở chỉnh sửa; kiểm tra lựa chọn và bấm “Lưu phạm vi” để áp dụng.',
+          });
+          await loadWorkspace();
+          return;
+        }
+        setNotice({
+          kind: 'success',
+          text: `Đã tạo và kiểm chứng nguồn "${created.name}". Nguồn đang tắt; anh có thể bật rồi đồng bộ.`,
+        });
+      }
+      resetSourceForm();
       await loadWorkspace();
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -279,7 +324,7 @@ export function AdminPage() {
       await loadWorkspace();
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -298,13 +343,13 @@ export function AdminPage() {
       setNotice({
         kind: 'success',
         text: updated.enabled
-          ? `Đã bật tự động đồng bộ nguồn "${updated.name}".`
+          ? `Đã bật nguồn "${updated.name}". Có thể bấm Đồng bộ ngay.`
           : `Đã tắt nguồn "${updated.name}".`,
       });
       await loadWorkspace();
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -319,9 +364,10 @@ export function AdminPage() {
       const report = await triggerAdminSync(src.id);
       setLastSync(report);
       setNotice({
-        kind: 'success',
-        text: `Đồng bộ "${src.name}": ${report.status} (nhận ${report.received}, thêm mới ${report.inserted}, cập nhật ${report.revised}).`,
+        kind: report.status === 'SUCCESS' ? 'success' : 'error',
+        text: syncResultMessage(report),
       });
+      await loadWorkspace();
       if (inspectedSourceId === src.id) {
         const [r, cp] = await Promise.all([
           fetchAdminSourceRuns(src.id),
@@ -332,7 +378,7 @@ export function AdminPage() {
       }
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -356,7 +402,60 @@ export function AdminPage() {
       setCheckpoint(cp);
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
+      }
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  const handleDeleteSource = async (src: AdminSourceConfig) => {
+    setBusyKey(`delete-${src.id}`);
+    setNotice(null);
+    try {
+      await deleteAdminSource(src.id, src.version);
+      setConfirmDeleteSourceId(null);
+      if (inspectedSourceId === src.id) {
+        setInspectedSourceId(null);
+        setRuns([]);
+        setCheckpoint(null);
+      }
+      if (editingSource?.id === src.id) {
+        resetSourceForm();
+      }
+      setNotice({
+        kind: 'success',
+        text: `Đã xóa nguồn "${src.name}" cùng các bài viết và lịch sử đồng bộ liên quan.`,
+      });
+      await loadWorkspace();
+    } catch (err) {
+      if (!handleUnauthorized(err)) {
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
+      }
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  const handleDeleteFaculty = async (fac: FacultyItem) => {
+    setBusyKey(`del-fac-${fac.id}`);
+    setNotice(null);
+    try {
+      await deleteAdminFaculty(fac.id);
+      setConfirmDeleteFacultyId(null);
+      if (editingFacultyId === fac.id) {
+        setEditingFacultyId(null);
+        setFacultyKey('');
+        setFacultyName('');
+      }
+      setNotice({
+        kind: 'success',
+        text: `Đã xóa khoa "${fac.name}" (${fac.key}).`,
+      });
+      await loadWorkspace();
+    } catch (err) {
+      if (!handleUnauthorized(err)) {
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -378,7 +477,7 @@ export function AdminPage() {
       await loadWorkspace();
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -394,7 +493,7 @@ export function AdminPage() {
       await loadWorkspace();
     } catch (err) {
       if (!handleUnauthorized(err)) {
-        setNotice({ kind: 'error', text: friendlyAdminError(err) });
+        setNotice({ kind: 'error', text: adminErrorMessage(err) });
       }
     } finally {
       setBusyKey(null);
@@ -556,6 +655,15 @@ export function AdminPage() {
             Góp ý người dùng ({feedback.length}
             {newFeedbackCount > 0 ? ` · ${newFeedbackCount} mới` : ''})
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'telegram'}
+            className={`admin-tab${tab === 'telegram' ? ' admin-tab--active' : ''}`}
+            onClick={() => setTab('telegram')}
+          >
+            Thông báo &amp; AI
+          </button>
         </nav>
 
         {notice && (
@@ -586,7 +694,9 @@ export function AdminPage() {
                 className="modal-title"
                 style={{ marginBottom: 12 }}
               >
-                Thêm hoặc xem trước nguồn tin
+                {editingSource
+                  ? 'Cập nhật tên / phạm vi nguồn tin'
+                  : 'Thêm hoặc xem trước nguồn tin'}
               </h2>
               <form className="form-stack" onSubmit={handleCreateSource}>
                 <div className="admin-form-grid">
@@ -606,6 +716,7 @@ export function AdminPage() {
                     <select
                       id="src-kind"
                       value={sourceKind}
+                      disabled={editingSource !== null}
                       onChange={(e) =>
                         setSourceKind(e.target.value as SourceKind)
                       }
@@ -626,6 +737,7 @@ export function AdminPage() {
                     id="src-url"
                     type="url"
                     required
+                    disabled={editingSource !== null}
                     placeholder="https://www.facebook.com/..."
                     value={sourceUrl}
                     onChange={(e) => setSourceUrl(e.target.value)}
@@ -648,7 +760,14 @@ export function AdminPage() {
                     <label>Gắn với các khoa</label>
                     {faculties.length === 0 ? (
                       <p className="picker-empty">
-                        Hãy tạo ít nhất một khoa ở tab Danh mục khoa trước.
+                        Hãy tạo ít nhất một khoa ở tab Danh mục khoa trước.{' '}
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => setTab('faculties')}
+                        >
+                          Tạo khoa
+                        </button>
                       </p>
                     ) : (
                       <div
@@ -670,29 +789,47 @@ export function AdminPage() {
                 )}
 
                 <div className="admin-actions">
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    disabled={
-                      busyKey !== null ||
-                      !sourceUrl.trim() ||
-                      !sourceName.trim()
-                    }
-                    onClick={() => void handlePreviewSource()}
-                  >
-                    {busyKey === 'preview-source'
-                      ? 'Đang xem trước…'
-                      : 'Xem trước nguồn'}
-                  </button>
+                  {!editingSource && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={
+                        busyKey !== null ||
+                        !sourceUrl.trim() ||
+                        !sourceName.trim()
+                      }
+                      onClick={() => void handlePreviewSource()}
+                    >
+                      {busyKey === 'preview-source'
+                        ? 'Đang xem trước…'
+                        : 'Xem trước nguồn'}
+                    </button>
+                  )}
                   <button
                     type="submit"
                     className="btn btn-primary btn-sm"
-                    disabled={busyKey !== null}
+                    disabled={
+                      busyKey !== null ||
+                      (!universityWide && sourceFacultyIds.length === 0)
+                    }
                   >
-                    {busyKey === 'create-source'
-                      ? 'Đang lưu…'
-                      : 'Lưu nguồn mới'}
+                    {editingSource
+                      ? busyKey === 'update-source'
+                        ? 'Đang cập nhật…'
+                        : 'Lưu phạm vi'
+                      : busyKey === 'create-source'
+                        ? 'Đang lưu…'
+                        : 'Lưu nguồn mới'}
                   </button>
+                  {editingSource && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={resetSourceForm}
+                    >
+                      Hủy sửa
+                    </button>
+                  )}
                 </div>
               </form>
 
@@ -805,48 +942,123 @@ export function AdminPage() {
                               </a>
                             </>
                           ) : null}
+                          {' · '}
+                          <button
+                            type="button"
+                            className="btn-ghost"
+                            style={{
+                              padding: 0,
+                              fontSize: 12,
+                              textDecoration: 'underline',
+                            }}
+                            disabled={busyKey !== null}
+                            onClick={() => void handleInspectSource(src)}
+                          >
+                            {inspectedSourceId === src.id
+                              ? 'Ẩn lịch sử'
+                              : 'Xem lịch sử'}
+                          </button>
+                        </p>
+                        <p className="picker-empty" style={{ margin: '6px 0' }}>
+                          {sourceNextStep(src)}
                         </p>
                       </div>
                       <div className="admin-actions">
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          disabled={busyKey !== null}
-                          onClick={() => void handleValidateSource(src)}
-                        >
-                          {busyKey === `validate-${src.id}`
-                            ? 'Đang kiểm…'
-                            : 'Kiểm chứng'}
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          disabled={busyKey !== null}
-                          onClick={() => void handleToggleEnabled(src)}
-                        >
-                          {src.enabled ? 'Tắt nguồn' : 'Bật nguồn'}
-                        </button>
+                        {!src.validatedAt && (
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            disabled={busyKey !== null}
+                            onClick={() => void handleValidateSource(src)}
+                          >
+                            {busyKey === `validate-${src.id}`
+                              ? 'Đang kiểm…'
+                              : 'Kiểm chứng'}
+                          </button>
+                        )}
                         <button
                           type="button"
                           className="btn btn-primary btn-sm"
-                          disabled={busyKey !== null}
+                          disabled={
+                            busyKey !== null ||
+                            !src.enabled ||
+                            !src.validatedAt ||
+                            !hasSourceAudience(src)
+                          }
                           onClick={() => void handleTriggerSync(src)}
                         >
                           {busyKey === `sync-${src.id}`
                             ? 'Đang đồng bộ…'
-                            : 'Đồng bộ ngay'}
+                            : 'Đồng bộ'}
                         </button>
                         <button
                           type="button"
                           className="btn btn-secondary btn-sm"
                           disabled={busyKey !== null}
-                          onClick={() => void handleInspectSource(src)}
+                          onClick={() => handleEditSource(src)}
                         >
-                          {inspectedSourceId === src.id
-                            ? 'Ẩn lịch sử'
-                            : 'Lịch sử & Checkpoint'}
+                          Sửa
                         </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          disabled={
+                            busyKey !== null ||
+                            (!src.enabled &&
+                              (!src.validatedAt || !hasSourceAudience(src)))
+                          }
+                          onClick={() => void handleToggleEnabled(src)}
+                        >
+                          {src.enabled ? 'Tạm tắt' : 'Bật nguồn'}
+                        </button>
+                        {confirmDeleteSourceId === src.id ? (
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              disabled={busyKey !== null}
+                              onClick={() => void handleDeleteSource(src)}
+                            >
+                              {busyKey === `delete-${src.id}`
+                                ? 'Đang xóa…'
+                                : 'Xác nhận xóa'}
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              disabled={busyKey !== null}
+                              onClick={() => setConfirmDeleteSourceId(null)}
+                            >
+                              Hủy
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            disabled={busyKey !== null}
+                            onClick={() => setConfirmDeleteSourceId(src.id)}
+                          >
+                            Xóa
+                          </button>
+                        )}
                       </div>
+
+                      {confirmDeleteSourceId === src.id && (
+                        <p
+                          className="picker-empty"
+                          role="alert"
+                          style={{
+                            flexBasis: '100%',
+                            margin: '6px 0 0',
+                            color: 'var(--error)',
+                          }}
+                        >
+                          Xóa nguồn &ldquo;{src.name}&rdquo; sẽ xóa toàn bộ bài
+                          viết, lịch sử đồng bộ và checkpoint của nguồn này.
+                          Không thể hoàn tác.
+                        </p>
+                      )}
 
                       {inspectedSourceId === src.id && (
                         <div
@@ -887,8 +1099,8 @@ export function AdminPage() {
                                   <span>
                                     <strong>{r.status}</strong> ({r.mode}) ·{' '}
                                     {formatShortClock(r.startedAt)} · nhận{' '}
-                                    {r.receivedCount}, thêm {r.insertedCount},
-                                    sửa {r.revisedCount}
+                                    {r.received}, thêm {r.inserted}, sửa{' '}
+                                    {r.revised}
                                     {r.errorCode
                                       ? ` · Lỗi: ${r.errorCode}`
                                       : ''}
@@ -1010,17 +1222,51 @@ export function AdminPage() {
                       <strong>{fac.name}</strong>{' '}
                       <span className="code-chip">{fac.key}</span>
                     </div>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      onClick={() => {
-                        setEditingFacultyId(fac.id);
-                        setFacultyKey(fac.key);
-                        setFacultyName(fac.name);
-                      }}
-                    >
-                      Sửa
-                    </button>
+                    <div className="admin-actions">
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={busyKey !== null}
+                        onClick={() => {
+                          setEditingFacultyId(fac.id);
+                          setFacultyKey(fac.key);
+                          setFacultyName(fac.name);
+                        }}
+                      >
+                        Sửa
+                      </button>
+                      {confirmDeleteFacultyId === fac.id ? (
+                        <>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            disabled={busyKey !== null}
+                            onClick={() => void handleDeleteFaculty(fac)}
+                          >
+                            {busyKey === `del-fac-${fac.id}`
+                              ? 'Đang xóa…'
+                              : 'Xác nhận xóa'}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            disabled={busyKey !== null}
+                            onClick={() => setConfirmDeleteFacultyId(null)}
+                          >
+                            Hủy
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          disabled={busyKey !== null}
+                          onClick={() => setConfirmDeleteFacultyId(fac.id)}
+                        >
+                          Xóa
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))
               )}
@@ -1173,6 +1419,9 @@ export function AdminPage() {
               ))
             )}
           </section>
+        )}
+        {tab === 'telegram' && (
+          <TelegramAdminPanel onUnauthorized={handleUnauthorized} />
         )}
       </div>
     </main>

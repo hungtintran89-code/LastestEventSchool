@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-12-29T10:21:19.474041691Z",
+  "purpose": "Bounded M04 adapter sample; not a completeness or production certificate",
+  "sources": [
+    {
+      "sourceKey": "TuoitrekhoaCongngheThongtinSGU",
+      "kind": "FACEBOOK_PAGE",
+      "url": "https://www.facebook.com/TuoitrekhoaCongngheThongtinSGU",
+      "status": "WARNING",
+      "errorCode": null,
+      "requestCount": 4,
+      "batchCount": 4,
+      "boundary": "MORE",
+      "hasContinuation": true,
+      "warningCodes": [
+        "SOURCE_WARNING"
+      ],
+      "collectedCount": 12,
+      "previewLimit": 10,
+      "previewIds": [
+        "1692780475968831",
+        "1690529142860631",
+        "1689723366274542",
+        "1688384316408447",
+        "1688968423016703",
+        "1688010276445851",
+        "1687389299841282",
+        "1680728663840679",
+        "1667417511838461",
+        "1667326888514190"
+      ],
+      "posts": [
+        {
+          "externalId": "1692780475968831",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1692780475968831",
+          "title": null,
+          "content": "🚀 AWS STUDENT BUILDER GROUP SGU - TUYỂN THÀNH VIÊN 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) trân trọng thông báo chính thức mở đơn tuyển thành viên mới. Đây là cơ hội dành cho những bạn trẻ không chỉ có niềm yêu thích với Cloud và AI, mà còn mang trong mình tư duy của một người kiến tạo (Builder) – dám thử thách, không ngừng học hỏi và khao khát biến ý tưởng thành sản phẩm thực tế. Dù bạn đang tìm kiếm một môi trường để trau dồi chuyên môn, rèn luyện kỹ năng hay đơn giản là tìm những người đồng đội cùng tần số để gắn bó dài lâu, ASBG SGU luôn sẵn sàng chào đón bạn cùng viết nên hành trình rực rỡ phía trước.\n\n📅 THÔNG TIN ĐỢT TUYỂN\n   👤 Đối tượng: Tất cả sinh viên Khoa Công nghệ Thông tin đang theo học tại Trường Đại học Sài Gòn (SGU).\n\n    ⏱️ Thời gian dự kiến: \n         - Mở đơn đăng ký: 25/12/2026 - 04/01/2027 \n         - Chuỗi Training: Dự kiến 4 buổi trong 1 tháng \n\n    📩 Link đơn ứng tuyển: https://forms.gle/cGbyzutgueNEkQq69 \n\n_________________________________ \n📌 CÁC BAN TRONG AWS STUDENT BUILDER GROUP SGU\n   💻 Ban Phát triển Kỹ thuật (Technical Development) \n   🎨 Ban Truyền thông và Đối ngoại (Media & External Relations)\n_________________________________ \n🧭 LỘ TRÌNH TRỞ THÀNH THÀNH VIÊN CHÍNH THỨC\n  1️⃣ Bước 1 – Đăng ký Form (Online): Ứng viên điền đầy đủ thông tin trong form đăng ký, chia sẻ về sự quan tâm của bạn dành cho Cloud, AI, tinh thần học hỏi và định hướng gắn bó lâu dài cùng CLB.\n\n  2️⃣ Bước 2 – Tham gia chuỗi Training (4 buổi/tháng): Chuỗi hoạt động đầu tiên của CLB, giúp bạn trang bị kiến thức nền tảng trước khi bước vào thực chiến.\n\n  3️⃣ Bước 3 – Đánh giá sau Training: Sau chuỗi Training, các bạn sẽ hoàn thành một bài kiểm tra ngắn để tổng kết kiến thức. Kết quả này sẽ giúp CLB phân công công việc và định hướng bạn vào ban phù hợp nhất với thế mạnh của bản thân.\n_________________________________ \n🔥 CƠ HỘI KHI TRỞ THÀNH THÀNH VIÊN\n  - Tham gia các dự án, workshop và sự kiện độc quyền cùng cộng đồng AWS.\n  - Được đào tạo từ cơ bản đến nâng cao về Cloud, AI/ML, DevOps, Generative AI,...\n  - Rèn luyện kỹ năng làm việc nhóm, sáng tạo nội dung, thiết kế, đối ngoại và quản lý dự án.\n🌟 Cùng AWS Student Builder Group SGU khởi đầu hành trình khám phá, học hỏi và bứt phá cùng công nghệ điện toán đám mây! 🚀\n=============================\n🚀 AWS STUDENT BUILDER GROUP SGU - NEW MEMBER RECRUITMENT 🚀\n\n☁️ AWS Student Builder Group SGU (ASBG SGU) is excited to announce the official opening of new member recruitment. This is an opportunity for young talents who are not only passionate about Cloud and AI, but also carry the mindset of a Builder – daring to take on challenges, continuously learning, and eager to turn ideas into real-world products. Whether you are looking for an environment to sharpen your expertise, hone your skills, or simply find like-minded teammates for a long-term journey, ASBG SGU is always ready to welcome you as we write the next brilliant chapter together.\n\n📅 RECRUITMENT INFORMATION\n  👤 Eligibility: All current students of the Faculty of Information Technology at Saigon University (SGU).\n\n  ⏱️ Timeline:\n      - Application Form: Dec 25, 2026 – Jan 04, 2027 \n      - Training Series: 4 sessions over 1 month\n  📩 Application Form Link: https://forms.gle/cGbyzutgueNEkQq69 \n_________________________________ \n📌 DEPARTMENTS IN AWS STUDENT BUILDER GROUP SGU\n  💻 Technical Development \n  🎨 Media & External Relations\n_________________________________ \n🧭 RECRUITMENT JOURNEY\n  1️⃣ Step 1 – Application Form (Online): Fill out the registration form completely, sharing your interest in Cloud & AI, willingness to learn, and commitment to growing with the club.\n\n  2️⃣ Step 2 – Training Series (4 sessions/month): Our very first event series, designed to equip you with foundational knowledge before diving into hands-on projects.\n\n  3️⃣ Step 3 – Post-Training Assessment: After the training series, you will complete a short assessment to wrap up what you have learned. The results will help the club assign tasks and match you with the department that best fits your strengths.\n_________________________________ \n🔥 BENEFITS OF BECOMING A MEMBER\n  - Participate in exclusive projects, workshops, and events with the AWS community.\n  - Receive training from basics to advanced levels in Cloud, AI/ML, DevOps, Generative AI,...\n  - Develop teamwork, content creation, design, external relations, and project management skills.\n🌟 Join AWS Student Builder Group SGU to kickstart your journey of exploration, learning, and growth with cloud technology! 🚀\n_________________________________ \n✨ Connect – Learn – Lead.\n 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: AWS Student Builder Group Saigon University\n 𝐄𝐦𝐚𝐢𝐥: awsstudentbuildergroup.sgu@gmail.com \n 𝐋𝐢𝐧𝐤𝐞𝐝𝐈𝐧: https://www.linkedin.com/company/aws-cloud-club-sgu/ \n 𝐌𝐞𝐞𝐭𝐮𝐩: https://www.meetup.com/aws-cloud-club-at-saigon-university/ \n\n#SGU #AWSStudentBuilderGroupSGU #ASBGSGU",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-25T06:09:27Z",
+          "observedAt": "2026-12-29T10:21:16.489374268Z",
+          "publicationPrecision": "SECOND",
+          "media": []
+        },
+        {
+          "externalId": "1690529142860631",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1690529142860631",
+          "title": null,
+          "content": "🇻🇳 MINIGAME 22/12 - CÔNG BỐ ĐÁP ÁN: TIẾP LỬA TRUYỀN THỐNG 🇻🇳\n\n📣 Trong kỷ nguyên số không ngừng chuyển mình, việc giữ vững bản lĩnh và phát huy tinh thần “Bộ đội Cụ Hồ” của thế hệ cha anh trên không gian mới là trách nhiệm đầy tự hào của tuổi trẻ. Hưởng ứng kỷ niệm 82 năm Ngày thành lập Quân đội nhân dân Việt Nam (22/12/1944 – 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân, Minigame ô chữ đã hoàn thành sứ mệnh tạo ra một sân chơi bổ ích, giúp sinh viên ôn lại những dấu mốc lịch sử hào hùng và củng cố niềm tự hào dân tộc. ❣️\n\n💌 Sau thời gian diễn ra sôi nổi và nhận được sự hưởng ứng nhiệt tình từ các bạn sinh viên, Ban Chấp hành Đoàn - Hội Khoa Công nghệ Thông tin trân trọng công bố đáp án chính thức của Minigame \"Tiếp lửa truyền thống\".\n\n🛎️ Mời các bạn cùng đối chiếu kết quả của 10 câu hỏi hàng ngang và từ khóa hàng dọc bí ẩn thông qua hình ảnh đính kèm bên dưới bài viết này.\n\n💙 Công nghệ giúp chúng ta vươn xa hơn, nhưng chính truyền thống lịch sử và lòng biết ơn mới là nền tảng vững chắc cho mỗi bước tiến. Ngày 22/12 không chỉ là dịp để chúng ta giải đố, mà còn là cơ hội để mỗi sinh viên CNTT nuôi dưỡng tinh thần trách nhiệm, sẵn sàng dùng trí tuệ để bảo vệ và xây dựng Tổ quốc trong thời đại mới.\n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#ITSGU #CNTT #QDNDVN2212 #MINIGAME #TIEPLUATRUYENTHONG #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-23T13:00:15Z",
+          "observedAt": "2026-12-29T10:21:16.489374268Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "IMAGE",
+              "url": "https://www.facebook.com/100057106853723/posts/1690529142860631"
+            }
+          ]
+        },
+        {
+          "externalId": "1689723366274542",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1689723366274542",
+          "title": null,
+          "content": "🕊️ [HƯỞNG ỨNG TUẦN LỄ CAO ĐIỂM “SINH VIÊN THÀNH PHỐ RÈN LUYỆN KHÍ CHẤT, LUYỆN THỂ LỰC” (12/12 - 20/12)] 🕊️\n\n🌟 TÌNH BẠN ĐẸP – HÀNH TRÌNH TRƯỞNG THÀNH CÙNG NHAU\n\n💭Thanh xuân sinh viên không chỉ là những bài giảng, kỳ thi hay những ngày tháng miệt mài theo đuổi ước mơ, mà còn là hành trình gặp gỡ, kết nối và đồng hành cùng những người bạn đáng quý.\n\n🌱Một tình bạn đẹp được xây dựng từ sự chân thành, tôn trọng, sẻ chia và cùng nhau tiến bộ. Đó là khi chúng ta biết lắng nghe, động viên nhau lúc khó khăn, sẵn sàng giúp đỡ trong học tập và cuộc sống, cùng lan tỏa những giá trị tích cực đến cộng đồng.\n\n🌻Với tinh thần xung kích, trách nhiệm và nhiệt huyết của tuổi trẻ, Đoàn – Hội Khoa Công nghệ Thông tin mong muốn lan tỏa thông điệp về tình bạn trong sáng, lành mạnh; góp phần xây dựng môi trường học đường văn minh, đoàn kết và giàu tình yêu thương.\n\n🌹 Hãy để tình bạn thời sinh viên trở thành một phần thanh xuân đáng nhớ, nơi mỗi người không chỉ tìm thấy những người bạn đồng hành mà còn cùng nhau hoàn thiện bản thân và trưởng thành hơn mỗi ngày.\n\n✨Bởi tình bạn đẹp không chỉ là cùng nhau đi qua những ngày vui, mà còn là cùng nhau trở thành phiên bản tốt hơn của chính mình!\n\n__________________________________\n\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n\n📌 𝐄𝐦𝐚𝐢𝐥: hsv.cntt@sgu.edu.vn\n\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n\n#ITSGU #TinhBanDep #TinhBanTrongSang #SinhVienSongDep #TuoiTreSinhVien",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-22T16:56:41Z",
+          "observedAt": "2026-12-29T10:21:18.779841268Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "VIDEO",
+              "url": "https://www.facebook.com/100057106853723/posts/1689723366274542"
+            }
+          ]
+        },
+        {
+          "externalId": "1688384316408447",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1688384316408447",
+          "title": null,
+          "content": "✨ MỖI NGÀY MỘT TIN TỐT – MỖI TUẦN MỘT CÂU CHUYỆN ĐẸP ✨\n\n🚀 DẤU ẤN CNTT SGU TẠI HACKATHON HCM-UTE MỞ RỘNG LẦN IX – 2026 🚀 \n\n🏆Tại Hackathon HCM-UTE mở rộng lần IX – năm 2026 vừa qua, bốn mảnh ghép đến từ Khoa Công nghệ Thông tin – Trường Đại học Sài Gòn đã cùng nhau viết nên một hành trình thật đáng nhớ: tranh luận không ngừng, sửa lỗi liên tục, chạy đua với thời gian và rồi vỡ òa khi được gọi tên ở vị trí cao nhất — Giải Nhất chung cuộc!\n\n💫Đằng sau kết quả ấy là sự đồng hành của bốn bạn sinh viên: \n    🏅Sinh viên Đỗ Duy Quý – Lớp: DCT1231\n    🏅Sinh viên Dương Tùng Thiện – Lớp: DCT1232\n    🏅Sinh viên Nguyễn Hoàng Anh – Lớp: DCT1236\n    🏅Sinh viên Võ Thành Tài – Lớp: DCT1241\n\n🔥Không chỉ là một chiếc cúp hay một giải thưởng, đây còn là minh chứng rõ nét nhất cho tinh thần: “Dám thử thách – Dám sáng tạo – Dám bứt phá” của tuổi trẻ Khoa Công nghệ Thông tin SGU. Cảm ơn các bạn vì đã tạo nên một \"câu chuyện đẹp\" đầy cảm hứng, tiếp lửa cho bao thế hệ sinh viên IT tự tin vươn ra những sân chơi lớn! \n\n--------------------------------------------\n📥 \"Hộp thư tin tốt\" Khoa CNTT vẫn luôn mở!\nBạn có vừa bắt gặp một hành động tử tế, một khoảnh khắc đẹp hay một thành tích đáng tự hào của sinh viên Khoa mình? Đừng giữ riêng, gửi ngay về cho Đoàn - Hội Khoa CNTT tại: https://forms.gle/pcNKFBpuXbMpvPvF7 để chúng mình cùng lan tỏa năng lượng tích cực nhé! \n--------------------------------------------\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#SGUnghidungsongdep #ITSGU #CNTT #HackathonHCMUTE2026 #SGU #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-22T03:00:02Z",
+          "observedAt": "2026-12-29T10:21:16.489374268Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "IMAGE",
+              "url": "https://www.facebook.com/100057106853723/posts/1688384316408447"
+            }
+          ]
+        },
+        {
+          "externalId": "1688968423016703",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1688968423016703",
+          "title": null,
+          "content": "🇻🇳 TỰ HÀO 82 NĂM NGÀY THÀNH LẬP QUÂN ĐỘI NHÂN DÂN VIỆT NAM (22/12/1944 – 22/12/2026) 🇻🇳 \n\n📍 Ngày 22/12 là dấu mốc lịch sử vẻ vang, ghi dấu 82 năm xây dựng, chiến đấu và trưởng thành của Quân đội Nhân dân Việt Nam – lực lượng anh hùng của dân tộc. \n\n🏅 Với tinh thần “Trung thành – Dũng cảm – Kiên cường – Đoàn kết”, các thế hệ cán bộ, chiến sĩ đã không ngại gian khổ, hy sinh, cống hiến hết mình vì độc lập, tự do và chủ quyền thiêng liêng của Tổ quốc. \n\n💐 Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam, Tuổi trẻ Khoa Công nghệ Thông tin SGU xin gửi lời tri ân sâu sắc đến các thế hệ anh hùng, liệt sĩ và những người chiến sĩ đã và đang ngày đêm bảo vệ bình yên cho đất nước. \n\n💌 Là thế hệ trẻ hôm nay, chúng ta nguyện tiếp nối truyền thống vẻ vang của cha anh bằng tinh thần học tập, sáng tạo, đoàn kết và cống hiến, góp phần xây dựng và bảo vệ Tổ quốc Việt Nam ngày càng giàu mạnh. \n\n 🇻🇳 82 năm – Tự hào truyền thống, vững bước tương lai! \n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-22T01:00:00Z",
+          "observedAt": "2026-12-29T10:21:17.735058012Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "IMAGE",
+              "url": "https://www.facebook.com/100057106853723/posts/1688968423016703"
+            }
+          ]
+        },
+        {
+          "externalId": "1688010276445851",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1688010276445851",
+          "title": null,
+          "content": "✨ MỖI NGÀY MỘT TIN TỐT - MỖI TUẦN MỘT CÂU CHUYỆN ĐẸP ✨\n\n🎊 CHÚC MỪNG SINH VIÊN KHOA CÔNG NGHỆ THÔNG TIN ĐẠT GIẢI KHUYẾN KHÍCH TẠI GIẢI THƯỞNG SINH VIÊN NGHIÊN CỨU KHOA HỌC EURÉKA LẦN THỨ 28 - NĂM 2026 🎊\n\n💪 Vừa qua, tại Giải thưởng Sinh viên Nghiên cứu Khoa học Euréka lần thứ 28 năm 2026, nhóm sinh viên đến từ Trường Đại học Sài Gòn đã xuất sắc ghi dấu ấn và mang về Giải Khuyến khích (lĩnh vực Khoa học Giáo dục) với đề tài: “Thiết kế trò chơi điện tử nhằm giúp trẻ mẫu giáo 5–6 tuổi làm quen với các nét chữ viết Tiếng Việt”.\n\n💫 Xin nhiệt liệt chúc mừng 03 gương mặt xuất sắc của Khoa CNTT trong nhóm tác giả: \n    🏅 Sinh viên Ngô Tuấn Hưng – Lớp: DKP1221\n    🏅 Sinh viên Nguyễn Minh Phúc – Lớp: DKP1221\n    🏅 Sinh viên Nguyễn Văn Thường – Lớp: DCT1223\n\n🏆 Thành tích này là quả ngọt của tinh thần đam mê nghiên cứu, sự sáng tạo không ngừng và nỗ lực bền bỉ của các bạn sinh viên. Hy vọng rằng câu chuyện đẹp này sẽ không chỉ là niềm tự hào của riêng nhóm tác giả mà còn tiếp thêm nguồn cảm hứng mạnh mẽ cho các bạn sinh viên Khoa CNTT trên hành trình học tập, nghiên cứu khoa học và ứng dụng công nghệ vào những giá trị thiết thực cho cộng đồng.\n__________________________________\n🎈 Thân mời các bạn sinh viên chia sẻ về cho Đoàn - Hội Khoa những khoảnh khắc tử tế, những thành tích đáng tự hào hay những câu chuyện truyền cảm hứng mà bạn đã chứng kiến hoặc trải nghiệm qua đường link sau:\nhttps://forms.gle/pcNKFBpuXbMpvPvF7 \n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#SGUnghidungsongdep #ITSGU #CNTT #Eureka2026 #SGU #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-21T03:00:19Z",
+          "observedAt": "2026-12-29T10:21:17.735058012Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "IMAGE",
+              "url": "https://www.facebook.com/100057106853723/posts/1688010276445851"
+            }
+          ]
+        },
+        {
+          "externalId": "1687389299841282",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1687389299841282",
+          "title": null,
+          "content": "🔥 [MINIGAME] TIẾP LỬA TRUYỀN THỐNG – KỶ NIỆM 82 NĂM NGÀY THÀNH LẬP QUÂN ĐỘI NHÂN DÂN VIỆT NAM (22/12/1944 – 22/12/2026) 🔥\n  \n📣 Trong kỷ nguyên số không ngừng chuyển mình, nếu thế hệ cha anh đã anh dũng, quả cảm, hi sinh xương máu để giữ vững từng tấc đất, vùng trời, biển đảo thiêng liêng của Tổ quốc, thì hôm nay tuổi trẻ tiếp nối ngọn lửa ấy bằng trí tuệ và công nghệ để bảo vệ những giá trị bền vững trên không gian mới. Tinh thần \"Bộ đội Cụ Hồ\" bất diệt vẫn luôn là điểm tựa, tiếp thêm bản lĩnh cho mỗi sinh viên trên hành trình rèn luyện và cống hiến. ❤️‍🔥\n\n💌 Hòa chung không khí tự hào chào mừng kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026) và 37 năm Ngày hội Quốc phòng toàn dân, BCH Đoàn - Hội Khoa Công nghệ Thông tin trân trọng mang đến Minigame ô chữ, tạo sân chơi bổ ích và ý nghĩa dành cho sinh viên Khoa Công nghệ Thông tin.\n💡 Với 10 câu hỏi xoay quanh những dấu mốc lịch sử hào hùng, bản lĩnh người chiến sĩ và tư duy công nghệ của sinh viên IT, mỗi đáp án sẽ là một mảnh ghép đưa bạn đến gần hơn với từ khóa bí ẩn. Liệu bạn có thể kết nối tất cả những gợi ý để khám phá thông điệp đặc biệt được gửi gắm phía sau?\n__________________________________\n\n📝 THỂ LỆ VÀ CÁCH THỨC THAM GIA:\n- Bước 1: Like và share bài viết này ở chế độ công khai với hashtag #ITSGU #QDNDVN #TiepLuaTruyenThong, đồng thời tag 02 người bạn vào phần bình luận dưới bài viết.\n- Bước 2: Điền thông tin và trả lời 10 câu hỏi ô chữ trong Form: https://forms.gle/jcA5mUqJkigcMnkg7 \n__________________________________\n\n🔔 LƯU Ý:\n- Trả lời đúng ít nhất 8/10 câu hỏi ô chữ và điền đầy đủ thông tin theo yêu cầu để được ghi nhận tham gia.\n- Ghép các chữ cái đặc biệt tại cột dọc theo đúng thứ tự từ trên xuống dưới để tìm ra từ khóa hàng dọc cuối cùng.\n- Thời gian: Từ ngày 20/12/2026 đến 22g00 ngày 22/12/2026.\n\n💬 Ngọn lửa truyền thống từ khu rừng Trần Hưng Đạo năm xưa vẫn luôn rực cháy, soi đường và tiếp thêm động lực cho thế hệ trẻ hôm nay vững bước làm chủ tri thức. Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam 22/12, hãy cùng tham gia Minigame, thử thách khả năng suy luận và giải mã từ khóa đầy ý nghĩa đang ẩn mình sau những ô chữ nhé!\n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: dtn.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_\n#ITSGU #CNTT #QDNDVN #MINIGAME #TIEPLUATRUYENTHONG #KHATVONGTUOITRE",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-20T13:00:10Z",
+          "observedAt": "2026-12-29T10:21:17.735058012Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "IMAGE",
+              "url": "https://www.facebook.com/100057106853723/posts/1687389299841282"
+            }
+          ]
+        },
+        {
+          "externalId": "1680728663840679",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1680728663840679",
+          "title": null,
+          "content": "Nhịp cầu nối Mặt trận và kiều bào ở nước ngoài\n\nCộng đồng người Việt Nam ở nước ngoài ngày càng lớn mạnh, với hơn 6,5 triệu người sinh sống tại hơn 130 quốc gia và vùng lãnh thổ. Bằng những đóng góp thiết thực cho quê hương, kiều bào ta ngày càng khẳng định vai trò, uy tín trong khối đại đoàn kết toàn dân tộc, nâng tầm vị thế đất nước trên trường quốc tế.\n\nTheo các thống kê của Bộ Ngoại giao, mặc dù chịu ảnh hưởng bởi bối cảnh thế giới có nhiều biến động những năm gần đây, nhưng cộng đồng người Việt Nam trên toàn thế giới vẫn không ngừng hội nhập sâu rộng. Nhiều người tham gia chính quyền sở tại các cấp, được vinh danh với nhiều giải thưởng uy tín tầm cỡ quốc tế. Lượng kiều hối năm 2026 ước đạt khoảng 18 tỷ USD. Kiều bào ta có khoảng 350 dự án đầu tư về nước với tổng vốn hơn 1,2 tỷ USD.\n\nĐáng chú ý, người Việt ở nước ngoài rất tích cực và có nhiều sáng kiến duy trì và phát huy văn hóa, tiếng Việt trong cộng đồng, trong thông tin tuyên truyền đối ngoại, phát huy vai trò cầu nối hữu nghị giữa Việt Nam với các nước và tổ chức quốc tế. Thời gian vừa qua, cộng đồng người Việt ở hơn 40 địa bàn tích cực hưởng ứng và chủ trì, phối hợp các cơ quan đại diện ở nước ngoài tổ chức Ngày Đại đoàn kết toàn dân tộc và Ngày Văn hóa Việt Nam, thu hút sự quan tâm, tham dự của chính quyền sở tại, bạn bè quốc tế và để lại ấn tượng rất tốt đẹp.\n\nTriển khai Nghị quyết số 23-NQ/TW, ngày 2/8/2026 của Bộ Chính trị về công tác người Việt Nam ở nước ngoài, từ ngày 8 đến 10/12, diễn ra Hội nghị người Việt Nam ở nước ngoài toàn thế giới lần thứ 5 với chủ đề “Cộng đồng người Việt Nam ở nước ngoài góp phần nâng cao sức mạnh tổng hợp quốc gia”. Sự kiện đón gần 400 đại biểu kiều bào từ gần 50 quốc gia và vùng lãnh thổ; trong đó có nhiều chuyên gia, trí thức, doanh nhân tiêu biểu, đại diện lãnh đạo các hội đoàn người Việt Nam ở nước ngoài, các chức sắc tôn giáo, văn nghệ sĩ...\nChia sẻ về dấu ấn Ngày hội Đại đoàn kết toàn dân tộc tại châu Âu, diễn ra tại thành phố Praha (Cộng hòa Séc) vào tháng 9 vừa qua, ông Trần Anh Tuấn, Ủy viên Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam, Chủ tịch Hội người Việt Nam tại Ba Lan cho biết: Kiều bào ta ở nước ngoài có nhiều tâm huyết, sáng kiến hay, nhưng một số hoạt động vẫn mang tính riêng lẻ, chưa tạo lan tỏa. Thời gian tới, cần phát huy mạnh mẽ vai trò hạt nhân kết nối của các Ủy viên Ủy ban Trung ương Mặt trận Tổ quốc Việt Nam là kiều bào. Mặt trận và các cơ quan đại diện ngoại giao cần tăng cường hỗ trợ kết nối hiệu quả mạng lưới trí thức, chuyên gia, doanh nhân kiều bào với các địa phương trong nước, từ đó lồng ghép vào các chương trình xúc tiến thương mại, đầu tư nhằm tạo giá trị thực chất. Hằng năm, cần có hình thức khen thưởng, tôn vinh với các mô hình, tập thể hội đoàn tiêu biểu; duy trì cơ chế lắng nghe, đối thoại theo chuyên đề, giúp công tác Mặt trận gắn bó sâu sát hơn với đời sống kiều bào.\n\nLà đại biểu trẻ tại hội nghị, Chủ tịch Hội Sinh viên Việt Nam tại Italia Vũ Thị Bích Diệp chia sẻ: Thế hệ trẻ Việt Nam ở nước ngoài không chỉ có vai trò giữ gìn bản sắc, mà còn là nguồn lực quan trọng với tư duy hội nhập quốc tế sâu rộng. Vì vậy, thay vì chỉ thu hút người trẻ về nước, có thể tạo cơ chế để các bạn trẻ đóng góp ngay từ sở tại thông qua nghiên cứu, chuyển giao công nghệ, tư vấn chuyên môn hay kết nối đầu tư. Ngoài ra, cần tăng cường kết nối lưu học sinh, trí thức trẻ Việt Nam tại Italia với các cơ quan, trường đại học, doanh nghiệp trong nước để mở rộng cơ hội việc làm, nghiên cứu, hợp tác chuyên sâu.\n\nTháng 8 vừa qua, Hội Sinh viên Việt Nam tại Italia lần đầu tổ chức thành công Festival Thanh niên Sinh viên Việt Nam toàn châu Âu. Về công tác thường xuyên, Hội chuyển dịch từ mô hình giao lưu, sinh hoạt cộng đồng thuần túy sang xây dựng mạng lưới kết nối trí thức trẻ, nghiên cứu sinh có chuyên môn cao; tích cực hướng về quê hương qua các đợt quyên góp ủng hộ đồng bào chịu ảnh hưởng của thiên tai và phối hợp đối ngoại nhân dân cùng Đại sứ quán Việt Nam tại Italia.\n\nBÀI VÀ ẢNH: LINH PHAN\n\n#NDO #DVMT #ĐTTW #kieubao #nhandan",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-14T09:21:55Z",
+          "observedAt": "2026-12-29T10:21:18.779841268Z",
+          "publicationPrecision": "SECOND",
+          "media": []
+        },
+        {
+          "externalId": "1667417511838461",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1667417511838461",
+          "title": null,
+          "content": "🚌CHUYẾN XE ĐOÀN VIÊN TRƯỜNG ĐẠI HỌC SÀI GÒN HỖ TRỢ SINH VIÊN CÓ HOÀN CẢNH KHÓ KHĂN TRONG DỊP TẾT NGUYÊN ĐÁN ĐÃ QUAY TRỞ LẠI 🚌\n\n🌸Xuân xuân ơi, xuân đã về\nCó nỗi vui nào vui hơn ngày xuân đến\nXuân xuân ơi, xuân đã về…🌸\n🌼 Nhằm hỗ trợ sinh viên gia đình chính sách, con em đồng bào dân tộc thiểu số, có hoàn cảnh khó khăn, nhất là sinh viên có gia đình bị ảnh hưởng bởi thiên tai, lũ lụt, vùng sâu, vùng xa đang học tập tại trường Đại học Sài Gòn được về quê đón Tết Nguyên đán - Xuân Đinh Mùi năm 2027 cùng gia đình. Nhà trường tiếp tục triển khai chương trình “Chuyến xe đoàn viên” lần thứ 16 năm 2027 và chương trình Chuyến xe mùa xuân hỗ trợ đưa sinh viên từ quê về lại trường học tập sau tết \n💕 Chương trình thể hiện sự quan tâm, chăm lo đời sống về vật chất và tinh thần của Đảng ủy – Ban Giám hiệu trường, Đoàn Thanh niên, Hội Sinh viên và của tập thể đội ngũ cán bộ, viên chức đối với sinh viên có hoàn cảnh khó khăn tại trường.\n\n📝CÁCH THỨC ĐĂNG KÝ THAM GIA - 02 BƯỚC BẮT BUỘC\n1️⃣Đăng ký tham gia chương trình theo đường link: https://docs.google.com/forms/d/e/1FAIpQLSfv_SqaKJP2zxioZULXgldr1B8ijoS2f8OMFWpup8iePQUzxg/viewform?usp=dialog\n2️⃣Xem kế hoạch tại đây: https://bit.ly/CXDV2027SGU\n3️⃣Nộp hồ sơ đăng kí tham gia chương trình bao gồm:\n- Phiếu đăng kí (theo mẫu);\n- Bản photo thẻ sinh viên (không cần công chứng)\n- Bản photo CCCD (không cần công chứng)\n- Giấy xác nhận hoặc các tài liệu, hồ sơ minh chứng thuộc diện có hoàn cảnh khó khăn (nếu có).\n\n📌Lưu ý:  \n- Hồ sơ hợp lệ khi sinh viên phải thực hiện đầy đủ 2 bước đăng ký trên, bao gồm đăng ký trực tuyến và nộp hồ sơ giấy tại buổi phỏng vấn.\n- Sinh viên KHÔNG nộp hồ sơ đăng ký tại văn phòng Đoàn – Hội khoa hoặc Văn phòng của Khoa.\nMọi thông tin chi tiết liên hệ BTC thông qua:\nEmail: doantn@sgu.edu.vn\nVăn phòng Đoàn Thanh niên – Hội Sinh viên trường (Phòng C.A005, cơ sở chính trường Đại học Sài Gòn).\n#ĐHSG\n#CXĐV2027\n#SGUnghidungsongdep",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-02T13:23:55Z",
+          "observedAt": "2026-12-29T10:21:18.779841268Z",
+          "publicationPrecision": "SECOND",
+          "media": []
+        },
+        {
+          "externalId": "1667326888514190",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1667326888514190",
+          "title": null,
+          "content": "📣 📣 📣 MỜI SINH VIÊN THAM GIA CỔ VŨ 📣 📣 📣 \n\nVÒNG CHUNG KẾT BẢNG A VÀ TRAO GIẢI\nHỘI THI OLYMPIC CÁC MÔN KHOA HỌC MÁC - LÊNIN, TƯ TƯỞNG HỒ CHÍ MINH \"TẦM NHÌN XUYÊN THẾ KỶ\" LẦN THỨ 13\n⏰ THỜI GIAN: 13 giờ 00 phút, ngày 06/12/2026 (Chủ nhật).�\n📍 ĐỊA ĐIỂM: Hội trường Trần Chí Đáo (Nhà Điều hành Đại học Quốc gia TP.HCM, phường Linh Xuân, TP. Hồ Chí Minh).\n\n✨Link đăng ký tham gia: https://forms.gle/STpz3CNqAuzUJckJ9\n🚀 Hãy cùng cổ vũ cho các thí sinh để tiếp tục ghi dấu ấn trên hành trình chinh phục những thử thách đặc biệt tại VÒNG CHUNG KẾT.",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-12-02T11:39:02Z",
+          "observedAt": "2026-12-29T10:21:19.448071735Z",
+          "publicationPrecision": "SECOND",
+          "media": []
+        },
+        {
+          "externalId": "1661994649047414",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1661994649047414",
+          "title": null,
+          "content": "🏆 [LỄ TUYÊN DƯƠNG SINH VIÊN 5 TỐT VÀ LỄ KẾT NẠP HỘI VIÊN KHOA CÔNG NGHỆ THÔNG TIN] 🕊️\n\n🎖️ Thành quả nào cũng bắt đầu từ những giờ phút miệt mài tích lũy. Đã đến lúc cùng nhìn lại chặng đường bứt phá và vinh danh những chiến binh xuất sắc nhất của Khoa Công nghệ Thông tin chính thức chạm tay vào danh hiệu \"Sinh viên 5 Tốt\" và \"Sinh viên 5 Tốt Tiêu biểu\" cấp Khoa.\n\n🕊️ Không dừng lại ở niềm tự hào vinh danh, buổi lễ còn là cột mốc chào đón những \"mảnh ghép\" mới chính thức gia nhập ngôi nhà chung Hội Sinh viên Việt Nam. Một thế hệ đầy năng lượng sẵn sàng hòa nhịp, kết nối và tạo nên những dấu ấn rực rỡ tiếp theo tại Khoa Công nghệ Thông tin.\n\n__________________________________\n👉🏻 THÔNG TIN BUỔI LỄ:\n⏰ Thời gian: 09g00 ngày 29/11/2026 (Chủ nhật).\n📍 Địa điểm: Phòng C.A102 - Cơ sở Chính trường Đại học Sài Gòn.\n__________________________________\n《 BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN 》\n📌 𝐅𝐚𝐧𝐩𝐚𝐠𝐞: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 𝐄𝐦𝐚𝐢𝐥: hsv.cntt@sgu.edu.vn\n📌 𝐓𝐢𝐤𝐭𝐨𝐤: https://www.tiktok.com/@fit_sgu_",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-11-28T01:00:05Z",
+          "observedAt": "2026-12-29T10:21:19.448071735Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "IMAGE",
+              "url": "https://www.facebook.com/100057106853723/posts/1661994649047414"
+            }
+          ]
+        },
+        {
+          "externalId": "1661689035744642",
+          "originalUrl": "https://www.facebook.com/100057106853723/posts/1661689035744642",
+          "title": null,
+          "content": "🇻🇳 PHÁT TRIỂN VĂN HÓA GIAI ĐOẠN 1: 2025-2030 🇻🇳\n\n✨ Văn hóa là cội nguồn tạo nên bản sắc dân tộc, là kết tinh của lịch sử, truyền thống và những giá trị tốt đẹp được gìn giữ, trao truyền qua bao thế hệ. Từ lòng yêu nước, tinh thần đoàn kết, nghĩa tình đến nếp sống văn minh, ứng xử nhân ái – tất cả đã góp phần làm nên một Việt Nam giàu bản sắc và đầy tự hào. 🌿\n\nĐối với thế hệ trẻ hôm nay, gìn giữ và phát huy văn hóa dân tộc không chỉ nằm ở việc trân trọng những giá trị truyền thống, mà còn được thể hiện qua chính nhận thức, hành động và lối sống mỗi ngày.\n\n💡 Là sinh viên Khoa Công nghệ Thông tin – Trường Đại học Sài Gòn, chúng ta hãy cùng xây dựng hình ảnh thế hệ trẻ năng động, văn minh và trách nhiệm thông qua những hành động thiết thực:\n🔹 Sống đẹp, ứng xử văn minh: Không ngừng rèn luyện đạo đức, lối sống; xây dựng môi trường học đường thân thiện, nói không với bạo lực học đường và các hành vi vi phạm pháp luật.\n🔹 Hiểu luật, sống có trách nhiệm: Chủ động tìm hiểu, nâng cao ý thức chấp hành pháp luật, phòng ngừa tệ nạn xã hội và xây dựng văn hóa giao thông an toàn.\n🔹 Lan tỏa giá trị tích cực: Nuôi dưỡng tinh thần đoàn kết, sẻ chia, nghĩa tình; ứng xử có văn hóa cả trong đời sống thực tế lẫn không gian mạng.\n🔹 Tiếp nối và sáng tạo: Chủ động tìm hiểu, quảng bá những giá trị văn hóa truyền thống, ứng dụng tri thức và công nghệ để đưa hình ảnh Việt Nam đến gần hơn với bạn bè trong nước và quốc tế.\n\n🎋 Văn hóa không phải là điều gì xa vời, mà bắt đầu từ những hành động nhỏ trong học tập, giao tiếp và cuộc sống hằng ngày. Mỗi sinh viên chính là một đại sứ văn hóa, góp phần gìn giữ bản sắc dân tộc và viết tiếp những giá trị tốt đẹp cho tương lai.\n\n❤️ Hãy cùng FIT SGU mang trong mình niềm tự hào dân tộc, lấy văn hóa làm hành trang, tri thức làm nền tảng và sáng tạo làm động lực để tự tin vươn mình trong thời đại số nhé!\n\n🇻🇳 VĂN HÓA VIỆT NAM – HÀNH TRANG CỦA THẾ HỆ TRẺ!\n————————————————————————\n《BAN CHẤP HÀNH ĐOÀN - HỘI KHOA CÔNG NGHỆ THÔNG TIN》\n📌 Fanpage: Tuổi trẻ Khoa Công nghệ Thông tin SGU\n📌 Email: dtn.cntt@sgu.edu.vn\n📌 TikTok: https://www.tiktok.com/@fit_sgu_\n#VanHoaVietNam #HanhTrangTheHeTre #TuHaoBanSacViet #FITSGU #SinhVienSGU\n#Phattrienvanhoagiaidoan1",
+          "contentState": "PRESENT",
+          "publishedAt": "2026-11-27T08:03:00Z",
+          "observedAt": "2026-12-29T10:21:19.448071735Z",
+          "publicationPrecision": "SECOND",
+          "media": [
+            {
+              "kind": "IMAGE",
+              "url": "https://www.facebook.com/100057106853723/posts/1661689035744642"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

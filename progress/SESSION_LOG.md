@@ -128,3 +128,93 @@
   1. `Application checks` lỗi `Failed to create Vitest API token at /.local/share/vitest/.vitest-secret-token` do container `--read-only` chạy dưới UID `1001` trên Linux mặc định `HOME=/` và `frontend/node_modules` mount `:ro`. đã sửa `ops/local/foundation.py` bổ sung `HOME=/tmp`, `XDG_DATA_HOME=/tmp/.local/share`, `XDG_CACHE_HOME=/tmp/.cache` (và `HOME=/tmp/home` cho Java; `HOME=/home/pwuser`, `XDG_*=/tmp/...` cho Chromium E2E `tests/e2e/m06_e2e.py`), quét lại Defender `ops/local/foundation.py` (0 threats) và cập nhật hash tại `research/m04/security_review.json`.
   2. `Project checks` lỗi `validate_docs.py` do `progress/tasks/M03-T03.md`, `test/M03/TEST_CASES.md`, `test/M05/TEST_CASES.md` chứa markdown link tới các file tạm `.gitignore` trong `tests/reports/`. đã chuyển các tham chiếu report tạm sang inline code (giữ link tới file bằng chứng tracked `progress/evidence/*.json`) và gia cố `research/documentation/validate_docs.py` chặn mọi markdown link trỏ vào đường dẫn tạm/gitignored ngay từ máy local.
 - chuyển `.github/workflows/application-checks.yml` sang mô hình **Gate Job duy nhất**: chạy song song `project-guards`, `frontend`, `backend` → `e2e` (dùng `actions/upload-artifact@v7.0.2` & `actions/download-artifact@v8.0.2` ghim SHA 40 ký tự) → job chốt duy nhất **`application-checks`** (`if: always()`, kiểm tra `needs.<job>.result == success` qua `env:`). mở rộng `tests/ci/check_application.py` và `tests/ci/test_application_policy.py` (31/31 test) tự động bắt lỗi nếu thêm job mới mà quên nối vào gate job `application-checks`.
+
+## 29/12/2026 — M06-T06: sửa admin và stack local theo báo lỗi thực tế
+
+- sửa vòng lỗi preview/validate yêu cầu phạm vi quá sớm, giữ guard bắt buộc phạm vi khi lưu/bật; FE hướng dẫn prerequisite, chặn click sai thứ tự, thông báo lỗi tiếng Việt theo code, sửa số đếm history và trạng thái PARTIAL/FAILED; thêm lại nguồn có sẵn mở sửa thay vì giả báo tạo mới.
+- 145 JUnit, 33 Vitest/build, 31 CI guards và Chromium E2E mở rộng đều qua; source + exact JAR qua Defender 0 threats, 90 runtime dependencies OSV 0 findings. build cách ly rồi thay JAR dev sau scan; giữ DB/password và health UP.
+- sửa riêng dữ liệu local đã xác nhận: khoa CNTT, Page SGU toàn trường/Page CNTT thuộc khoa, không thay cờ enable/validate. giữ 48 bài; lệnh cấu hình idempotent có audit. Chromium vào web dev thật kiểm phân trang 48 không trùng, bộ lọc 24 tin chung, refresh và mở/đóng góp ý; 0 lỗi JS.
+- live trial độc lập với DB tạm: hai Page 12/0 và CTSV 15/0 mới ở hai lượt; mọi run SUCCESS/0 outbox, cảnh báo nguồn vẫn giữ. không tự bật scheduler/Telegram/deploy public.
+- nghiệm thu **tài khoản admin thật** còn chờ nhập password an toàn qua terminal. browser-use/node_repl lỗi kernel; automatic approval review chặn credential trong file/lệnh, file tạm đã xóa. helper `admin_browser_check.py --run-source-check` nhận bằng getpass/STDIN, không lưu password, đã chuẩn bị kịch bản UI hai Page. không gọi test tài khoản tạm là test tài khoản thật.
+- checkpoint `M06-T06` blocked vì secure interactive input; [task](tasks/M06-T06.md), [bằng chứng](evidence/M06-T06-validation.json). thay đổi local, chưa commit/push hoặc chạy CI remote.
+
+### kiểm tra tiếp sau đăng nhập thật, 29/12/2026
+
+- xác minh đúng tài khoản/DB dev: SGU SUCCESS; CNTT PARTIAL/PARSE_ERROR sau batch 3 bài, vẫn giữ dữ liệu. bác bỏ báo đạt sai của worker cũ; không che cảnh báo hoặc reset DB/checkpoint để làm xanh.
+- phát hiện và sửa Vite phục vụ module admin cũ trên Windows Docker: polling chỉ ở dev Compose, recreate riêng frontend; kiểm tra module HTTP thật và invalidation khi file đổi đều qua.
+- checker bắt buộc UI hiện hành và run SUCCESS vừa phát sinh, số đếm/timestamp hợp lệ; không replay command cũ, giữ browser trong RAM sau kịch bản. mã cuối đã qua Defender và Node syntax check. cập nhật hướng dẫn helper để không suy kết quả từ exit code khi phiên vẫn đang mở.
+- CNTT bounded retry bằng exact reviewed collector nhận 12 bài/4 requests, không parse error, còn SOURCE_WARNING; chưa có bằng chứng sửa tận gốc lỗi upstream gián đoạn. web thật sau sửa: 51 bài không trùng và đúng thứ tự, lọc chung 27, các thao tác công khai/mobile qua; 33 FE tests/build và 31 guards qua lại.
+- browser đầu đã tự đóng theo kịch bản cũ. cần mở lại helper bằng nhập bảo mật tại terminal để nghiệm thu phục hồi/admin với UI mới; đã hỏi anh qua async. giữ M06-T06 blocked, chưa tự sang M07/Telegram; không đổi password, không xóa DB, không push/deploy.
+
+### đóng nghiệm thu M06-T06 sau khi anh mở lại helper, 29/12/2026 17:43–17:48
+
+- đúng tài khoản thật/UI mới/DB dev: hai Page SUCCESS, CNTT RECOVERY/SUCCESS, checkpoint hết recovery/failure. đọc bình thường thêm một lượt mỗi Page nhận 6/0 thêm/0 sửa, SUCCESS. vẫn giữ lịch sử PARSE_ERROR cũ và SOURCE_WARNING/WINDOW_ONLY; không kết luận bao phủ toàn Facebook.
+- bổ sung test follow-up chạy trong browser anh đang mở, không lấy cookie/password: sửa phạm vi, khôi phục tắt/bật CNTT, sửa khoa không đổi dữ liệu, preview thật/chặn nguồn trùng, gửi góp ý → READ → ARCHIVED/lọc → NEW → xóa đúng marker của lượt này; admin mobile và logout/401 đều qua, không uncaught JS. mã/driver qua review, Defender không threats và Node syntax check trước khi chạy. đã xem screenshot desktop/mobile.
+- DB cuối 2 nguồn bật/1 khoa/51 bài/0 góp ý/0 outbox, cấu hình gốc giữ nguyên; dừng đúng browser checker sau khi đăng xuất, giữ stack dev. đóng M06-T06 và M06 bằng bằng chứng thật; checkpoint roadmap sang M07-T01 planned, chưa code/gửi Telegram hoặc bật scheduler dev, chưa push/deploy.
+
+## 29/12/2026 — gút gọn CI (~10 cổng), đóng M06-T07 và triển khai M07 (Telegram & outbox bền)
+
+- **gút gọn CI (`.github/workflows/application-checks.yml`, `tests/ci/check_application.py`, `D-27`):** loại bỏ các bước lặp (`wrapper-bootstrap`/`wrapper-check` đã được kiểm tra SHA tĩnh trong `check_application.py`, `foundation_smoke.py` đã được `m06_e2e.py` phủ rộng hơn, gộp cài đặt FE trùng lặp trong `e2e`), giữ 10 cổng trọng yếu không trùng lặp qua 4 job con (`project-guards`, `frontend`, `backend`, `e2e`) đổ về Gate Job duy nhất `application-checks` (31/31 CI guard tests pass).
+- **đóng `M06-T07` (`M06 = done`, 7/7):** hoàn tất kiểm chứng bản cuối sau sửa 3 field read-only trên `AnnouncementEntity`, build JAR cuối (`9ed65dbb084c460d4e96444a44bf6bcac674357497413984e8292ada365caabb`), quét OSV tươi (90 gói / 0 advisory) và Windows Defender (143 tệp, `ExitCode=0`, `found no threats`), cập nhật [M06-T07](tasks/M06-T07.md) và [M06-T07-validation.json](evidence/M06-T07-validation.json).
+- **triển khai M07 (`M07-T01..T03 = done`, `M07-T04 = blocked` chờ secret/đích Telegram thật `B-02`):**
+  - tái sử dụng trọn vẹn bảng V1 `notification_policies` & `notification_outbox` (0 migration mới, 0 dependency Maven/npm mới, giữ kiến trúc 3 lớp).
+  - ghi outbox nguyên tử cùng transaction PostgreSQL trong `SyncService.apply(...)` qua `TelegramOutboxRepository.enqueueIfEligible(...)` — chỉ tạo `NEW_POST` khi bài mới chèn sau bootstrap, có `published_at >= activate_from` và không bị ẩn; import lịch sử và bootstrap hoàn toàn tạo 0 dòng outbox.
+  - triển khai `TelegramBotClient` (`java.net.http.HttpClient`, allowlist `https://api.telegram.org`, che token tuyệt đối), `TelegramMessageFormatter` (4 dòng plain text, nhãn `[+ĐRL]` nếu hợp lệ, `DAY` không bịa `00:00`), `TelegramOutboxService` (`FOR UPDATE SKIP LOCKED` + lease, quá hạn lease và timeout chuyển `UNCERTAIN` không tự gửi trùng, `429` theo `retry_after`, `4xx` sang `DEAD`), `TelegramScheduler` (tắt mặc định) và 7 endpoint `/api/admin/telegram/*` (`TelegramAdminController`, session + CSRF + audit).
+  - thêm helper nạp secret an toàn `ops/local/telegram_credentials.py` → `ops/secrets/telegram.env` (gitignored, nối `required: false` vào `ops/local/dev.compose.yml`) và gắn tab **Telegram** vào `/admin` (`TelegramAdminPanel.tsx`) cùng `TelegramAdminPanel.test.tsx`.
+  - phát hiện & sửa gọn lỗi thiếu `spring.test.context.cache.maxSize=2` làm tràn giới hạn luồng container `--pids-limit 128` khi chạy đồng thời 8 `@SpringBootTest` trong cùng Surefire JVM (giữ nguyên giới hạn an toàn container).
+- **kiểm chứng tổng thể bản cuối:** **178/178 JUnit** (41 crawler + 137 backend, gồm `TelegramBotClientTest` 3/3 và `TelegramOutboxIT` 4/4), **38/38 Vitest** + Prettier/ESLint/tsc/Vite build + `npm audit` 0 lỗ hổng, `check_fixtures.py` (6 public + 3 negative), `read_api_smoke.py` (48 bài idempotent / 0 outbox / DB-down 503), Chromium E2E `m06_e2e.py` (desktop + mobile + DRL + admin), OSV Maven audit 90 gói / 0 advisory, Windows Defender `4.18.26110.10-0` trên 143 tệp `ExitCode=0 / found no threats`, cập nhật `research/m04/security_review.json` và xác nhận `collector_sample.verify_review()` pass.
+- **checkpoint tiếp theo:** `M07-T04` (`blocked` do `B-02`); chưa gửi tin Telegram thật, chưa bật scheduler, chưa commit/push hay deploy.
+
+## 29/12/2026 — D-28: chuyển M07 sang đăng ký thông báo cá nhân (Telegram Chat ID & Email + Toàn bộ / Chỉ +ĐRL) và khôi phục CI GitHub đầy đủ
+
+- làm rõ hiểu nhầm về chiến lược kiểm thử và luồng thông báo:
+  - **CI/CD GitHub (`.github/workflows/application-checks.yml`, `tests/ci/check_application.py`):** khôi phục và mở rộng thành 5 job đầy đủ (`project-guards`, `frontend` gồm `review_npm_lock`/`frontend-audit`/`frontend-check`, `backend` gồm `wrapper-bootstrap`/`wrapper-check`/`java-build`/`audit_maven`/`check_fixtures`/`database_checks`, `integration-smoke` gồm `foundation_smoke`/`read_api_smoke`, `e2e-chromium`) đổ về 1 Gate Job duy nhất `application-checks` (31/31 CI guard tests pass).
+  - **nhịp test local:** chạy nhanh ~10 test trọng tâm lúc đang phát triển; chỉ chạy full suite + E2E + Defender khi anh chốt milestone.
+- **triển khai D-28 (`M07-T05`, `in_progress`):**
+  - thêm Flyway `V6__notification_subscriptions.sql` (3 bảng, `UNIQUE(subscription_id, announcement_id)` chống gửi trùng, index `SKIP LOCKED`), không sửa V1..V5.
+  - xây `SmtpMailClient` thuần Java hỗ trợ STARTTLS/SSL/AUTH PLAIN UTF-8 Base64 (0 dependency Maven mới, chống CRLF injection, che password), mở rộng `TelegramBotClient.sendMessageTo(...)` cho `chat_id` cá nhân.
+  - xây 3 lớp BE (`SubscriptionController`, `NotificationAdminController`, `SubscriptionNotificationService`, `SubscriptionRepository`), hỗ trợ Double Opt-in mã 6 số + link email `?verifySub=...`, hủy 1-click `?unsub=...`, lọc theo Khoa đang chọn + Toàn trường và `Toàn bộ` (`SyncService`) / `Chỉ +ĐRL` (`DrlService` tự động & duyệt tay), tự `UNSUBSCRIBED` khi Telegram trả `403`, che PII trên `/admin`.
+  - thêm helper `ops/local/mail_credentials.py` + cập nhật `ops/local/telegram_credentials.py` & `ops/local/dev.compose.yml` (`ops/secrets/mail.env` `required: false`).
+  - thay thẻ Telegram cũ trên web công khai bằng `NotificationSubscribeCard.tsx` (2 tab **Telegram** | **Email**, thanh chọn **Toàn bộ thông báo** | **Chỉ thông báo +ĐRL**, nhập mã 6 số tại chỗ) và nâng cấp tab **Thông báo (Tele & Mail)** trong `/admin`.
+- **kiểm chứng nhanh:** **10/10 JUnit mục tiêu** trên PostgreSQL 17.12 + Flyway V6 + mock Telegram/SMTP (`SmtpMailClientTest` 2/2, `TelegramBotClientTest` 3/3, `SubscriptionNotificationIT` 3/3, `LayerArchitectureTest` 2/2) và **6/6 Vitest** + Prettier/ESLint/tsc (`NotificationSubscribeCard.test.tsx` 3/3, `TelegramAdminPanel.test.tsx` 3/3). chưa build/replace JAR dev và chưa chạy full suite + Defender (chờ anh duyệt luồng trước khi chốt M07).
+
+## 29/12/2026 — D-29 & D-30: lọc ĐRL tự động 3 lớp (Gemini AI), cải thiện UX đăng ký công khai và cấu hình động nguồn gửi/AI trong `/admin`
+
+- **D-29 (lọc ĐRL 3 lớp tự động):** nâng `DrlClassifier` lên `drl-waterfall-2`, thêm `GeminiDrlAiClient` thuần Java (gọi Gemini chỉ cho vùng xám, giới hạn ngân sách ngày, fail-open, 0 dependency mới), thêm `ops/local/ai_credentials.py` và bỏ tab duyệt tay **Nhãn ĐRL** khỏi `/admin`; kiểm chứng 29/29 JUnit ĐRL và chạy thật trên DB dev (70 bài chỉ tốn 1 lượt AI vùng xám).
+- **UX thẻ đăng ký công khai (`NotificationSubscribeCard.tsx`):** sau khi xác nhận mã 6 số hoặc link email `?verifySub=`, ẩn form nhập lại email/Chat ID và hiển thị thẻ **Đang bật thông báo** với địa chỉ đã che cùng nút *Đổi mục nhận hoặc địa chỉ khác* (chỉ lưu masked state trong `localStorage`, xóa sạch khi `?unsub=`).
+- **D-30 (cấu hình động Telegram Bot / Email SMTP / Gemini AI tại `/admin`):**
+  - thêm Flyway `V7__runtime_integration_settings.sql`, `SecretBox` (AES-256-GCM 12-byte random IV dẫn xuất từ `APP_CURSOR_HMAC_SECRET`), `RuntimeSettingsRepository`, `RuntimeSettingsService`, `IntegrationSettingsController` (`/api/admin/settings` GET + PUT `/telegram`, `/mail`, `/ai`) và `POST /api/admin/notifications/test-telegram`.
+  - nối cấu hình sống vào `TelegramBotClient`, `SmtpMailClient`, `GeminiDrlAiClient`, `SubscriptionNotificationService` và `TelegramScheduler` (áp dụng ngay không cần restart container; secret lưu dạng ciphertext `v1:...` trong DB và không bao giờ trả lại qua API).
+  - xóa bỏ 2 ô kênh Telegram chung cũ trong `TelegramAdminPanel.tsx` (đổi tên tab thành **Thông báo & AI**), thay bằng 3 khung chỉnh sửa trực tiếp **Telegram Bot**, **Email (SMTP)**, **AI lọc ĐRL (Gemini)** kèm nút **Gửi Telegram thử `[TEST]`** và **Phân loại lại bài chờ ngay**.
+- **kiểm chứng nhanh:** **10/10 JUnit mục tiêu** trên PostgreSQL 17.12 + Flyway V7 (`RuntimeSettingsIT` 2/2, `SubscriptionNotificationIT` 3/3, `GeminiDrlAiClientTest` 3/3, `LayerArchitectureTest` 2/2), **43/43 Vitest** + Prettier/ESLint/`tsc`/Vite build (`frontend-check` pass), OSV Maven runtime audit (90 gói / 0 lỗ hổng) và Windows Defender trên bản JAR + mã nguồn mới trước khi khởi động lại `latestevent-dev-backend-1`. full suite + E2E giữ cho lúc chốt M07.
+
+
+## 30/12/2026 — rà dự án và mở M08-T01 theo yêu cầu của anh
+
+- đọc trạng thái/quyết định, tài liệu nền, checkpoint M07, cấu trúc mã, CI và cấu hình local; nhận diện tài liệu cũ so với D-28–D-30. chưa review từng dòng toàn repo.
+- chuyển checkpoint sang M08-T01 (`blocked`, B-01), M08 `in_progress`; giữ nguyên trạng thái M07. cập nhật [đầu vào M08](M08_INPUTS.md), [task](tasks/M08-T01.md) và [evidence](evidence/M08-review.json).
+- chưa có máy/domain/CD/backup được xác nhận. đề xuất có điều kiện Compose + Nginx cùng origin, DB/Redis nội bộ, spool bền; cần giữ riêng khóa giải mã cấu hình khi backup/restore.
+- phiên này không build/test ứng dụng (not built), không đụng runtime, gửi tin thật, mở port, commit/push hay deploy. kết quả kiểm tra kế hoạch/tài liệu được ghi trong evidence; chờ anh trả lời 6 nhóm đầu vào trước khi chốt kiến trúc triển khai.
+
+
+## 30/12/2026 — D-31: xác nhận server-notice, chuyển sang Cloudflare từng bước
+
+- anh chốt server-notice/Cloudflare/giữ DB/admin internet/CD tự động/M07 cùng đợt; sau đó yêu cầu làm từng phần Cloudflare trước rồi VM/Nginx. anh tự chạy sudo.
+- SSH chỉ đọc xác nhận Debian 13.8 x86_64, 2 CPU, RAM 3921 MiB, swap 3168 MiB, ổ trống khoảng 52 GiB; Docker/Nginx/cloudflared chưa có, sudo không tương tác bị yêu cầu mật khẩu. chưa cài hoặc sửa VM.
+- đọc tài liệu Docker Debian, Cloudflare Tunnel và GitHub để chuẩn bị; chưa tạo file triển khai/cài dependency/image runtime mới.
+- trước khi nhận chỉ đạo làm từng bước đã chạy java-check và frontend-check. đã dừng đúng hai container do phiên này tạo và thu exit code 1 do chủ động dừng: crawler 41/41, backend chưa hoàn tất; FE format/lint đạt, test/build chưa hoàn tất. không coi là full gate pass hoặc build hoàn tất, không restart stack dev.
+- [M08_INPUTS](M08_INPUTS.md) lưu chỉ đạo và thông tin còn thiếu; bước tiếp theo chỉ hỏi domain trên Cloudflare. email test chỉ giữ trong hội thoại, chưa gửi tin; chưa tạo Tunnel/DNS, mở port, deploy, commit/push.
+
+
+## 30/12/2026 — D-32: bộ đọc Facebook lai (hết sót bài & hết SOURCE_WARNING), gửi thông báo tức thì, kiểm chứng toàn diện và đóng M07-T05
+
+- **chẩn đoán & khắc phục sót bài Facebook trên toàn bộ Page (`FacebookParser`, `FacebookAdapter`, `variables.json`, `SyncDataRepository`, `SyncService`, `ScanProgress`):**
+  - bổ sung 4 biến GraphQL thiếu (`privacySelectorRenderLocation`, `feedbackSource`, `omitPinnedPost`, `stream_count`) triệt tiêu **100% cảnh báo `SOURCE_WARNING`** trên cả 5 Page chạy thật.
+  - triển khai cơ chế đọc lai kết hợp GraphQL ẩn danh + official `plugins/page.php` (`timelinePosts`) ở batch 0 (không cookie/đăng nhập, fail-open), tự động ghép chéo nguồn theo `published_at` để nâng cấp `plugin-<epoch>` lên `post_id` số không tạo trùng/không gửi thông báo kép và giữ nguyên metadata GraphQL chống sửa nhầm (`0 false revision`), tự mở rộng vòng quét khi phát hiện bài mới lọt dưới bài đã biết, giữ chu kỳ đồng bộ local `PT30M`.
+  - kiểm chứng chạy thật: thu hồi được bài bị sót `1AjyuPid4S` (`30/12 02:45:55 VN`) + 3 bài mới trên `Hỏi dân IT`, bài mới nhất `27/12` trên `Khoa CNTT SGU` và bài `22/12` trên `Khoa TCKT`; ghi rõ giới hạn trung thực của `plugins/page.php` (chỉ trả top 5 bài mới nhất nên `1AUrvshtaq` đã trôi qua top 5 trước khi chạy bộ mới, và trả rỗng với Page dạng số `61556251204049`).
+- **gửi Telegram/Email tức thì & sửa lỗi hạ tầng/UX:**
+  - thêm worker gộp nhịp `triggerAsyncDispatch()` trong `SubscriptionNotificationService`, kích hoạt ngay sau commit DB ở `SyncService` và `DrlService`; sửa lọc ngày dùng `date_trunc('day', activated_at AT TIME ZONE 'UTC')` cho bài Website `DAY` và bài thiếu ngày (`published_at IS NULL`).
+  - gắn `@ConditionalOnWebApplication` cho `TelegramScheduler` (sửa lỗi treo CLI `read_api_smoke.py`), chuyển `PublicReadCache` sang `RedisProtocol.RESP2` (hết cảnh báo log), sửa chọn khoa mặc định CNTT (`cntt`/`sgu-cntt`), phụ đề *Chỉ Toàn trường*, tự chọn tab `Email` khi chỉ bật Email và cập nhật nhãn nút E2E `m06-e2e.mjs`.
+- **kiểm chứng tổng thể bản JAR cuối (`54934e3b34c569a6197939c73776e5681106470ecdda389`):**
+  - **193/193 JUnit** (43 crawler + 150 backend, 7 Flyway migrations, 17 bảng), **44/44 Vitest** + Prettier/ESLint/`tsc`/Vite build + `npm audit` 0 lỗ hổng (251 gói), **31/31 CI guards**, `check_fixtures.py` (6 public + 3 negative), `foundation_smoke.py`, `read_api_smoke.py` (48 bài / 0 outbox / DB-down 503), Playwright Chromium E2E `m06_e2e.py` (desktop + mobile + 0 JS errors), OSV **90 gói / 0 lỗ hổng**, Windows Defender **171 tệp / exit 0 / found no threats**.
+  - **chạy thật trên stack dev:** 3 email thật gửi tức thì qua Gmail SMTP trong **0.08s** / 4.13s / 7.19s; Telegram Bot `@Noti_SGU_bot` qua `getMe` (`ok=true`). đóng `M07-T05` tại [M07-T05-validation.json](evidence/M07-T05-validation.json); giữ nguyên checkpoint `M08`/`B-01` và giữ `M07-T04` chờ anh nhập 1 Chat ID Telegram thật để test DM.
