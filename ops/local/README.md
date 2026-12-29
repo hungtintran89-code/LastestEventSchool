@@ -116,9 +116,29 @@ java -jar backend/target/latesteventschool-backend.jar --spring.profiles.active=
    - `GET http://127.0.0.1:8080/api/v1/sources`
    - `GET http://127.0.0.1:8080/api/v1/public-config`
 
-## GitHub CI
+## GitHub CI (mô hình 1 Gate Job duy nhất)
 
-[Application checks](../../.github/workflows/application-checks.yml) chạy frontend format/lint/test/typecheck/build, Maven reactor/HTTP tests và proxy integration trên push `main`, PR hoặc chạy tay. [Project checks](../../.github/workflows/project-checks.yml) kiểm tra kế hoạch và tài liệu riêng. cả hai dùng runner GitHub-hosted, checkout ghim SHA, quyền đọc, không secret và không auto-merge/deploy.
+[Application checks](../../.github/workflows/application-checks.yml) chạy song song các job con (`project-guards`, `frontend`, `backend`), nối sang `e2e` (proxy integration + Chromium E2E `tests/e2e/m06_e2e.py`) và kết thúc bằng **1 Gate Job duy nhất mang tên `application-checks`** (`if: always()`, kiểm tra chặt `needs.<job>.result == success` cho mọi job con). [Project checks](../../.github/workflows/project-checks.yml) vẫn giữ như workflow nhẹ kiểm tra kế hoạch/tài liệu nhanh.
+
+- **Ruleset trên GitHub chỉ cần khai báo đúng 1 required status check: `application-checks`.**
+- khi bổ sung CI cho các mốc sau (M07/M08…), chỉ cần thêm job con mới vào `application-checks.yml`, thêm tên job đó vào `needs` + vòng kiểm tra của gate job `application-checks` (được `check_application.py` kiểm tự động để không quên) — không cần sửa Ruleset trên GitHub.
+- cả hai workflow đều dùng runner GitHub-hosted `ubuntu-24.04`, toàn bộ action chính chủ GitHub ghim SHA 40 ký tự (`checkout`, `upload-artifact`, `download-artifact`), quyền `contents: read`, `persist-credentials: false`, không secret và không auto-merge/deploy.
+
+## chạy và kiểm chứng M06 (giao diện Stitch, chọn nhiều khoa, góp ý & `/admin` ẩn)
+
+chạy bộ kiểm chứng đầy đủ M06 (contract fixtures, frontend format/lint/test/build, backend + PG17 + Redis và Chromium E2E thực trên `--internal` network):
+
+```powershell
+python -B test/M06/run.py
+```
+
+hoặc chạy riêng E2E trình duyệt Chromium thật (yêu cầu đã build `backend/target/latesteventschool-backend.jar` và `frontend/dist/`):
+
+```powershell
+python -B tests/e2e/m06_e2e.py
+```
+
+báo cáo JSON được xuất tại `tests/reports/m06-e2e.json`. không mở port host, không gọi Facebook hay Telegram thật.
 
 repo anh cung cấp: [LastestEventSchool](https://github.com/hungtintran89-code/LastestEventSchool), private, nhánh `main`. đã nghiệm thu hai workflow trên main và PR #5; URL/commit/run ở [M01-T03](../../progress/tasks/M01-T03.md) và [evidence](../../progress/evidence/M01-github-validation.json). checkpoint sau M01 là M02-T01; không cần scaffold lại.
 # lấy mẫu nguồn M04

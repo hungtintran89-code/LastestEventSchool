@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "LatestEventSchool public read API",
-    "version": "1.2.0",
-    "description": "Public read API v1 implemented in M03 (keyset cursor feed, source status, public config, RFC 9457 Problem errors). Synthetic fixtures do not describe real SGU posts."
+    "version": "1.3.0",
+    "description": "Public read API v1 (keyset cursor feed with single/multi-faculty and common-only filters, source status, faculties, public config, RFC 9457 Problem errors) plus rate-limited POST /api/v1/feedback (D-25). Synthetic fixtures do not describe real SGU posts."
   },
   "paths": {
     "/api/v1/announcements": {
@@ -36,6 +36,23 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "facultyIds",
+            "description": "Comma-separated list of 1 to 20 faculty UUIDs. Includes university-wide sources and sources linked to any selected faculty. Cannot be combined with facultyId or commonOnly=true.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "commonOnly",
+            "description": "When true, returns only university-wide sources (when user unchecks all faculties). Cannot be combined with facultyId or facultyIds.",
+            "schema": {
+              "type": "boolean",
+              "default": false
             }
           },
           {
@@ -159,6 +176,23 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "in": "query",
+            "name": "facultyIds",
+            "description": "Comma-separated list of 1 to 20 faculty UUIDs. Returns common sources and sources linked to any selected faculty.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "commonOnly",
+            "description": "When true, returns only university-wide sources.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           }
         ]
       }
@@ -207,6 +241,64 @@
           },
           "503": {
             "description": "Storage temporarily unavailable; safe problem detail",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feedback": {
+      "post": {
+        "operationId": "submitFeedback",
+        "description": "Submit an upgrade suggestion, new-source request, or bug report to admin (D-25). Rate-limited per IP (3/15m) with honeypot protection.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Feedback accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid feedback input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Feedback rate limit exceeded",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage temporarily unavailable",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -499,6 +591,80 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Faculty"
+        }
+      },
+      "FeedbackSubmission": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "message"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "FEATURE_REQUEST",
+              "NEW_SOURCE",
+              "BUG_REPORT",
+              "OTHER"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1000
+          },
+          "contact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "FeedbackReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "FEATURE_REQUEST",
+              "NEW_SOURCE",
+              "BUG_REPORT",
+              "OTHER"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "READ",
+              "ARCHIVED"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
         }
       }
     }

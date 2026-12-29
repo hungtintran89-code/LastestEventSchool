@@ -1,6 +1,7 @@
 package vn.sgunotice.controller;
 
 import java.util.List;
+import java.util.UUID;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,8 +23,13 @@ public class SourceController {
 
   @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
   public List<SourceView> listSources(
-      @RequestParam(name = "facultyId", required = false) String rawFacultyId) {
-    return sourceStatusService.sources(
-        QueryParameters.optionalUuid(rawFacultyId, "facultyId", "INVALID_FACULTY_ID"));
+      @RequestParam(name = "facultyId", required = false) String rawFacultyId,
+      @RequestParam(name = "facultyIds", required = false) String rawFacultyIds,
+      @RequestParam(name = "commonOnly", required = false) String rawCommonOnly) {
+    boolean commonOnly =
+        QueryParameters.optionalBoolean(rawCommonOnly, "commonOnly", "INVALID_COMMON_ONLY");
+    List<UUID> facultyIds =
+        QueryParameters.resolveFacultySelection(rawFacultyId, rawFacultyIds, commonOnly);
+    return sourceStatusService.sources(facultyIds, commonOnly);
   }
 }

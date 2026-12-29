@@ -122,8 +122,12 @@
       "id": "frontend-api-e2e",
       "introduced_in": "M06",
       "location": "tests/e2e",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "tests/e2e/m06_e2e.py"
+      ],
       "mode": "ci"
     },
     {

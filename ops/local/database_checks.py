@@ -58,7 +58,8 @@ def main():
               "--memory", "96m", "--cpus", "1", "--pids-limit", "64", "--tmpfs", "/data:rw,noexec,nosuid,size=16m,uid=999,gid=999,mode=0700",
               TOOLCHAINS["images"]["redis"], "redis-server", "--save", "", "--appendonly", "no", "--protected-mode", "no", "--maxmemory", "32mb", "--maxmemory-policy", "allkeys-lru"])
         for _ in range(30):
-            if call(["docker", "exec", redis, "redis-cli", "ping"]) == "PONG":
+            ping = subprocess.run(["docker", "exec", redis, "redis-cli", "ping"], capture_output=True, text=True, timeout=10)
+            if ping.returncode == 0 and ping.stdout.strip() == "PONG":
                 break
             time.sleep(0.2)
         else:

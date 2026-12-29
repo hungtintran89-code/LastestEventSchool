@@ -5,6 +5,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.regex.Pattern;
@@ -45,16 +46,29 @@ public class SourceStatusService {
 
   @Transactional(readOnly = true)
   public List<SourceView> listSources() {
-    return listSources(null);
+    return listSources(List.of(), false);
   }
 
   @Transactional(readOnly = true)
   public List<SourceView> listSources(UUID facultyId) {
-    faculties.requireExists(facultyId);
-    List<SourceEntity> sources =
-        facultyId == null
-            ? sourceRepository.findAllByOrderByNameAscIdAsc()
-            : sourceRepository.findForFaculty(facultyId);
+    return listSources(facultyId == null ? List.of() : List.of(facultyId), false);
+  }
+
+  @Transactional(readOnly = true)
+  public List<SourceView> listSources(List<UUID> facultyIds, boolean commonOnly) {
+    List<UUID> normalized =
+        facultyIds == null
+            ? List.of()
+            : facultyIds.stream().filter(Objects::nonNull).distinct().sorted().toList();
+    faculties.requireAllExist(normalized);
+    List<SourceEntity> sources;
+    if (commonOnly) {
+      sources = sourceRepository.findCommonOnly();
+    } else if (!normalized.isEmpty()) {
+      sources = sourceRepository.findForFaculties(normalized);
+    } else {
+      sources = sourceRepository.findAllByOrderByNameAscIdAsc();
+    }
     if (sources.isEmpty()) {
       return List.of();
     }

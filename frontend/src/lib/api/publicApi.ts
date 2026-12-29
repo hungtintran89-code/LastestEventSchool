@@ -1,0 +1,74 @@
+import { requestJson } from './client';
+import type {
+  FacultyItem,
+  FeedPage,
+  FeedbackReceipt,
+  FeedbackSubmission,
+  PublicConfig,
+  SourceItem,
+} from './types';
+
+export interface FeedQuery {
+  limit?: number;
+  cursor?: string | null;
+  facultyIds?: string[];
+  commonOnly?: boolean;
+  sourceId?: string | null;
+}
+
+export function fetchPublicConfig(signal?: AbortSignal): Promise<PublicConfig> {
+  return requestJson<PublicConfig>('/api/v1/public-config', { signal });
+}
+
+export function fetchFaculties(signal?: AbortSignal): Promise<FacultyItem[]> {
+  return requestJson<FacultyItem[]>('/api/v1/faculties', { signal });
+}
+
+export function fetchSources(
+  options: { facultyIds?: string[]; commonOnly?: boolean } = {},
+  signal?: AbortSignal,
+): Promise<SourceItem[]> {
+  const params = new URLSearchParams();
+  if (options.commonOnly) {
+    params.set('commonOnly', 'true');
+  } else if (options.facultyIds && options.facultyIds.length > 0) {
+    params.set('facultyIds', options.facultyIds.join(','));
+  }
+  const qs = params.toString();
+  return requestJson<SourceItem[]>(
+    qs ? `/api/v1/sources?${qs}` : '/api/v1/sources',
+    { signal },
+  );
+}
+
+export function fetchFeed(
+  query: FeedQuery,
+  signal?: AbortSignal,
+): Promise<FeedPage> {
+  const params = new URLSearchParams();
+  if (query.limit) params.set('limit', String(query.limit));
+  if (query.sourceId) params.set('sourceId', query.sourceId);
+  if (query.commonOnly) {
+    params.set('commonOnly', 'true');
+  } else if (query.facultyIds && query.facultyIds.length > 0) {
+    params.set('facultyIds', query.facultyIds.join(','));
+  }
+  if (query.cursor) params.set('cursor', query.cursor);
+  const qs = params.toString();
+  return requestJson<FeedPage>(
+    qs ? `/api/v1/announcements?${qs}` : '/api/v1/announcements',
+    { signal },
+  );
+}
+
+export function submitFeedback(
+  payload: FeedbackSubmission,
+  signal?: AbortSignal,
+): Promise<FeedbackReceipt> {
+  return requestJson<FeedbackReceipt>('/api/v1/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal,
+  });
+}

@@ -8,7 +8,9 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -21,14 +23,16 @@ import tools.jackson.databind.json.JsonMapper;
 import vn.sgunotice.config.AppProperties;
 
 /**
- * Opaque, HMAC-authenticated v1 keyset cursor scoped to snapshotAt and sourceId.
+ * Opaque, HMAC-authenticated v1 keyset cursor scoped to snapshotAt, sourceId, commonOnly, and
+ * sorted facultyIds.
  *
  * <p>Format: {@code base64url(jsonPayload) + "." + base64url(hmacSha256)}.
  */
 @Component
 public class CursorCodec {
   public static final int MAX_CURSOR_LENGTH = 2048;
-  private static final int MAX_PAYLOAD_BYTES = 512;
+  private static final int MAX_PAYLOAD_BYTES = 1024;
+  private static final int MAX_FACULTY_IDS = 20;
   private static final int HMAC_BYTES = 32;
   private static final int VERSION = 1;
   private static final Pattern BASE64URL_TOKEN = Pattern.compile("^[A-Za-z0-9_-]+$");
@@ -51,20 +55,48 @@ public class CursorCodec {
   }
 
   public record FeedCursor(
-      Instant snapshotAt, Instant displayTime, UUID id, UUID sourceId, UUID facultyId) {
+      Instant snapshotAt,
+      Instant displayTime,
+      UUID id,
+      UUID sourceId,
+      List<UUID> facultyIds,
+      boolean commonOnly) {
     public FeedCursor(Instant snapshotAt, Instant displayTime, UUID id, UUID sourceId) {
-      this(snapshotAt, displayTime, id, sourceId, null);
+      this(snapshotAt, displayTime, id, sourceId, List.of(), false);
+    }
+
+    public FeedCursor(
+        Instant snapshotAt, Instant displayTime, UUID id, UUID sourceId, UUID facultyId) {
+      this(
+          snapshotAt,
+          displayTime,
+          id,
+          sourceId,
+          facultyId == null ? List.of() : List.of(facultyId),
+          false);
     }
 
     public FeedCursor {
       Objects.requireNonNull(snapshotAt);
       Objects.requireNonNull(displayTime);
       Objects.requireNonNull(id);
+      facultyIds = normalizeFaculties(facultyIds);
+      if (commonOnly && !facultyIds.isEmpty()) {
+        throw new IllegalArgumentException("commonOnly cannot be combined with facultyIds");
+      }
+    }
+
+    public UUID facultyId() {
+      return facultyIds.size() == 1 ? facultyIds.getFirst() : null;
     }
   }
 
   public String encode(FeedCursor cursor) {
     Objects.requireNonNull(cursor);
+    List<UUID> facs = cursor.facultyIds();
+    String singleFaculty = facs.size() == 1 ? facs.getFirst().toString() : null;
+    List<String> multiFaculties =
+        facs.size() > 1 ? facs.stream().map(UUID::toString).toList() : null;
     CursorPayload payload =
         new CursorPayload(
             VERSION,
@@ -72,7 +104,9 @@ public class CursorCodec {
             cursor.displayTime().toString(),
             cursor.id().toString(),
             cursor.sourceId() == null ? null : cursor.sourceId().toString(),
-            cursor.facultyId() == null ? null : cursor.facultyId().toString());
+            singleFaculty,
+            multiFaculties,
+            cursor.commonOnly() ? Boolean.TRUE : null);
     byte[] jsonBytes = strictMapper.writeValueAsBytes(payload);
     if (jsonBytes.length > MAX_PAYLOAD_BYTES) {
       throw new IllegalStateException("Encoded cursor payload exceeds limit");
@@ -87,10 +121,22 @@ public class CursorCodec {
   }
 
   public FeedCursor decode(String rawCursor, UUID expectedSourceId) {
-    return decode(rawCursor, expectedSourceId, null);
+    return decode(rawCursor, expectedSourceId, List.of(), false);
   }
 
   public FeedCursor decode(String rawCursor, UUID expectedSourceId, UUID expectedFacultyId) {
+    return decode(
+        rawCursor,
+        expectedSourceId,
+        expectedFacultyId == null ? List.of() : List.of(expectedFacultyId),
+        false);
+  }
+
+  public FeedCursor decode(
+      String rawCursor,
+      UUID expectedSourceId,
+      List<UUID> expectedFacultyIds,
+      boolean expectedCommonOnly) {
     if (rawCursor == null || rawCursor.isBlank() || rawCursor.length() > MAX_CURSOR_LENGTH) {
       throw invalidCursor("Cursor is missing, empty, or exceeds maximum length.");
     }
@@ -141,14 +187,46 @@ public class CursorCodec {
     Instant displayTime = parseStrictInstant(parsed.d());
     UUID id = parseStrictUuid(parsed.i());
     UUID sourceId = parsed.f() == null ? null : parseStrictUuid(parsed.f());
-    UUID facultyId = parsed.c() == null ? null : parseStrictUuid(parsed.c());
+    boolean commonOnly = Boolean.TRUE.equals(parsed.co());
 
+    if (parsed.c() != null && parsed.cs() != null) {
+      throw invalidCursor("Cursor faculty scope is ambiguous.");
+    }
+    List<UUID> facultyIds;
+    if (parsed.c() != null) {
+      facultyIds = List.of(parseStrictUuid(parsed.c()));
+    } else if (parsed.cs() != null) {
+      if (parsed.cs().isEmpty() || parsed.cs().size() > MAX_FACULTY_IDS) {
+        throw invalidCursor("Cursor faculty list size is invalid.");
+      }
+      List<UUID> decoded = new ArrayList<>(parsed.cs().size());
+      for (String rawId : parsed.cs()) {
+        decoded.add(parseStrictUuid(rawId));
+      }
+      facultyIds = normalizeFaculties(decoded);
+    } else {
+      facultyIds = List.of();
+    }
+
+    if (commonOnly && !facultyIds.isEmpty()) {
+      throw invalidCursor("Cursor commonOnly conflicts with facultyIds.");
+    }
+
+    List<UUID> expectedNormalized = normalizeFaculties(expectedFacultyIds);
     if (!Objects.equals(sourceId, expectedSourceId)) {
       throw invalidCursor("Cursor does not match the requested sourceId filter.");
     }
-    if (!Objects.equals(facultyId, expectedFacultyId))
-      throw invalidCursor("Cursor does not match the requested facultyId filter.");
-    return new FeedCursor(snapshotAt, displayTime, id, sourceId, facultyId);
+    if (commonOnly != expectedCommonOnly || !Objects.equals(facultyIds, expectedNormalized)) {
+      throw invalidCursor("Cursor does not match the requested faculty filter.");
+    }
+    return new FeedCursor(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly);
+  }
+
+  private static List<UUID> normalizeFaculties(List<UUID> input) {
+    if (input == null || input.isEmpty()) {
+      return List.of();
+    }
+    return input.stream().filter(Objects::nonNull).distinct().sorted().toList();
   }
 
   private static Instant parseStrictInstant(String value) {
@@ -199,5 +277,6 @@ public class CursorCodec {
   }
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  private record CursorPayload(Integer v, String s, String d, String i, String f, String c) {}
+  private record CursorPayload(
+      Integer v, String s, String d, String i, String f, String c, List<String> cs, Boolean co) {}
 }

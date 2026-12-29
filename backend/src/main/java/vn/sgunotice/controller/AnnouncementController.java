@@ -1,6 +1,7 @@
 package vn.sgunotice.controller;
 
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.springframework.context.annotation.Profile;
@@ -33,11 +34,16 @@ public class AnnouncementController {
       @RequestParam(name = "limit", required = false) String rawLimit,
       @RequestParam(name = "sourceId", required = false) String rawSourceId,
       @RequestParam(name = "facultyId", required = false) String rawFacultyId,
+      @RequestParam(name = "facultyIds", required = false) String rawFacultyIds,
+      @RequestParam(name = "commonOnly", required = false) String rawCommonOnly,
       @RequestParam(name = "cursor", required = false) String rawCursor) {
     Integer limit = parseStrictLimit(rawLimit);
     UUID sourceId = QueryParameters.optionalUuid(rawSourceId, "sourceId", "INVALID_SOURCE_ID");
-    UUID facultyId = QueryParameters.optionalUuid(rawFacultyId, "facultyId", "INVALID_FACULTY_ID");
-    return feedReadService.feed(limit, sourceId, facultyId, rawCursor);
+    boolean commonOnly =
+        QueryParameters.optionalBoolean(rawCommonOnly, "commonOnly", "INVALID_COMMON_ONLY");
+    List<UUID> facultyIds =
+        QueryParameters.resolveFacultySelection(rawFacultyId, rawFacultyIds, commonOnly);
+    return feedReadService.feed(limit, sourceId, facultyIds, commonOnly, rawCursor);
   }
 
   private static Integer parseStrictLimit(String rawLimit) {

@@ -191,6 +191,70 @@ class FacultyReadApiIT {
   }
 
   @Test
+  void multiFacultySelectionAndCommonOnlyFilterWorkAndBindCursor() throws Exception {
+    seed();
+    // commonOnly=true returns ONLY university-wide sources (common), excluding onlyA/onlyB/shared.
+    var commonOnlyFeed = get("/api/v1/announcements?commonOnly=true", 200);
+    assertThat(commonOnlyFeed.path("items").size()).isEqualTo(1);
+    assertThat(commonOnlyFeed.path("items").get(0).path("sourceId").asString())
+        .isEqualTo(common.toString());
+    var commonOnlySources = get("/api/v1/sources?commonOnly=true", 200);
+    assertThat(commonOnlySources.size()).isEqualTo(1);
+    assertThat(commonOnlySources.get(0).path("id").asString()).isEqualTo(common.toString());
+
+    // facultyIds=a,b returns common + onlyA + onlyB + shared without duplicates and paginates.
+    List<String> seenIds = new ArrayList<>();
+    String cursor = null;
+    for (int i = 0; i < 4; i++) {
+      var page =
+          get(
+              "/api/v1/announcements?limit=2&facultyIds="
+                  + b
+                  + ","
+                  + a
+                  + (cursor == null
+                      ? ""
+                      : "&cursor=" + URLEncoder.encode(cursor, StandardCharsets.UTF_8)),
+              200);
+      for (var item : page.path("items")) seenIds.add(item.path("id").asString());
+      cursor = page.path("nextCursor").isNull() ? null : page.path("nextCursor").asString();
+      if (cursor == null) break;
+    }
+    assertThat(seenIds).hasSize(4).doesNotHaveDuplicates();
+    assertThat(get("/api/v1/sources?facultyIds=" + a + "," + b, 200).size()).isEqualTo(4);
+
+    // Cursor from facultyIds=a,b must be rejected when replayed against single faculty or
+    // commonOnly.
+    String multiCursor =
+        get("/api/v1/announcements?limit=1&facultyIds=" + a + "," + b, 200)
+            .path("nextCursor")
+            .asString();
+    String enc = "&cursor=" + URLEncoder.encode(multiCursor, StandardCharsets.UTF_8);
+    assertThat(get("/api/v1/announcements?facultyId=" + a + enc, 400).path("code").asString())
+        .isEqualTo("INVALID_CURSOR");
+    assertThat(get("/api/v1/announcements?commonOnly=true" + enc, 400).path("code").asString())
+        .isEqualTo("INVALID_CURSOR");
+    // Same set in reverse order matches canonicalized cursor.
+    get("/api/v1/announcements?facultyIds=" + b + "," + a + enc, 200);
+
+    // Conflicting filter combinations return 400.
+    assertThat(
+            get("/api/v1/announcements?commonOnly=true&facultyId=" + a, 400)
+                .path("code")
+                .asString())
+        .isEqualTo("CONFLICTING_FACULTY_FILTER");
+    assertThat(
+            get("/api/v1/announcements?facultyId=" + a + "&facultyIds=" + b, 400)
+                .path("code")
+                .asString())
+        .isEqualTo("CONFLICTING_FACULTY_FILTER");
+    assertThat(get("/api/v1/announcements?commonOnly=maybe", 400).path("code").asString())
+        .isEqualTo("INVALID_COMMON_ONLY");
+    assertThat(get("/api/v1/announcements?facultyIds=", 400).path("code").asString())
+        .isEqualTo("INVALID_FACULTY_ID");
+  }
+
+  @Test
   void publicRoutesProvideNoFacultyOrSourceWriteCapability() throws Exception {
     for (String route : List.of("/api/v1/faculties", "/api/v1/sources"))
       for (String method : List.of("POST", "PUT", "PATCH", "DELETE"))

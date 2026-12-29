@@ -45,7 +45,10 @@ def validate_workflow(text):
         errors.append("Application PR workflow must explicitly declare contents: read")
 
     uses = re.findall(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", active, re.M)
-    if not uses or any(not re.fullmatch(r"actions/checkout@[a-f0-9]{40}", value) for value in uses):
+    if not uses or any(
+        not re.fullmatch(r"actions/(?:checkout|upload-artifact|download-artifact)@[a-f0-9]{40}", value)
+        for value in uses
+    ):
         errors.append("Review and pin every application workflow action")
 
     # Verify EVERY actions/checkout step explicitly sets persist-credentials: false
@@ -67,9 +70,46 @@ def validate_workflow(text):
 
     run_lines = [line for line in active_lines if re.search(r"^\s*(?:-\s*)?run:\s*", line)]
     run_text = "\n".join(run_lines)
-    for command in ("frontend-install", "frontend-audit", "frontend-check", "wrapper-check", "java-build", "audit_maven.py", "foundation_smoke.py", "check_fixtures.py", "database_checks.py", "read_api_smoke.py"):
+    for command in ("frontend-install", "frontend-audit", "frontend-check", "wrapper-check", "java-build", "audit_maven.py", "foundation_smoke.py", "check_fixtures.py", "database_checks.py", "read_api_smoke.py", "m06_e2e.py"):
         if command not in run_text:
             errors.append("Missing active application gate: " + command)
+
+    # Verify single Gate Job `application-checks` enforces every sibling job under `jobs:`.
+    jobs_idx = next((i for i, l in enumerate(active_lines) if re.fullmatch(r"jobs:\s*", l)), None)
+    if jobs_idx is None:
+        errors.append("Application workflow missing jobs section")
+        return errors
+    job_blocks = {}
+    current_job = None
+    for line in active_lines[jobs_idx + 1:]:
+        if line and not line.startswith(" "):
+            break
+        match = re.match(r"^  ([a-zA-Z0-9_-]+):\s*$", line)
+        if match:
+            current_job = match.group(1)
+            job_blocks[current_job] = []
+        elif current_job is not None:
+            job_blocks[current_job].append(line)
+
+    gate = job_blocks.get("application-checks")
+    if gate is None:
+        errors.append("Application workflow must define gate job 'application-checks'")
+    else:
+        gate_text = "\n".join(gate)
+        if not re.search(r"^\s{4}if:\s*always\(\)\s*$", gate_text, re.M):
+            errors.append("Gate job 'application-checks' must set 'if: always()'")
+        needs_match = re.search(r"^\s{4}needs:\s*\[([^\]]+)\]\s*$", gate_text, re.M)
+        if not needs_match:
+            errors.append("Gate job 'application-checks' must declare needs: [...]")
+        else:
+            needed = {item.strip() for item in needs_match.group(1).split(",") if item.strip()}
+            upstream = set(job_blocks.keys()) - {"application-checks"}
+            missing_from_gate = sorted(upstream - needed)
+            if missing_from_gate:
+                errors.append("Gate job 'application-checks' missing upstream jobs in needs: " + ", ".join(missing_from_gate))
+            for job_id in sorted(upstream):
+                if f"needs.{job_id}.result" not in gate_text:
+                    errors.append(f"Gate job 'application-checks' must check needs.{job_id}.result")
     return errors
 
 

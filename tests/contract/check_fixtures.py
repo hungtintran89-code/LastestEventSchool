@@ -59,6 +59,7 @@ def main():
     for name, schema in (
         ("faculties.json", "Faculties"),
         ("feed-page.json", "FeedPage"),
+        ("feedback-receipt.json", "FeedbackReceipt"),
         ("public-config.json", "PublicConfig"),
         ("problem.json", "Problem"),
         ("sources.json", None),
@@ -79,7 +80,7 @@ def main():
             pass
         else:
             raise ValueError("Contract failed to reject an invalid public payload")
-    print(json.dumps({"checks_passed": True, "public_fixtures": 5, "negative_cases": 3,
+    print(json.dumps({"checks_passed": True, "public_fixtures": 6, "negative_cases": 3,
                       "scope": "Used schema subset + synthetic public fixtures; Java tests separately validate DTO/source serialization"}))
 
 

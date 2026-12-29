@@ -1,6 +1,7 @@
 package vn.sgunotice.repository;
 
 import jakarta.persistence.QueryHint;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,12 +21,17 @@ public interface SourceRepository extends JpaRepository<SourceEntity, UUID> {
   List<SourceEntity> findAllByOrderByNameAscIdAsc();
 
   @Query(
+      value = "SELECT s.* FROM sources s WHERE s.university_wide ORDER BY s.name ASC, s.id ASC",
+      nativeQuery = true)
+  List<SourceEntity> findCommonOnly();
+
+  @Query(
       value =
           """
           SELECT s.* FROM sources s WHERE s.university_wide OR EXISTS
-            (SELECT 1 FROM source_faculties sf WHERE sf.source_id=s.id AND sf.faculty_id=:facultyId)
+            (SELECT 1 FROM source_faculties sf WHERE sf.source_id=s.id AND sf.faculty_id IN (:facultyIds))
           ORDER BY s.name ASC,s.id ASC
           """,
       nativeQuery = true)
-  List<SourceEntity> findForFaculty(@Param("facultyId") UUID facultyId);
+  List<SourceEntity> findForFaculties(@Param("facultyIds") Collection<UUID> facultyIds);
 }
