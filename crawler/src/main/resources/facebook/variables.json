@@ -1,9 +1,13 @@
 {
   "afterTime": null,
   "beforeTime": null,
+  "feedbackSource": 0,
   "feedLocation": "TIMELINE",
+  "omitPinnedPost": false,
+  "privacySelectorRenderLocation": "COMET_STREAM",
   "renderLocation": "timeline",
   "scale": 2,
+  "stream_count": 5,
   "__relay_internal__pv__GHLShouldChangeAdIdFieldNamerelayprovider": true,
   "__relay_internal__pv__GHLShouldChangeSponsoredDataFieldNamerelayprovider": true,
   "__relay_internal__pv__CometFeedStory_enable_reactor_facepilerelayprovider": false,

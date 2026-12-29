@@ -42,7 +42,7 @@ class ArchiveImportIT {
   void cleanTables() {
     jdbc.execute(
         "TRUNCATE TABLE processed_sync_batches, sync_cycle_posts, admin_audit_events, notification_outbox, notification_policies, source_checkpoints, "
-            + "crawl_runs, announcement_revisions, announcements, source_faculties, sources, faculties");
+            + "crawl_runs, announcement_revisions, announcements, source_faculties, sources, faculties CASCADE");
   }
 
   private static String sampleArchive(

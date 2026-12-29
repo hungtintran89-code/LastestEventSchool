@@ -6,6 +6,9 @@ import type {
   FeedbackSubmission,
   PublicConfig,
   SourceItem,
+  SubscriptionConfig,
+  SubscriptionReceipt,
+  SubscriptionRequestPayload,
 } from './types';
 
 export interface FeedQuery {
@@ -14,6 +17,7 @@ export interface FeedQuery {
   facultyIds?: string[];
   commonOnly?: boolean;
   sourceId?: string | null;
+  drlOnly?: boolean;
 }
 
 export function fetchPublicConfig(signal?: AbortSignal): Promise<PublicConfig> {
@@ -48,6 +52,7 @@ export function fetchFeed(
   const params = new URLSearchParams();
   if (query.limit) params.set('limit', String(query.limit));
   if (query.sourceId) params.set('sourceId', query.sourceId);
+  if (query.drlOnly) params.set('drlOnly', 'true');
   if (query.commonOnly) {
     params.set('commonOnly', 'true');
   } else if (query.facultyIds && query.facultyIds.length > 0) {
@@ -69,6 +74,50 @@ export function submitFeedback(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
+    signal,
+  });
+}
+
+export function fetchSubscriptionConfig(
+  signal?: AbortSignal,
+): Promise<SubscriptionConfig> {
+  return requestJson<SubscriptionConfig>('/api/v1/subscriptions/config', {
+    signal,
+  });
+}
+
+export function requestSubscription(
+  payload: SubscriptionRequestPayload,
+  signal?: AbortSignal,
+): Promise<SubscriptionReceipt> {
+  return requestJson<SubscriptionReceipt>('/api/v1/subscriptions/request', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal,
+  });
+}
+
+export function verifySubscription(
+  payload: { subscriptionId?: string; code?: string; token?: string },
+  signal?: AbortSignal,
+): Promise<SubscriptionReceipt> {
+  return requestJson<SubscriptionReceipt>('/api/v1/subscriptions/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal,
+  });
+}
+
+export function unsubscribeNotification(
+  token: string,
+  signal?: AbortSignal,
+): Promise<SubscriptionReceipt> {
+  return requestJson<SubscriptionReceipt>('/api/v1/subscriptions/unsubscribe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
     signal,
   });
 }

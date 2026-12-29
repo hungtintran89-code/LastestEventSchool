@@ -69,7 +69,7 @@ class DatabaseContractIT {
 
   @Test
   void cleanDatabaseMigratesAndSecondMigrationIsNoOp() {
-    assertThat(flyway.info().applied()).hasSize(4);
+    assertThat(flyway.info().applied()).hasSize(7);
     assertThat(flyway.migrate().migrationsExecuted).isZero();
     for (String table :
         List.of(
@@ -85,7 +85,11 @@ class DatabaseContractIT {
             "sync_cycle_posts",
             "processed_sync_batches",
             "admin_audit_events",
-            "user_feedback"))
+            "user_feedback",
+            "notification_subscriptions",
+            "notification_subscription_faculties",
+            "subscriber_notification_deliveries",
+            "runtime_integration_settings"))
       assertThat(jdbc.queryForObject("select to_regclass(?)::text", String.class, table))
           .isEqualTo(table);
     assertThat(
@@ -359,7 +363,7 @@ class DatabaseContractIT {
     assertThatThrownBy(candidate::migrate).isInstanceOf(FlywayException.class);
     assertThat(jdbc.queryForObject("select to_regclass('m02_should_rollback')::text", String.class))
         .isNull();
-    assertThat(flyway.info().applied()).hasSize(4);
+    assertThat(flyway.info().applied()).hasSize(7);
   }
 
   @Test

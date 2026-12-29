@@ -74,6 +74,17 @@ public class FeedReadService {
       List<UUID> facultyIds,
       boolean commonOnly,
       String rawCursor) {
+    return listAnnouncements(requestedLimit, sourceId, facultyIds, commonOnly, false, rawCursor);
+  }
+
+  @Transactional(readOnly = true)
+  public FeedPage listAnnouncements(
+      Integer requestedLimit,
+      UUID sourceId,
+      List<UUID> facultyIds,
+      boolean commonOnly,
+      boolean drlOnly,
+      String rawCursor) {
     int limit = requestedLimit == null ? DEFAULT_LIMIT : requestedLimit;
     if (limit < MIN_LIMIT || limit > MAX_LIMIT) {
       throw new InvalidRequestException(
@@ -99,13 +110,24 @@ public class FeedReadService {
     CursorCodec.FeedCursor cursor =
         rawCursor == null
             ? null
-            : cursorCodec.decode(rawCursor, sourceId, normalizedFaculties, commonOnly);
+            : cursorCodec.decode(rawCursor, sourceId, normalizedFaculties, commonOnly, drlOnly);
     Instant snapshotAt =
         cursor != null ? cursor.snapshotAt() : clock.instant().truncatedTo(ChronoUnit.MICROS);
 
     int fetchSize = limit + 1;
     List<AnnouncementEntity> fetched =
-        queryRows(sourceId, normalizedFaculties, commonOnly, snapshotAt, cursor, fetchSize);
+        drlOnly
+            ? announcementRepository.findDrlPage(
+                sourceId,
+                snapshotAt,
+                commonOnly,
+                !normalizedFaculties.isEmpty(),
+                normalizedFaculties.isEmpty() ? List.of(new UUID(0, 0)) : normalizedFaculties,
+                cursor != null,
+                cursor == null ? snapshotAt : cursor.displayTime(),
+                cursor == null ? new UUID(0, 0) : cursor.id(),
+                fetchSize)
+            : queryRows(sourceId, normalizedFaculties, commonOnly, snapshotAt, cursor, fetchSize);
 
     boolean hasMore = fetched.size() > limit;
     List<AnnouncementEntity> pageRows = hasMore ? fetched.subList(0, limit) : fetched;
@@ -131,7 +153,8 @@ public class FeedReadService {
                   last.getId(),
                   sourceId,
                   normalizedFaculties,
-                  commonOnly));
+                  commonOnly,
+                  drlOnly));
     }
 
     return new FeedPage(items, nextCursor, snapshotAt);
@@ -205,6 +228,8 @@ public class FeedReadService {
         displayTime,
         dateBasis,
         row.getContentState(),
-        row.getPublicationPrecision());
+        row.getPublicationPrecision(),
+        row.getHasDrl(),
+        row.getDrlStatus());
   }
 }

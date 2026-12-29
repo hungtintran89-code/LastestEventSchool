@@ -4,6 +4,8 @@
 
 ## mục tiêu
 
+bổ sung D-26: nút lọc bài có thông tin cộng/ghi nhận ĐRL từ hoạt động, có quyền admin kiểm tra/sửa nhãn. không gắn true cho hướng dẫn chấm/nộp điểm; không kết luận false khi nội dung chưa đủ. [phạm vi và nghiệm thu](13_DRL_FILTER.md).
+
 một website công khai tổng hợp thông báo trường/khoa cho sinh viên SGU, thí điểm CNTT. theo quyết định `D-22` thay `D-21`, admin (chủ dự án) thêm khoa và cấu hình Page Facebook cho khoa; người dùng chỉ chọn khoa đã có để theo dõi. website có nội dung chung vẫn là nguồn cấu hình dùng chung. mở web là xem được tin và bấm sang bài gốc. đây là yêu cầu mới, chưa phải tính năng đã triển khai.
 
 ## v1 có gì?

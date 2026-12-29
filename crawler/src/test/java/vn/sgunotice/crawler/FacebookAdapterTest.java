@@ -196,4 +196,52 @@ class FacebookAdapterTest {
                     null,
                     5)));
   }
+
+  @Test
+  void pagePluginSupplementRecoversOmittedPostsDeduplicatesOverlapsAndSurvivesFailure()
+      throws Exception {
+    String pluginHtml =
+        """
+        <script>{"timelinePosts":[
+          {"message":"Bài mới GraphQL bỏ sót","createdTime":1797925000,"attachmentType":"photo",
+           "photoURL":"https://scontent.fbcdn.net/v/t39/123456_1834784288651894_999999_n.jpg"},
+          {"message":"Bài trùng GraphQL","createdTime":1797924619,"attachmentType":"none"}
+        ]}</script>
+        """;
+    var adapter =
+        new FacebookAdapter(
+            (method, uri, headers, body) -> {
+              if (method.equals("GET") && uri.getPath().equals("/plugins/page.php")) {
+                return WebsiteAdapterTest.response(uri, pluginHtml);
+              }
+              return WebsiteAdapterTest.response(
+                  uri, FacebookParserTest.batch("Bài trùng GraphQL"));
+            },
+            CLOCK,
+            "28591463417151325",
+            true);
+    var page = adapter.fetch(request(null));
+    assertEquals(2, page.posts().size());
+    assertEquals("plugin-1797925000", page.posts().get(0).externalId());
+    assertEquals("123", page.posts().get(1).externalId());
+    assertEquals(
+        "https://www.facebook.com/100068228343950/posts/123",
+        page.posts().get(1).originalUrl().toString());
+
+    // Plugin HTTP failure must never fail GraphQL collection
+    var resilient =
+        new FacebookAdapter(
+            (method, uri, headers, body) -> {
+              if (method.equals("GET") && uri.getPath().equals("/plugins/page.php")) {
+                throw new SourceAccessException(SourceAccessException.Code.BLOCKED);
+              }
+              return WebsiteAdapterTest.response(uri, FacebookParserTest.batch("Only GraphQL"));
+            },
+            CLOCK,
+            "28591463417151325",
+            true);
+    var fallbackPage = resilient.fetch(request(null));
+    assertEquals(1, fallbackPage.posts().size());
+    assertEquals("123", fallbackPage.posts().getFirst().externalId());
+  }
 }

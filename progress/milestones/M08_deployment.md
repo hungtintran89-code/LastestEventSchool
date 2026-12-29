@@ -16,7 +16,7 @@ ops/, CI/CD, máy đích thật; ngân sách 0đ, không đăng ký dịch vụ 
 - **M08-T04:** diễn tập backup/restore, Redis mất, restart job và kiểm tra bề mặt public.
 
 ## demo / điều kiện hoàn thành
-
+- 
 Compose chạy stack, CD đưa bản đã qua test lên đúng máy, health/log/backup/restore/rollback có bằng chứng.
 
 mọi task phải có bằng chứng thật và test liên quan. tạo folder/tài liệu chưa đủ coi tính năng đã hoàn thành. khi thiếu đầu vào, ghi blocked, không giả giá trị hoặc bỏ qua kiểm tra.

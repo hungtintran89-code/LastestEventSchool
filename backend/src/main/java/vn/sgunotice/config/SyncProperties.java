@@ -30,7 +30,7 @@ public record SyncProperties(
         || maxHttpRequests < 1
         || maxHttpRequests > 20
         || initialTarget < 10
-        || initialTarget > 20
+        || initialTarget > 30
         || maxDuration.toMillis() < 100
         || maxDuration.compareTo(Duration.ofMinutes(10)) > 0
         || interval.compareTo(Duration.ofMinutes(5)) < 0

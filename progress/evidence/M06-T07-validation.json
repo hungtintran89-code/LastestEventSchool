@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "task": "M06-T07",
+  "checkedAt": "2026-12-29T13:29:00+00:00",
+  "checksPassed": true,
+  "status": "passed",
+  "java": {
+    "backend": {
+      "tests": 137,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "crawler": {
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "javaBuildPassed": true,
+  "frontend": {
+    "tests": 38,
+    "formatLintTypecheckBuildPassed": true,
+    "npmAuditVulnerabilities": 0
+  },
+  "ciGuardTests": 31,
+  "e2eChromiumPassed": true,
+  "drlClassifyReviewFilterAndReset": true,
+  "ruleVersion": "drl-rules-1",
+  "noExternalAiOrOcr": true,
+  "runtime": {
+    "checkedAt": "2026-12-29T13:24:05.474728+00:00",
+    "checksPassed": true,
+    "artifact": "backend/target/latesteventschool-backend.jar",
+    "jarSha256": "9ed65dbb084c460d4e96444a44bf6bcac674357497413984e8292ada365caabb",
+    "packagesAudited": 90,
+    "findings": [],
+    "queriedOfficialOsv": true
+  },
+  "defender": {
+    "version": "4.18.26110.10-0",
+    "filesScanned": 143,
+    "finalJarExitCode": 0,
+    "result": "found no threats",
+    "log": "tests/reports/m07-defender.log"
+  },
+  "actualLocalPublicBrowser": {
+    "checkedAt": "2026-12-29T11:43:52.163Z",
+    "drlCount": 3,
+    "newestFirst": true,
+    "commonDrlCount": 1,
+    "mobileOverflow": false,
+    "allFirstPage": 20,
+    "exceptions": [],
+    "checksPassed": true
+  },
+  "classificationSnapshot": {
+    "posts": 63,
+    "true": 3,
+    "false": 55,
+    "unknown": 5,
+    "targetedReviewCases": 19,
+    "preservedIdsAndHashes": true,
+    "reference": "experiments/drl/20261229_classification_review.json",
+    "accuracyClaim": false
+  },
+  "databaseBackup": {
+    "before": {
+      "running": 0,
+      "posts": 63,
+      "sources": 4,
+      "schemaVersion": 4
+    },
+    "path": ".cache/drl-build/before-v5.dump",
+    "sha256": "ffb09a5f15d9992e22eaf09058cea6d0070cd2cae19ebfe5ce738c75d0ef6a6e"
+  },
+  "finalJarSha256": "9ed65dbb084c460d4e96444a44bf6bcac674357497413984e8292ada365caabb",
+  "remoteCiRun": false,
+  "realAdminCredentialsUsedForNewFeatureAcceptance": false,
+  "adminAcceptanceUsesDisposableDatabaseAndGeneratedAccount": true,
+  "constraints": [
+    "No new AI provider or OCR; conservative rules do not establish completeness or production accuracy",
+    "Manual decisions require hash/version/CSRF; caption changes invalidate old decisions immediately",
+    "Local DRL scheduler enabled; Facebook polling and Telegram remain disabled by default",
+    "Tag membership can change between pages; refresh reflects current decisions",
+    "True is information about DRL in the caption, not proof an event remains open or the viewer qualifies"
+  ]
+}

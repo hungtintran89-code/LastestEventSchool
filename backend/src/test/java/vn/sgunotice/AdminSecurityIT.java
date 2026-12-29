@@ -152,7 +152,7 @@ class AdminSecurityIT {
   @Order(5)
   void authenticatedCatalogCrudAndSyncAreScopedAndKeepPublicWritesClosed() throws Exception {
     jdbc.execute(
-        "TRUNCATE processed_sync_batches,sync_cycle_posts,admin_audit_events,notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties");
+        "TRUNCATE processed_sync_batches,sync_cycle_posts,admin_audit_events,notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties CASCADE");
     assertThat(login(csrf(), PASSWORD).statusCode()).isEqualTo(200);
     String facultyBody = "{\"key\":\"http-faculty\",\"name\":\"HTTP Faculty\"}";
     var faculty = jsonReq("POST", "/api/admin/faculties", facultyBody, true);
@@ -215,6 +215,56 @@ class AdminSecurityIT {
         .isGreaterThanOrEqualTo(3);
     assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_outbox", Integer.class))
         .isZero();
+
+    // Faculty linked to a source cannot be deleted (409 FACULTY_IN_USE).
+    var facultyInUse = req("DELETE", "/api/admin/faculties/" + facultyId, csrf(), null);
+    assertThat(facultyInUse.statusCode()).isEqualTo(409);
+    assertThat(facultyInUse.body()).contains("FACULTY_IN_USE");
+
+    // Delete source requires CSRF and matching version, cascades all child rows, and clears cache.
+    assertThat(req("DELETE", "/api/admin/sources/" + id + "?version=2", null, null).statusCode())
+        .isEqualTo(403);
+    assertThat(req("DELETE", "/api/admin/sources/" + id + "?version=1", csrf(), null).statusCode())
+        .isEqualTo(409);
+    assertThat(req("DELETE", "/api/admin/sources/" + id + "?version=2", csrf(), null).statusCode())
+        .isEqualTo(204);
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT count(*) FROM sources WHERE id=?", Integer.class, UUID.fromString(id)))
+        .isZero();
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT count(*) FROM announcements WHERE source_id=?",
+                Integer.class,
+                UUID.fromString(id)))
+        .isZero();
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT count(*) FROM admin_audit_events WHERE action='DELETE_SOURCE' AND resource_id=?",
+                Integer.class,
+                UUID.fromString(id)))
+        .isEqualTo(1);
+    var feedAfterDelete = req("GET", "/api/v1/announcements?facultyId=" + facultyId, null, null);
+    assertThat(feedAfterDelete.statusCode()).isEqualTo(200);
+    assertThat(json.readTree(feedAfterDelete.body()).path("items")).isEmpty();
+
+    // Once no source references the faculty, deleting it succeeds (204) and records audit.
+    assertThat(req("DELETE", "/api/admin/faculties/" + facultyId, null, null).statusCode())
+        .isEqualTo(403);
+    assertThat(req("DELETE", "/api/admin/faculties/" + facultyId, csrf(), null).statusCode())
+        .isEqualTo(204);
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT count(*) FROM faculties WHERE id=?",
+                Integer.class,
+                UUID.fromString(facultyId)))
+        .isZero();
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT count(*) FROM admin_audit_events WHERE action='DELETE_FACULTY' AND resource_id=?",
+                Integer.class,
+                UUID.fromString(facultyId)))
+        .isEqualTo(1);
   }
 
   HttpResponse<String> jsonReq(String method, String path, String body, boolean withCsrf)
@@ -239,5 +289,50 @@ class AdminSecurityIT {
     var limited = login(csrf(), "wrong-test-password");
     assertThat(limited.statusCode()).isEqualTo(429);
     assertThat(limited.body()).contains("LOGIN_RATE_LIMITED");
+  }
+
+  @Test
+  @Order(6)
+  void legacyPageCanBePreviewedAndValidatedBeforeAudienceWhileSaveAndEnableStayGuarded()
+      throws Exception {
+    assertThat(login(csrf(), PASSWORD).statusCode()).isEqualTo(200);
+    UUID id = UUID.randomUUID();
+    jdbc.update(
+        "INSERT INTO sources(id,source_key,name,kind,url) VALUES(?,?,?,'FACEBOOK_PAGE',?)",
+        id,
+        "legacy-http",
+        "Imported legacy Page",
+        "https://www.facebook.com/LegacyHttpPage");
+    String input =
+        "{\"name\":\"Imported legacy Page\",\"kind\":\"FACEBOOK_PAGE\",\"url\":\"https://www.facebook.com/LegacyHttpPage\",\"universityWide\":false,\"facultyIds\":[]}";
+    assertThat(jsonReq("POST", "/api/admin/sources/preview", input, true).statusCode())
+        .isEqualTo(200);
+    var invalidSave = jsonReq("POST", "/api/admin/sources", input, true);
+    assertThat(invalidSave.statusCode()).isEqualTo(400);
+    assertThat(invalidSave.body()).contains("INVALID_SOURCE_AUDIENCE");
+    var validation = req("POST", "/api/admin/sources/" + id + "/validate", csrf(), null);
+    assertThat(validation.statusCode()).as(validation.body()).isEqualTo(200);
+    var enabled =
+        jsonReq(
+            "PUT",
+            "/api/admin/sources/" + id + "/enabled",
+            "{\"enabled\":true,\"version\":2}",
+            true);
+    assertThat(enabled.statusCode()).isEqualTo(409);
+    assertThat(enabled.body()).contains("SOURCE_WITHOUT_AUDIENCE");
+    String scoped =
+        "{\"source\":"
+            + input.replace("\"universityWide\":false", "\"universityWide\":true")
+            + ",\"version\":2}";
+    assertThat(jsonReq("PUT", "/api/admin/sources/" + id, scoped, true).statusCode())
+        .isEqualTo(200);
+    assertThat(
+            jsonReq(
+                    "PUT",
+                    "/api/admin/sources/" + id + "/enabled",
+                    "{\"enabled\":true,\"version\":3}",
+                    true)
+                .statusCode())
+        .isEqualTo(200);
   }
 }

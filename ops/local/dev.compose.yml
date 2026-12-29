@@ -1,0 +1,147 @@
+name: latestevent-dev
+
+# Full local stack for hands-on testing on this machine:
+# PostgreSQL 17 (persistent local volume) + Redis 8 + Spring Boot backend + React/Vite frontend.
+# Only frontend binds loopback 127.0.0.1:5173. Never use this file directly as production M08 config.
+services:
+  postgres:
+    image: postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    env_file:
+      - path: ../secrets/local.env
+        required: true
+    volumes:
+      - latestevent_local_pgdata:/var/lib/postgresql/data
+    # Official postgres entrypoint chowns the fresh volume then drops to uid 999 via gosu.
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/var/run/postgresql:rw,nosuid,size=16m,uid=999,gid=999,mode=0770"
+      - "/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks: [internal]
+
+  redis:
+    image: redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+    env_file:
+      - path: ../secrets/local.env
+        required: true
+    entrypoint: [sh, -c]
+    command:
+      - >
+        exec redis-server
+        --requirepass "$$APP_CACHE_PASSWORD"
+        --save ""
+        --appendonly no
+        --maxmemory 64mb
+        --maxmemory-policy allkeys-lru
+    user: "999:999"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/data:rw,noexec,nosuid,size=16m,uid=999,gid=999,mode=0700"
+    mem_limit: 128m
+    cpus: 1
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$${APP_CACHE_PASSWORD}\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  backend:
+    image: maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - path: ../secrets/local.env
+        required: true
+      - path: ../secrets/admin.env
+        required: false
+      - path: ../secrets/telegram.env
+        required: false
+      - path: ../secrets/mail.env
+        required: false
+      - path: ../secrets/ai.env
+        required: false
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      APP_CACHE_ENABLED: "true"
+      APP_CACHE_HOST: redis
+      APP_CACHE_PORT: "6379"
+      APP_SYNC_ENABLED: "true"
+      APP_SYNC_INTERVAL: "PT30M"
+      APP_SYNC_MAX_BATCHES: "12"
+      APP_SYNC_INITIAL_TARGET: "18"
+      APP_DRL_ENABLED: "true"
+      APP_SYNC_SPOOL_DIR: /tmp/spool
+      # Local loopback HTTP only; production (M08) keeps Secure=true behind HTTPS.
+      APP_ADMIN_COOKIE_SECURE: "false"
+    entrypoint: [java]
+    command: [-jar, /app/backend.jar, "--spring.profiles.active=prod,data"]
+    volumes:
+      - ../../backend/target/latesteventschool-backend.jar:/app/backend.jar:ro
+    user: "${LOCAL_UID:-65534}:${LOCAL_GID:-65534}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777"
+    mem_limit: 768m
+    cpus: 2
+    pids_limit: 128
+    networks: [internal, egress]
+
+  frontend:
+    image: node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+    depends_on:
+      - backend
+    entrypoint: [node]
+    command: [node_modules/vite/bin/vite.js, --host, 0.0.0.0, --port, "5173", --strictPort]
+    working_dir: /app
+    environment:
+      HOME: /tmp
+      XDG_DATA_HOME: /tmp/.local/share
+      XDG_CACHE_HOME: /tmp/.cache
+      VITE_CACHE_DIR: /tmp/vite-cache
+      VITE_USE_POLLING: "true"
+      BACKEND_PROXY_TARGET: http://backend:8080
+    volumes:
+      - ../../frontend:/app:ro
+      - ../../frontend/node_modules:/app/node_modules:ro
+    ports:
+      - 127.0.0.1:5173:5173
+    user: "${LOCAL_UID:-65534}:${LOCAL_GID:-65534}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777"
+      - "/app/node_modules/.vite-temp:rw,noexec,nosuid,nodev,size=16m,mode=1777"
+      - "/app/node_modules/.vite:rw,noexec,nosuid,nodev,size=64m,mode=1777"
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 128
+    networks: [internal, local]
+
+volumes:
+  latestevent_local_pgdata:
+
+networks:
+  internal:
+    internal: true
+  egress: {}
+  local: {}

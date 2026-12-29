@@ -55,6 +55,18 @@ public class AdminCatalogRepository {
         name);
   }
 
+  public int countSourcesForFaculty(JdbcTemplate j, UUID facultyId) {
+    Integer count =
+        j.queryForObject(
+            "SELECT count(*) FROM source_faculties WHERE faculty_id=?", Integer.class, facultyId);
+    return count == null ? 0 : count;
+  }
+
+  public void deleteFaculty(JdbcTemplate j, UUID facultyId) {
+    j.update("DELETE FROM notification_subscription_faculties WHERE faculty_id=?", facultyId);
+    j.update("DELETE FROM faculties WHERE id=?", facultyId);
+  }
+
   public List<UUID> duplicates(
       JdbcTemplate j, String key, SourceKind kind, String providerId, URI url) {
     return j.queryForList(
@@ -112,6 +124,27 @@ public class AdminCatalogRepository {
 
   public void bind(JdbcTemplate j, UUID source, UUID faculty) {
     j.update("INSERT INTO source_faculties(source_id,faculty_id) VALUES(?,?)", source, faculty);
+  }
+
+  public void deleteSourceCascade(JdbcTemplate j, UUID id) {
+    j.update(
+        "DELETE FROM subscriber_notification_deliveries WHERE announcement_id IN (SELECT id FROM announcements WHERE source_id=?)",
+        id);
+    j.update(
+        "DELETE FROM notification_outbox WHERE announcement_id IN (SELECT id FROM announcements WHERE source_id=?)",
+        id);
+    j.update(
+        "DELETE FROM announcement_revisions WHERE announcement_id IN (SELECT id FROM announcements WHERE source_id=?)",
+        id);
+    j.update("DELETE FROM announcements WHERE source_id=?", id);
+    j.update("DELETE FROM source_checkpoints WHERE source_id=?", id);
+    j.update("DELETE FROM processed_sync_batches WHERE source_id=?", id);
+    j.update(
+        "DELETE FROM sync_cycle_posts WHERE cycle_id IN (SELECT id FROM crawl_runs WHERE source_id=?)",
+        id);
+    j.update("DELETE FROM crawl_runs WHERE source_id=?", id);
+    j.update("DELETE FROM source_faculties WHERE source_id=?", id);
+    j.update("DELETE FROM sources WHERE id=?", id);
   }
 
   public void audit(JdbcTemplate j, String actor, String action, UUID id, String code) {

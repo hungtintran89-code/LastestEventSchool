@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "milestone": "M07",
+  "checkedAt": "2026-12-29T13:29:00+00:00",
+  "status": "in_progress_awaiting_live_credentials",
+  "tasks": {
+    "M07-T01": "done",
+    "M07-T02": "done",
+    "M07-T03": "done",
+    "M07-T04": "blocked"
+  },
+  "blockedReason": "Awaiting operator's real Telegram Bot Token, target chat_id, and public https://t.me/... channel URL via ops/local/telegram_credentials.py for 1 authorized live [TEST] message (B-02).",
+  "ciStreamlining": {
+    "workflow": ".github/workflows/application-checks.yml",
+    "gateJob": "application-checks",
+    "activeGateChecks": 10,
+    "ciGuardTestsPassed": 31,
+    "checkApplicationPassed": true
+  },
+  "java": {
+    "crawler": {
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 137,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "m07Tests": {
+        "TelegramBotClientTest": 3,
+        "TelegramOutboxIT": 4
+      }
+    },
+    "totalJunitPassed": 178,
+    "jarSha256": "9ed65dbb084c460d4e96444a44bf6bcac674357497413984e8292ada365caabb"
+  },
+  "frontend": {
+    "vitestFiles": 8,
+    "vitestPassed": 38,
+    "telegramComponentTests": 3,
+    "formatLintTypecheckBuildPassed": true,
+    "npmAuditVulnerabilities": 0
+  },
+  "contractFixtures": {
+    "checksPassed": true,
+    "publicFixtures": 6,
+    "negativeCases": 3
+  },
+  "readApiSmoke": {
+    "checksPassed": true,
+    "archivePostsImported": 48,
+    "outboxRowsCreated": 0,
+    "dbDownHttp503": true
+  },
+  "chromiumE2e": {
+    "checksPassed": true,
+    "initialDefaultCnttCards": 20,
+    "paginatedTotalCards": 23,
+    "publicAdminMentions": 0,
+    "drlClassifyReviewFilterAndReset": true,
+    "mobileHorizontalOverflow": false,
+    "uncaughtJsExceptions": 0
+  },
+  "security": {
+    "mavenOsvPackagesAudited": 90,
+    "mavenOsvFindings": 0,
+    "mavenOsvChecksPassed": true,
+    "defenderVersion": "4.18.26110.10-0",
+    "defenderFilesScanned": 143,
+    "defenderExitCode": 0,
+    "defenderResult": "found no threats",
+    "defenderLog": "tests/reports/m07-defender.log",
+    "securityReviewVerified": true
+  },
+  "liveTelegramMessageSent": false
+}

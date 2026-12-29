@@ -1,6 +1,13 @@
 import { buildSignal, parseError, requestJson } from './client';
 import type {
+  AdminAiSettingsInput,
   AdminCsrf,
+  AdminIntegrationSettings,
+  AdminMailSettingsInput,
+  AdminNotificationSummary,
+  AdminTelegramSettingsInput,
+  DrlReviewItem,
+  DrlReviewPage,
   AdminFeedbackItem,
   AdminPreviewResult,
   AdminRunItem,
@@ -10,6 +17,12 @@ import type {
   AdminSyncReport,
   FacultyItem,
   FeedbackStatus,
+  TelegramAdminStatus,
+  TelegramDispatchReport,
+  TelegramOutboxItem,
+  TelegramOutboxState,
+  TelegramPolicyView,
+  TelegramTestMessageResult,
 } from './types';
 
 export function fetchAdminSession(signal?: AbortSignal): Promise<AdminSession> {
@@ -112,6 +125,20 @@ export function saveAdminFaculty(
       });
 }
 
+export async function deleteAdminFaculty(id: string): Promise<void> {
+  const csrf = await fetchAdminCsrf();
+  const response = await fetch(`/api/admin/faculties/${id}`, {
+    method: 'DELETE',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: { [csrf.headerName]: csrf.token },
+    signal: buildSignal(),
+  });
+  if (!response.ok && response.status !== 204) {
+    throw await parseError(response);
+  }
+}
+
 export function fetchAdminSources(): Promise<AdminSourceConfig[]> {
   return requestJson<AdminSourceConfig[]>('/api/admin/sources', {
     credentials: 'same-origin',
@@ -196,6 +223,26 @@ export function fetchAdminSourceCheckpoint(
   );
 }
 
+export async function deleteAdminSource(
+  id: string,
+  version: number,
+): Promise<void> {
+  const csrf = await fetchAdminCsrf();
+  const response = await fetch(
+    `/api/admin/sources/${id}?version=${encodeURIComponent(String(version))}`,
+    {
+      method: 'DELETE',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { [csrf.headerName]: csrf.token },
+      signal: buildSignal(),
+    },
+  );
+  if (!response.ok && response.status !== 204) {
+    throw await parseError(response);
+  }
+}
+
 export function fetchAdminFeedback(
   status?: FeedbackStatus | '',
 ): Promise<AdminFeedbackItem[]> {
@@ -228,4 +275,199 @@ export async function deleteAdminFeedback(id: string): Promise<void> {
   if (!response.ok && response.status !== 204) {
     throw await parseError(response);
   }
+}
+
+export function fetchDrlReviews(
+  status: string,
+  offset = 0,
+): Promise<DrlReviewPage> {
+  return requestJson<DrlReviewPage>(
+    `/api/admin/drl?status=${encodeURIComponent(status)}&offset=${offset}`,
+    { credentials: 'same-origin' },
+  );
+}
+
+export function processDrlBatch(): Promise<{ processed: number }> {
+  return adminMutateJson<{ processed: number }>(
+    'POST',
+    '/api/admin/drl/process',
+  );
+}
+
+export function saveDrlReview(
+  item: DrlReviewItem,
+  hasDrl: boolean | null,
+  note: string,
+  automatic = false,
+): Promise<unknown> {
+  return adminMutateJson('PUT', `/api/admin/drl/${item.id}`, {
+    hasDrl,
+    note,
+    automatic,
+    contentHash: item.contentHash,
+    version: item.version,
+  });
+}
+
+export function fetchTelegramStatus(): Promise<TelegramAdminStatus> {
+  return requestJson<TelegramAdminStatus>('/api/admin/telegram/status', {
+    credentials: 'same-origin',
+  });
+}
+
+export function updateTelegramPolicy(
+  enabled: boolean,
+  activateFrom: string | null,
+): Promise<TelegramPolicyView> {
+  return adminMutateJson<TelegramPolicyView>(
+    'PUT',
+    '/api/admin/telegram/policy',
+    { enabled, activateFrom },
+  );
+}
+
+export function fetchTelegramOutbox(
+  state?: TelegramOutboxState | '',
+): Promise<TelegramOutboxItem[]> {
+  const url = state
+    ? `/api/admin/telegram/outbox?state=${encodeURIComponent(state)}`
+    : '/api/admin/telegram/outbox';
+  return requestJson<TelegramOutboxItem[]>(url, {
+    credentials: 'same-origin',
+  });
+}
+
+export function triggerTelegramDispatch(): Promise<TelegramDispatchReport> {
+  return adminMutateJson<TelegramDispatchReport>(
+    'POST',
+    '/api/admin/telegram/dispatch',
+    undefined,
+    60000,
+  );
+}
+
+export function retryTelegramOutboxItem(
+  id: string,
+): Promise<TelegramOutboxItem> {
+  return adminMutateJson<TelegramOutboxItem>(
+    'POST',
+    `/api/admin/telegram/outbox/${id}/retry`,
+  );
+}
+
+export function cancelTelegramOutboxItem(
+  id: string,
+): Promise<TelegramOutboxItem> {
+  return adminMutateJson<TelegramOutboxItem>(
+    'POST',
+    `/api/admin/telegram/outbox/${id}/cancel`,
+  );
+}
+
+export function sendTelegramTestMessage(): Promise<TelegramTestMessageResult> {
+  return adminMutateJson<TelegramTestMessageResult>(
+    'POST',
+    '/api/admin/telegram/test-message',
+    undefined,
+    30000,
+  );
+}
+
+export function fetchNotificationSummary(
+  state?: TelegramOutboxState | '',
+): Promise<AdminNotificationSummary> {
+  const url = state
+    ? `/api/admin/notifications/summary?state=${encodeURIComponent(state)}`
+    : '/api/admin/notifications/summary';
+  return requestJson<AdminNotificationSummary>(url, {
+    credentials: 'same-origin',
+  });
+}
+
+export function triggerAllNotificationDispatch(): Promise<{
+  personal: TelegramDispatchReport;
+  channel: TelegramDispatchReport;
+}> {
+  return adminMutateJson(
+    'POST',
+    '/api/admin/notifications/dispatch',
+    undefined,
+    60000,
+  );
+}
+
+export function retrySubscriberDelivery(
+  id: string,
+): Promise<{ id: string; state: string }> {
+  return adminMutateJson(
+    'POST',
+    `/api/admin/notifications/deliveries/${id}/retry`,
+  );
+}
+
+export function cancelSubscriberDelivery(
+  id: string,
+): Promise<{ id: string; state: string }> {
+  return adminMutateJson(
+    'POST',
+    `/api/admin/notifications/deliveries/${id}/cancel`,
+  );
+}
+
+export function sendAdminTestEmail(
+  email: string,
+): Promise<TelegramTestMessageResult> {
+  return adminMutateJson<TelegramTestMessageResult>(
+    'POST',
+    '/api/admin/notifications/test-email',
+    { email },
+    30000,
+  );
+}
+
+export function sendAdminTestTelegram(
+  chatId: string,
+): Promise<TelegramTestMessageResult> {
+  return adminMutateJson<TelegramTestMessageResult>(
+    'POST',
+    '/api/admin/notifications/test-telegram',
+    { chatId },
+    30000,
+  );
+}
+
+export function fetchAdminIntegrationSettings(): Promise<AdminIntegrationSettings> {
+  return requestJson<AdminIntegrationSettings>('/api/admin/settings', {
+    credentials: 'same-origin',
+  });
+}
+
+export function updateAdminTelegramSettings(
+  input: AdminTelegramSettingsInput,
+): Promise<AdminIntegrationSettings> {
+  return adminMutateJson<AdminIntegrationSettings>(
+    'PUT',
+    '/api/admin/settings/telegram',
+    input,
+  );
+}
+
+export function updateAdminMailSettings(
+  input: AdminMailSettingsInput,
+): Promise<AdminIntegrationSettings> {
+  return adminMutateJson<AdminIntegrationSettings>(
+    'PUT',
+    '/api/admin/settings/mail',
+    input,
+  );
+}
+
+export function updateAdminAiSettings(
+  input: AdminAiSettingsInput,
+): Promise<AdminIntegrationSettings> {
+  return adminMutateJson<AdminIntegrationSettings>(
+    'PUT',
+    '/api/admin/settings/ai',
+    input,
+  );
 }

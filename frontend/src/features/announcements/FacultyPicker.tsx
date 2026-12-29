@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDownIcon, CloseIcon, FilterIcon } from '../../components/Icons';
 import type { FacultyItem } from '../../lib/api/types';
+import { findDefaultFaculty } from '../../lib/storage';
 
 interface FacultyPickerProps {
   faculties: FacultyItem[];
@@ -56,9 +57,7 @@ export function FacultyPicker({
     }
   };
 
-  const defaultFaculty = faculties.find(
-    (f) => f.key.toLowerCase() === defaultFacultyKey.toLowerCase(),
-  );
+  const defaultFaculty = findDefaultFaculty(faculties, defaultFacultyKey);
 
   return (
     <div className="faculty-picker-wrap" ref={wrapRef}>

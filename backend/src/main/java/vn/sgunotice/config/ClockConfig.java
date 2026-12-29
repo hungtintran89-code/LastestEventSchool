@@ -10,7 +10,10 @@ import org.springframework.context.annotation.Configuration;
   AppProperties.class,
   SyncProperties.class,
   AdminProperties.class,
-  CacheProperties.class
+  CacheProperties.class,
+  TelegramProperties.class,
+  MailProperties.class,
+  DrlAiProperties.class
 })
 public class ClockConfig {
   @Bean

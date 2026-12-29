@@ -13,7 +13,9 @@
       "displayTime": "2026-12-29T00:00:00Z",
       "dateBasis": "FIRST_SEEN",
       "contentState": "PRESENT",
-      "publicationPrecision": "UNKNOWN"
+      "publicationPrecision": "UNKNOWN",
+      "hasDrl": null,
+      "drlStatus": "PENDING"
     },
     {
       "id": "00000000-0000-0000-0000-000000000002",
@@ -28,7 +30,9 @@
       "displayTime": "2026-12-28T22:00:00Z",
       "dateBasis": "PUBLISHED",
       "contentState": "PRESENT",
-      "publicationPrecision": "SECOND"
+      "publicationPrecision": "SECOND",
+      "hasDrl": null,
+      "drlStatus": "PENDING"
     }
   ],
   "nextCursor": null,

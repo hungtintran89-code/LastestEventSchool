@@ -30,14 +30,35 @@ public class PublicQueryService {
 
   public FeedPage feed(
       Integer limit, UUID source, List<UUID> facultyIds, boolean commonOnly, String cursor) {
+    return feed(limit, source, facultyIds, commonOnly, false, cursor);
+  }
+
+  public FeedPage feed(
+      Integer limit,
+      UUID source,
+      List<UUID> facultyIds,
+      boolean commonOnly,
+      boolean drlOnly,
+      String cursor) {
     List<UUID> sorted =
         facultyIds == null
             ? List.of()
             : facultyIds.stream().filter(Objects::nonNull).distinct().sorted().toList();
     return cache.get(
-        "feed:" + limit + ":" + source + ":" + commonOnly + ":" + sorted + ":" + cursor,
+        "feed:drl1:"
+            + limit
+            + ":"
+            + source
+            + ":"
+            + commonOnly
+            + ":"
+            + sorted
+            + ":"
+            + drlOnly
+            + ":"
+            + cursor,
         FeedPage.class,
-        () -> feed.listAnnouncements(limit, source, sorted, commonOnly, cursor));
+        () -> feed.listAnnouncements(limit, source, sorted, commonOnly, drlOnly, cursor));
   }
 
   public List<SourceView> sources(UUID faculty) {

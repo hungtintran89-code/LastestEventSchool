@@ -43,6 +43,10 @@ COMMANDS = {
         ["ops/local/database_checks.py"],
         ["tests/e2e/m06_e2e.py"],
     ],
+    "M07": [
+        ["ops/local/foundation.py", "frontend-check"],
+        ["ops/local/database_checks.py"],
+    ],
 }
 
 

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "milestone": "M07",
+  "task": "M07-T05",
+  "decisions": [
+    "D-28",
+    "D-29",
+    "D-30",
+    "D-32"
+  ],
+  "checkedAt": "2026-12-29T20:55:27+00:00",
+  "status": "done",
+  "java": {
+    "crawler": {
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 150,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "totalJunitPassed": 193,
+    "flywayMigrationsValidated": 7,
+    "databaseTablesVerified": 17,
+    "jarSha256": "54934e3b34c569a6197939c73776e5681106470ecdda389"
+  },
+  "frontend": {
+    "vitestFiles": 9,
+    "vitestPassed": 44,
+    "formatLintTypecheckBuildPassed": true,
+    "npmAuditVulnerabilities": 0,
+    "npmAuditPackages": 251
+  },
+  "ciAndContracts": {
+    "checkProjectPassed": true,
+    "checkApplicationPassed": true,
+    "ciGuardTestsPassed": 31,
+    "contractFixturesPassed": true,
+    "publicFixtures": 6,
+    "negativeCases": 3
+  },
+  "packagedIntegration": {
+    "foundationSmokePassed": true,
+    "readApiSmokePassed": true,
+    "archivePostsImported": 48,
+    "outboxRowsCreated": 0,
+    "dbDownHttp503": true
+  },
+  "chromiumE2e": {
+    "checksPassed": true,
+    "browser": "Chromium (mcr.microsoft.com/playwright)",
+    "desktopViewport": "1280x800",
+    "mobileViewport": "390x844",
+    "initialDefaultCnttCards": 20,
+    "paginatedTotalCards": 23,
+    "publicAdminMentions": 0,
+    "multiFacultyAndCommonOnlyPersisted": true,
+    "feedbackXssSafeAndAdminRead": true,
+    "adminAuthCsrfFacultyLogout": true,
+    "drlClassifyReviewFilterAndReset": true,
+    "mobileHorizontalOverflow": false,
+    "uncaughtJsExceptions": 0
+  },
+  "security": {
+    "mavenOsvPackagesAudited": 90,
+    "mavenOsvFindings": 0,
+    "mavenOsvChecksPassed": true,
+    "defenderFilesScanned": 171,
+    "defenderExitCode": 0,
+    "defenderResult": "found no threats",
+    "securityReviewVerified": true
+  },
+  "liveVerification": {
+    "localDevSyncInterval": "PT30M",
+    "hybridFacebookCollector": {
+      "livePagesChecked": 5,
+      "sourceWarningsCount": 0,
+      "recoveredMissingPosts": [
+        {
+          "source": "Hỏi dân IT (askITwithERIC)",
+          "publishedAtUtc": "2026-12-29T19:45:55Z",
+          "url": "https://www.facebook.com/photo/?fbid=1834784288651894",
+          "note": "Recovered missing 1AjyuPid4S post + 3 subsequent posts (20:15:39Z, 20:30:56Z, 20:45:22Z)"
+        },
+        {
+          "source": "Khoa Công nghệ Thông tin SGU",
+          "publishedAtUtc": "2026-12-27T04:21:01Z",
+          "note": "Recovered newest post omitted by anonymous GraphQL"
+        },
+        {
+          "source": "Khoa Tài Chính - Kế Toán",
+          "publishedAtUtc": "2026-12-22T00:00:22Z",
+          "note": "Recovered newest post omitted by anonymous GraphQL"
+        }
+      ],
+      "knownLimits": [
+        "Facebook plugins/page.php exposes only the 5 newest posts per Page; posts that rolled past position #5 prior to enabling the hybrid reader (such as 1AUrvshtaq at 02:30:25 VN after 3 newer posts arrived) cannot be backfilled via the plugin",
+        "Numeric-only New Pages Experience URLs without a username (such as 61556251204049) return empty timelinePosts from plugins/page.php and fall back cleanly to GraphQL"
+      ]
+    },
+    "instantGmailSmtpDelivery": {
+      "verified": true,
+      "realEmailsDelivered": 3,
+      "fastestInsertToSentSeconds": 0.08,
+      "latenciesSeconds": [
+        0.08,
+        4.13,
+        7.19
+      ]
+    },
+    "telegramBot": {
+      "getMeVerified": true,
+      "botUsername": "Noti_SGU_bot",
+      "liveTelegramDmSent": false,
+      "remainingForM07T04": "Awaiting operator's personal Telegram Chat ID after /start with @Noti_SGU_bot to confirm 1 live [TEST] DM"
+    }
+  }
+}

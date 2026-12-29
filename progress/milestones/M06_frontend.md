@@ -10,6 +10,10 @@ frontend/; dựa contract, code.html/screen.png. cập nhật phạm vi theo D-2
 
 ## task
 
+- **M06-T07 (D-26, follow-up):** cờ `hasDrl`, luật phân loại có bằng chứng/trạng thái chờ kiểm tra, sửa nhãn admin và bộ lọc trước keyset pagination. xem [đặc tả](../../docs/13_DRL_FILTER.md); không tự triển khai AI/OCR hoặc gửi Telegram.
+
+- **M06-T06 (follow-up):** sửa prerequisite nguồn import, lỗi admin/số đếm lịch sử và nghiệm thu trực tiếp trên stack local hiện có; không xóa dữ liệu hoặc tự tạo mật khẩu thật.
+
 - **M06-T01:** chuyển Stitch thành component và CSS build, bỏ runtime CDN.
 - **M06-T02:** nối REST, phân trang, source status và Telegram config chưa bật.
 - T02 bao gồm chọn khoa từ GET faculties, lọc feed/sources bằng facultyId và reset cursor khi đổi khoa; không có form người dùng thêm Page. bản đầu lọc một khoa mỗi request; theo dõi nhiều khoa/đồng bộ thiết bị là yêu cầu riêng nếu anh bổ sung.

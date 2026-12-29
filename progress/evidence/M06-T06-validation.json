@@ -1,0 +1,500 @@
+{
+  "checkedAt": "2026-12-29T10:49:12.545867+00:00",
+  "status": "passed_local_real_account_acceptance",
+  "checksPassed": true,
+  "java": {
+    "crawler": 41,
+    "backend": 104,
+    "failures": 0,
+    "skipped": 0,
+    "stagedArtifact": ".cache\\admin-fix-build\\backend\\target\\latesteventschool-backend.jar",
+    "sha256": "f35f8fb436e62872340d1e149b2eabf5eef6ce2aafcf24e6f7da3bd086128b7f"
+  },
+  "frontend": {
+    "tests": 33,
+    "checksPassed": true,
+    "buildPassed": true,
+    "rerunAfterPollingFix": true
+  },
+  "ciGuards": 31,
+  "runtimeDependencies": {
+    "count": 90,
+    "osvFindings": 0,
+    "passed": true
+  },
+  "antivirusSource": {
+    "passed": true,
+    "exitCode": 0,
+    "result": "found no threats"
+  },
+  "antivirusArtifact": {
+    "passed": true,
+    "exitCode": 0,
+    "result": "found no threats"
+  },
+  "actualLocalPublicPage": {
+    "chromiumOpened": true,
+    "observed": "No faculty configured; two imported sources disabled/unscoped; public filtered feed empty; archive data still available through unfiltered read API",
+    "screenshot": ".cache/dev-ui/public-live.png",
+    "initialCards": 20,
+    "buttons": [
+      {
+        "text": "Làm mới",
+        "disabled": false
+      },
+      {
+        "text": "Chọn khoa: Toàn trường + Công nghệ thông tin1",
+        "disabled": false
+      },
+      {
+        "text": "Xem thêm tin cũ",
+        "disabled": false
+      },
+      {
+        "text": "Nhận tin qua Telegram (Chưa kích hoạt)",
+        "disabled": true
+      },
+      {
+        "text": "Gửi góp ý nâng cấp",
+        "disabled": false
+      }
+    ],
+    "refresh": true,
+    "loadedCards": 51,
+    "uniqueLinks": 51,
+    "feedbackOpened": true,
+    "feedbackClosed": true,
+    "telegramIntentionallyDisabled": true,
+    "commonOnlyCards": 27,
+    "facultySelectionRestored": true,
+    "errors": [],
+    "screenshotAfter": ".cache/dev-ui/public-after-fix.png",
+    "screenshotSha256": "4c175c5a2d5b4d34893cb09b691d88064c075719576d82cad777115085248d0a",
+    "observedAfter": "Current Vite code verified; 51 unique archived/current posts newest first, common-only 27; faculty selection, refresh, pagination, feedback dialog and mobile passed",
+    "newestFirst": true,
+    "mobileOverflow": false,
+    "afterCurrentViteRestart": true
+  },
+  "realAdminBrowser": {
+    "status": "passed_real_account_current_ui",
+    "helper": "ops/local/admin_browser_check.py",
+    "credentialsPersisted": false,
+    "notes": "Temporary credential file removed; no credential in this report. Browser native tools failed initialization; direct password in command/file blocked by automatic approval review.",
+    "preparedCommand": "real-admin-source-check",
+    "command": "python -B ops/local/admin_browser_check.py --run-source-check",
+    "firstRun": {
+      "reportedOk": true,
+      "accepted": false,
+      "whyRejected": "Old worker only checked absence of alert; old UI falsely treated PARTIAL as success. Verified DB: SGU SUCCESS (6 received,3 inserted,2 revised), CNTT PARTIAL/PARSE_ERROR (3 received,0 inserted,2 revised).",
+      "credentialsPersisted": false
+    },
+    "followup": {
+      "currentViteModuleVerified": true,
+      "windowsPollingInvalidationVerified": true,
+      "sourceCheckRequiresFreshSuccessfulRun": true,
+      "browserKeptAliveAfterScenario": true,
+      "browserCurrentlyStopped": true,
+      "workerSyntaxCheckPassed": true,
+      "freshSyncAssertionsPerScenario": 2
+    },
+    "actualRuns": {
+      "validatedAndRecovery": [
+        {
+          "id": "7addcc07-2dea-4a51-9a4d-9b4d3967076f",
+          "mode": "MANUAL",
+          "status": "SUCCESS",
+          "startedAt": "2026-12-29T10:42:52.045458Z",
+          "finishedAt": "2026-12-29T10:42:53.444618Z",
+          "received": 6,
+          "inserted": 0,
+          "revised": 0,
+          "warningCodes": [
+            "SOURCE_WARNING",
+            "WINDOW_ONLY"
+          ],
+          "errorCode": null
+        },
+        {
+          "id": "a1c5413f-b7bb-48d0-b39e-0e31910085a3",
+          "mode": "RECOVERY",
+          "status": "SUCCESS",
+          "startedAt": "2026-12-29T10:43:00.227031Z",
+          "finishedAt": "2026-12-29T10:43:01.245600Z",
+          "received": 3,
+          "inserted": 0,
+          "revised": 3,
+          "warningCodes": [
+            "SOURCE_WARNING",
+            "WINDOW_ONLY"
+          ],
+          "errorCode": null
+        }
+      ],
+      "normalPoll": [
+        {
+          "id": "89a3e20b-1b37-4ba4-bc75-3f1473812b4d",
+          "mode": "MANUAL",
+          "status": "SUCCESS",
+          "startedAt": "2026-12-29T10:44:42.839031Z",
+          "finishedAt": "2026-12-29T10:44:45.453308Z",
+          "received": 6,
+          "inserted": 0,
+          "revised": 0,
+          "warningCodes": [
+            "SOURCE_WARNING",
+            "WINDOW_ONLY"
+          ],
+          "errorCode": null
+        },
+        {
+          "id": "28f769d0-143a-49fc-a3f2-b37a6325f419",
+          "mode": "MANUAL",
+          "status": "SUCCESS",
+          "startedAt": "2026-12-29T10:44:46.578304Z",
+          "finishedAt": "2026-12-29T10:44:48.324543Z",
+          "received": 6,
+          "inserted": 0,
+          "revised": 0,
+          "warningCodes": [
+            "SOURCE_WARNING",
+            "WINDOW_ONLY"
+          ],
+          "errorCode": null
+        }
+      ]
+    },
+    "actualUiAcceptance": {
+      "checkedAt": "2026-12-29T10:46:41.070Z",
+      "checksPassed": true,
+      "checks": [
+        {
+          "action": "checkpoint healthy",
+          "sourceId": "8b3198fe-e7df-4ae0-abf2-7d3695c0adf4",
+          "checkpoint": {
+            "needs_recovery": false,
+            "bootstrapped": true,
+            "history_scope": "WINDOW_ONLY",
+            "consecutive_failures": 0,
+            "next_attempt_at": "2026-12-29T11:44:45.453Z",
+            "updated_at": "2026-12-29T10:44:45.453Z"
+          }
+        },
+        {
+          "action": "checkpoint healthy",
+          "sourceId": "f6372642-e2cf-403c-9a7e-f4a9dda87d11",
+          "checkpoint": {
+            "needs_recovery": false,
+            "bootstrapped": true,
+            "history_scope": "WINDOW_ONLY",
+            "consecutive_failures": 0,
+            "next_attempt_at": "2026-12-29T11:44:48.324Z",
+            "updated_at": "2026-12-29T10:44:48.324Z"
+          }
+        },
+        {
+          "action": "save existing source scopes without changes",
+          "passed": true
+        },
+        {
+          "action": "disable and restore CNTT source",
+          "passed": true
+        },
+        {
+          "action": "save existing faculty without changes",
+          "passed": true
+        },
+        {
+          "action": "preview real Page and duplicate source protection",
+          "passed": true
+        },
+        {
+          "action": "public feedback submit, read, archive, filter, restore and delete only own test record",
+          "passed": true
+        },
+        {
+          "action": "admin mobile layout and original source/faculty configuration preserved",
+          "passed": true
+        },
+        {
+          "action": "logout and anonymous admin API rejected",
+          "passed": true
+        }
+      ],
+      "uncaughtExceptions": [],
+      "credentialsPersisted": false,
+      "cookiesRead": false
+    },
+    "databaseFinal": {
+      "sources": 2,
+      "enabled_sources": 2,
+      "faculties": 1,
+      "posts": 51,
+      "feedback": 0,
+      "outbox": 0,
+      "latest_runs": [
+        {
+          "name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+          "status": "SUCCESS",
+          "mode": "MANUAL",
+          "received_count": 6,
+          "inserted_count": 0,
+          "revised_count": 0,
+          "error_code": null,
+          "started_at": "2026-12-29T10:44:46.578304+00:00"
+        },
+        {
+          "name": "Trường Đại học Sài Gòn",
+          "status": "SUCCESS",
+          "mode": "MANUAL",
+          "received_count": 6,
+          "inserted_count": 0,
+          "revised_count": 0,
+          "error_code": null,
+          "started_at": "2026-12-29T10:44:42.839031+00:00"
+        },
+        {
+          "name": "Tuổi trẻ Khoa Công nghệ Thông tin SGU",
+          "status": "SUCCESS",
+          "mode": "RECOVERY",
+          "received_count": 3,
+          "inserted_count": 0,
+          "revised_count": 3,
+          "error_code": null,
+          "started_at": "2026-12-29T10:43:00.227031+00:00"
+        },
+        {
+          "name": "Trường Đại học Sài Gòn",
+          "status": "SUCCESS",
+          "mode": "MANUAL",
+          "received_count": 6,
+          "inserted_count": 0,
+          "revised_count": 0,
+          "error_code": null,
+          "started_at": "2026-12-29T10:42:52.045458+00:00"
+        }
+      ]
+    },
+    "followupTest": {
+      "source": "tests/e2e/local-admin-followup.mjs",
+      "sourceSha256": "736fb540565adfe0bcffcabb227117fe12a56c75ffe640fe5c18918a7446c0e5",
+      "exactDriverSha256": "f440e0e58944fe412d088b17a76367bc3b80f04239c5ca39b00aea5c0ad711d4",
+      "defenderExitCode": 0,
+      "defenderResult": "found no threats",
+      "nodeSyntaxCheckPassed": true,
+      "executedInExistingUserBrowserContainer": true
+    },
+    "artifacts": {
+      "result-real-admin-source-check.json": "2a1d1c3120fccf40d6559d6dbfa7f677864a6af9346e75d7639c180f7365859f",
+      "result-real-admin-normal-poll-check.json": "11a38b915bcd40225787e295dacc6847593a168e6534dc1cc49f6dbb14071002",
+      "result-real-admin-followup.json": "c4ba05633141a3c46a2c09768a5eae58d73bf5a4e6bbab9586fe6a7037664d0b",
+      "database-final.json": "f08808b3c9ce39b979afbfd38eb8450b5c7148346691544ab521c131e7cad94e",
+      "real-admin-mobile.png": "dedf2a6f7127865d15ac00a023cb4e0f2c1920b5025b2bab524051e922dd908a",
+      "real-admin-preview.png": "7c062c2142f5420f29adf6e9df46789c06c42ff646f7d297cdd6450de59e693c",
+      "real-public-final.png": "74795b3c8f03d2863b43cdda2347bedb0739fe90e942ea49e551566f090b89d1"
+    }
+  },
+  "backendReplaced": true,
+  "databaseReset": false,
+  "remoteCiRun": false,
+  "localDataRepair": {
+    "at": "2026-12-29T09:46:47.649011+00:00",
+    "facultyKey": "sgu-cntt",
+    "commonSource": "TruongDaihocSaiGon.SGU",
+    "facultySource": "TuoitrekhoaCongngheThongtinSGU",
+    "keptPosts": true,
+    "enabledAndValidationFlagsUnchanged": true,
+    "idempotentSecondRun": true,
+    "commonPosts": 24,
+    "commonAndFacultyPosts": 48
+  },
+  "implementationChecksPassed": true,
+  "isolatedE2E": {
+    "checked_at": "2026-12-29T09:45:41.225190+00:00",
+    "checks_passed": true,
+    "status": "passed",
+    "public_host_ports": false,
+    "playwright_image": "mcr.microsoft.com/playwright@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199",
+    "e2e": {
+      "checks_passed": true,
+      "browser": "Chromium (mcr.microsoft.com/playwright)",
+      "desktop_viewport": "1280x800",
+      "mobile_viewport": "390x844",
+      "initial_default_cntt_cards": 20,
+      "paginated_total_cards": 23,
+      "public_admin_mentions": 0,
+      "multi_faculty_and_common_only_persisted": true,
+      "feedback_xss_safe_and_admin_read": true,
+      "admin_auth_csrf_faculty_logout": true,
+      "mobile_horizontal_overflow": false,
+      "uncaught_js_exceptions": 0
+    },
+    "additionalAssertions": [
+      "source scope editor saves via HTTP",
+      "unscoped save button disabled",
+      "unvalidated sync disabled",
+      "AdminRunView received/inserted/revised rendered correctly"
+    ]
+  },
+  "liveCollectorTrial": {
+    "checkedAt": "2026-12-29T09:50:11.839493+00:00",
+    "checksPassed": true,
+    "publicHostPorts": false,
+    "database": "disposable tmpfs",
+    "jvmProcesses": 2,
+    "export": "experiments/m05/20261229T095126Z_sync_trial.json",
+    "sources": [
+      {
+        "name": "Trường Đại học Sài Gòn",
+        "runs": [
+          {
+            "runId": "b11aaf18-7a8e-4d73-80d1-6e9804980ad1",
+            "sourceId": "e7910d27-fa68-488a-a5e2-a45f9ec461fc",
+            "status": "SUCCESS",
+            "received": 12,
+            "inserted": 12,
+            "revised": 0,
+            "warningCodes": [
+              "SOURCE_WARNING",
+              "WINDOW_ONLY"
+            ],
+            "errorCode": null,
+            "needsRecovery": false
+          },
+          {
+            "runId": "6cb282ab-191a-46fc-bdc4-8a112af8304a",
+            "sourceId": "e7910d27-fa68-488a-a5e2-a45f9ec461fc",
+            "status": "SUCCESS",
+            "received": 6,
+            "inserted": 0,
+            "revised": 0,
+            "warningCodes": [
+              "SOURCE_WARNING",
+              "WINDOW_ONLY"
+            ],
+            "errorCode": null,
+            "needsRecovery": false
+          }
+        ],
+        "postCount": 12
+      },
+      {
+        "name": "Tuổi trẻ khoa Công nghệ thông tin SGU",
+        "runs": [
+          {
+            "runId": "07a7158f-2dcf-4a3c-916f-4381cd1ffb14",
+            "sourceId": "b3ab2166-1fd0-4655-891e-7dc8a7f5d48d",
+            "status": "SUCCESS",
+            "received": 12,
+            "inserted": 12,
+            "revised": 0,
+            "warningCodes": [
+              "SOURCE_WARNING",
+              "WINDOW_ONLY",
+              "ORDER_UNCERTAIN"
+            ],
+            "errorCode": null,
+            "needsRecovery": false
+          },
+          {
+            "runId": "ba3d460b-a974-439c-ad05-6e7a8752d946",
+            "sourceId": "b3ab2166-1fd0-4655-891e-7dc8a7f5d48d",
+            "status": "SUCCESS",
+            "received": 6,
+            "inserted": 0,
+            "revised": 0,
+            "warningCodes": [
+              "SOURCE_WARNING",
+              "WINDOW_ONLY"
+            ],
+            "errorCode": null,
+            "needsRecovery": false
+          }
+        ],
+        "postCount": 12
+      },
+      {
+        "name": "Công tác sinh viên SGU",
+        "runs": [
+          {
+            "runId": "9799ee45-8948-463d-b549-cd28c7ec7c2b",
+            "sourceId": "7d3a2c53-0b00-4942-bcc0-bb86ac39d3c3",
+            "status": "SUCCESS",
+            "received": 15,
+            "inserted": 15,
+            "revised": 0,
+            "warningCodes": [
+              "PDF_CONTENT_NOT_FETCHED",
+              "CONTENT_UNAVAILABLE",
+              "PUBLICATION_DATE_ONLY",
+              "WINDOW_ONLY"
+            ],
+            "errorCode": null,
+            "needsRecovery": false
+          },
+          {
+            "runId": "3c2c6317-fda8-481b-966e-fff2ac3ac521",
+            "sourceId": "7d3a2c53-0b00-4942-bcc0-bb86ac39d3c3",
+            "status": "SUCCESS",
+            "received": 15,
+            "inserted": 0,
+            "revised": 0,
+            "warningCodes": [
+              "PDF_CONTENT_NOT_FETCHED",
+              "CONTENT_UNAVAILABLE",
+              "PUBLICATION_DATE_ONLY",
+              "WINDOW_ONLY"
+            ],
+            "errorCode": null,
+            "needsRecovery": false
+          }
+        ],
+        "postCount": 15
+      }
+    ],
+    "outboxCount": 0
+  },
+  "helperSafety": {
+    "checkedAt": "2026-12-29T10:11:52.705594+00:00",
+    "checksPassed": true,
+    "scans": [
+      {
+        "file": "ops/local/admin_browser_check.py",
+        "exitCode": 0,
+        "result": "Scan starting...\nScan finished.\nScanning C:\\TaiLieuHoc\\Project\\LatestEventSchool\\ops\\local\\admin_browser_check.py found no threats."
+      },
+      {
+        "file": "tests/e2e/local-admin-worker.mjs",
+        "exitCode": 0,
+        "result": "Scan starting...\nScan finished.\nScanning C:\\TaiLieuHoc\\Project\\LatestEventSchool\\tests\\e2e\\local-admin-worker.mjs found no threats."
+      }
+    ],
+    "pythonSyntaxPassed": true
+  },
+  "boundedCnttRetry": {
+    "export": "experiments/m04/20261229T102119Z_TuoitrekhoaCongngheThongtinSGU.json",
+    "collectedCount": 12,
+    "requestCount": 4,
+    "status": "WARNING",
+    "errorCode": null,
+    "warningCodes": [
+      "SOURCE_WARNING"
+    ],
+    "changesRealDatabase": false
+  },
+  "finalBrowserHelperReview": {
+    "defenderExitCode": 0,
+    "result": "found no threats",
+    "nodeSyntaxCheck": true,
+    "sha256": {
+      "ops/local/admin_browser_check.py": "f6e4745ffed3de2b249a9ed58c5032440b595ac45258f460968f02d252da6222",
+      "tests/e2e/local-admin-worker.mjs": "e876299eaf654689211c4618bbdc65efba65604a85067d41a51e268f0ae052e3"
+    }
+  },
+  "ciGuardsRerun": 31,
+  "remainingLimits": [
+    "Public Facebook window only; source warnings retained; no multi-day completeness/availability proof",
+    "Previous upstream parse failure recovered; root cause not reproduced or proven fixed",
+    "Local automatic scheduler disabled, manual sync tested; Telegram not activated (M07)",
+    "Training websites have no current adapter; no public deployment or remote CI run in this follow-up"
+  ]
+}

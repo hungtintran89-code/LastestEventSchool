@@ -1,8 +1,64 @@
 # chạy nền ứng dụng M01
 
+## bộ lọc cộng ĐRL (D-26)
+
+trên bảng tin chọn **Có thông tin cộng ĐRL**, chọn **Tất cả bài** để bỏ lọc. bộ lọc kết hợp với khoa/toàn trường và vẫn sắp mới → cũ; không kết luận từ 20 thẻ đang hiện.
+
+trong `/admin` → **Nhãn ĐRL**: đọc caption/link gốc, xem lý do/bằng chứng, nhập ghi chú rồi chọn Có/Không hoặc Trả về tự động. bài thiếu chữ để chờ kiểm tra, không gán false. danh sách duyệt tự quay về trang đầu sau sửa để tránh bỏ qua bài khi hàng chờ thay đổi.
+
+Compose dev bật riêng `APP_DRL_ENABLED=true`: mỗi 15 giây xử lý tối đa 50 bài cần phân loại từ DB, không gọi AI/Facebook. giữ `APP_SYNC_ENABLED=false` và Telegram tắt như trước. môi trường khác mặc định chưa bật worker; admin vẫn có thể bấm Phân loại bài đang chờ. khi đổi luật phải tăng `DrlClassifier.VERSION`; khi thay nội dung bài, nhãn cũ ngừng có hiệu lực ngay và override admin cần xét lại. nhãn có thể thay đổi giữa các trang; Làm mới để xem kết quả mới nhất.
+
+đặc tả tại [D-26](../../docs/13_DRL_FILTER.md), bằng chứng tại [M06-T07](../../progress/tasks/M06-T07.md).
+
 hai đường chạy dùng cùng phiên bản ở [toolchains.json](../toolchains.json). không cần PostgreSQL, Redis, tài khoản Facebook hoặc Telegram cho M01.
 
-## xem giao diện ngay trên máy anh
+## chạy stack đầy đủ trên máy anh (PostgreSQL 17 + Redis 8 + Backend + Frontend M06)
+
+khác với `preview.compose.yml` (chỉ là màn hình nền M01 không có DB), [dev.compose.yml](dev.compose.yml) dựng đủ 4 container cục bộ trên Docker Desktop (chỉ bind loopback `127.0.0.1:5173`, PostgreSQL lưu bền bằng volume `latestevent_local_pgdata`, mật khẩu lưu trong `ops/secrets/*.env` đã `.gitignore`):
+
+1. dừng bản preview M01 cũ (nếu đang giữ cổng `5173`):
+
+```powershell
+docker compose -f ops/local/preview.compose.yml down
+```
+
+2. tạo tự động mật khẩu DB/Redis/HMAC cục bộ (`ops/secrets/local.env`):
+
+```powershell
+python -B ops/local/dev_init.py
+```
+
+3. *(tùy chọn, cần khi muốn đăng nhập `/admin`)* tạo tài khoản quản trị riêng (`ops/secrets/admin.env`, chỉ lưu BCrypt hash):
+
+```powershell
+python -B ops/local/admin_credentials.py --username admin
+```
+
+4. khởi động cả 4 dịch vụ (dùng đúng image digest đã ghim):
+
+```powershell
+docker compose -f ops/local/dev.compose.yml up -d --pull never
+```
+
+5. *(tùy chọn)* nạp thử 48 bài mẫu lịch sử từ `experiments/facebook_archive.json` vào PostgreSQL local (chạy lặp an toàn, 0 outbox):
+
+```powershell
+python -B ops/local/dev_init.py --import-sample
+```
+
+6. mở trình duyệt:
+   - bảng tin sinh viên: **http://127.0.0.1:5173/**
+   - trang quản trị ẩn: **http://127.0.0.1:5173/admin**
+
+`dev.compose.yml` bật riêng `VITE_USE_POLLING=true` để Vite nhận thay đổi trên Windows/Docker bind mount. không bật mặc định cho CI/production. nếu đang chạy container cũ, chạy `docker compose -f ops/local/dev.compose.yml up -d --no-deps frontend --pull never`; không cần xóa DB/cache hoặc cài lại dependency. kiểm tra bản đang phục vụ từ web thật, không chỉ đọc file host.
+
+7. dừng khi xong (giữ nguyên dữ liệu DB; thêm `-v` nếu muốn xóa sạch volume DB local):
+
+```powershell
+docker compose -f ops/local/dev.compose.yml down
+```
+
+## xem giao diện ngay trên máy anh (preview nền M01)
 
 đã có backend JAR và frontend dependency từ M01, bật Docker Desktop rồi chạy tại root:
 
@@ -116,9 +172,21 @@ java -jar backend/target/latesteventschool-backend.jar --spring.profiles.active=
    - `GET http://127.0.0.1:8080/api/v1/sources`
    - `GET http://127.0.0.1:8080/api/v1/public-config`
 
-## GitHub CI (mô hình 1 Gate Job duy nhất)
+## GitHub CI (mô hình 1 Gate Job duy nhất, gọn ~10 cổng)
 
-[Application checks](../../.github/workflows/application-checks.yml) chạy song song các job con (`project-guards`, `frontend`, `backend`), nối sang `e2e` (proxy integration + Chromium E2E `tests/e2e/m06_e2e.py`) và kết thúc bằng **1 Gate Job duy nhất mang tên `application-checks`** (`if: always()`, kiểm tra chặt `needs.<job>.result == success` cho mọi job con). [Project checks](../../.github/workflows/project-checks.yml) vẫn giữ như workflow nhẹ kiểm tra kế hoạch/tài liệu nhanh.
+[Application checks](../../.github/workflows/application-checks.yml) chạy song song các job con (`project-guards`, `frontend`, `backend`), nối sang `e2e` (Chromium E2E `tests/e2e/m06_e2e.py`) và kết thúc bằng **1 Gate Job duy nhất mang tên `application-checks`** (`if: always()`, kiểm tra chặt `needs.<job>.result == success` cho mọi job con). [Project checks](../../.github/workflows/project-checks.yml) vẫn giữ như workflow nhẹ kiểm tra kế hoạch/tài liệu nhanh.
+
+## cấu hình & kiểm chứng M07 (Telegram và outbox bền)
+
+- chạy bộ test tự động M07 bằng HTTP mock cục bộ (không gọi Telegram thật): `python -B test/M07/run.py`
+- khi sẵn sàng cấp Bot Token (`@BotFather`) và kênh/chat test thật, tạo file bí mật cục bộ `ops/secrets/telegram.env` (đã `.gitignore`, không nhập token vào chat hoặc git):
+
+```powershell
+python -B ops/local/telegram_credentials.py
+docker compose -f ops/local/dev.compose.yml up -d backend
+```
+
+sau đó mở `http://127.0.0.1:5173/admin` → tab **Telegram** để bật mốc gửi bài mới (`activateFrom`) và bấm **Gửi tin thử [TEST]**.
 
 - **Ruleset trên GitHub chỉ cần khai báo đúng 1 required status check: `application-checks`.**
 - khi bổ sung CI cho các mốc sau (M07/M08…), chỉ cần thêm job con mới vào `application-checks.yml`, thêm tên job đó vào `needs` + vòng kiểm tra của gate job `application-checks` (được `check_application.py` kiểm tự động để không quên) — không cần sửa Ruleset trên GitHub.
@@ -141,6 +209,24 @@ python -B tests/e2e/m06_e2e.py
 báo cáo JSON được xuất tại `tests/reports/m06-e2e.json`. không mở port host, không gọi Facebook hay Telegram thật.
 
 repo anh cung cấp: [LastestEventSchool](https://github.com/hungtintran89-code/LastestEventSchool), private, nhánh `main`. đã nghiệm thu hai workflow trên main và PR #5; URL/commit/run ở [M01-T03](../../progress/tasks/M01-T03.md) và [evidence](../../progress/evidence/M01-github-validation.json). checkpoint sau M01 là M02-T01; không cần scaffold lại.
+# kiểm thử admin trên stack local
+
+## khi admin có nguồn nhập sẵn nhưng bảng tin vẫn trống
+
+bài trong archive vẫn được giữ; nguồn chưa gắn toàn trường/khoa sẽ không xuất hiện trong bộ lọc tương ứng. M06-T06 sửa luồng: **Danh mục khoa → thêm khoa → Nguồn tin → Sửa phạm vi → Kiểm chứng → Bật nguồn → Đồng bộ ngay**. Page SGU chọn toàn trường; Page CNTT gắn khoa CNTT. preview/kiểm chứng có thể làm trước khi gắn khoa; lưu/bật nguồn vẫn yêu cầu phạm vi. thêm lại Page đã có sẽ mở chỉnh sửa, không giả báo tạo một nguồn mới.
+
+`Bật nguồn` và `Đồng bộ ngay` chỉ khả dụng khi đủ điều kiện, kèm hướng dẫn ngay tại nguồn. `PARTIAL`/`FAILED` không còn báo như thành công; xem số bài đã giữ và mã lỗi trong Lịch sử & Checkpoint. nút Telegram vẫn chưa kích hoạt vì M07 chưa triển khai.
+
+để cho AI kiểm thử trực tiếp trên stack `dev.compose.yml` mà không đưa password vào command history hoặc file:
+
+```powershell
+python -B ops/local/admin_browser_check.py
+```
+
+nhập username/password trong terminal, giữ terminal mở khi có `Browser ready`; Ctrl+C dừng. Chromium dùng cùng web dev và DB hiện có, không mở thêm port; password chỉ qua STDIN/RAM. ảnh/kết quả nằm trong `.cache/local-admin-browser` đã bỏ Git; helper tự dừng tối đa sau 30 phút. không gửi password lại trong chat.
+
+thêm `--run-source-check` để tự chạy kịch bản kiểm chứng → bật (nếu đang tắt) → đồng bộ → lịch sử cho hai Page đã xác nhận, sau đó giữ browser trong RAM để kiểm tra tiếp (Ctrl+C dừng). kịch bản này cập nhật nguồn local, không xóa bài hoặc đổi mật khẩu. chỉ báo đạt khi đúng bản UI đang chạy và **lượt sync vừa bấm** có trạng thái SUCCESS, số đếm hợp lệ; PARTIAL/FAILED không được coi là đạt. `result-*.json` ghi kết quả từng kịch bản; browser còn mở sau một lượt failed để điều tra, nên không dùng exit code của phiên đang mở làm kết quả nghiệm thu.
+
 # lấy mẫu nguồn M04
 
 M05 bổ sung [runbook đồng bộ/admin/Redis](../../docs/12_M05_RUNBOOK.md): `python -B test/M05/run.py` kiểm offline trên PostgreSQL/Redis dùng một lần; `python -B ops/local/sync_trial.py --live` là nghiệm thu nguồn thật có cấp quyền riêng. không dùng lệnh sample M04 để giả đã ingest hoặc bật lịch sản phẩm.

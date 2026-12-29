@@ -1,6 +1,7 @@
 """End-to-end M06 real-browser E2E: PG17 + packaged backend JAR + built frontend/dist + Chromium."""
 
 from datetime import datetime, timedelta, timezone
+import argparse
 import json
 import os
 from pathlib import Path
@@ -160,11 +161,15 @@ def build_seed_sql():
         "https://ctsv.sgu.edu.vn/khoa-toan-seminar",
         now - timedelta(hours=2), now - timedelta(hours=2), "PRESENT", "SECOND",
     )
+    lines.append("UPDATE announcements SET content_text=content_text || ' Tham gia duoc cong DRL.' WHERE external_id='ext-1';")
     lines.append("COMMIT;")
     return "\n".join(lines) + "\n"
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--backend-jar', default='backend/target/latesteventschool-backend.jar', help='Reviewed build artifact inside this workspace; permits staged E2E without replacing the running local JAR.')
+    args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     report_path = ROOT / "tests/reports/m06-e2e.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -178,7 +183,9 @@ def main():
     }
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    jar = ROOT / "backend/target/latesteventschool-backend.jar"
+    jar = (ROOT / args.backend_jar).resolve()
+    if not jar.is_relative_to(ROOT.resolve()):
+        raise SystemExit('Backend artifact must stay inside the workspace')
     dist = ROOT / "frontend/dist"
     proxy_script = ROOT / "tests/e2e/static-proxy.mjs"
     e2e_script = ROOT / "tests/e2e/m06-e2e.mjs"
@@ -250,18 +257,18 @@ def main():
             "--spring.profiles.active=prod,data",
         ])
 
-        # Wait until Flyway V4 table exists (proving backend boot + migrations completed)
+        # Wait for the additive V5 DRL schema before seeding; keep existing migrations untouched.
         for _ in range(90):
             check = subprocess.run(
                 ["docker", "exec", db, "psql", "-U", "m06_e2e", "-d", "m06_e2e", "-tAc",
-                 "SELECT to_regclass('public.user_feedback')"],
+                 "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='announcements' AND column_name='has_drl'"],
                 capture_output=True, text=True, timeout=10,
             )
-            if check.returncode == 0 and check.stdout.strip() == "user_feedback":
+            if check.returncode == 0 and check.stdout.strip() == "1":
                 break
             time.sleep(0.5)
         else:
-            raise RuntimeError("Backend did not finish Flyway V4 migration in time")
+            raise RuntimeError("Backend did not finish Flyway V5 migration in time")
 
         # 3. Seed deterministic faculties, sources, and 25 announcements
         seed_sql = build_seed_sql()
