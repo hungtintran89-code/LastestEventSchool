@@ -48,7 +48,7 @@ def java_command(name, action):
             command += bind(module + "/target", "/workspace/" + module + "/target")
     command += bind(".cache/m2", "/cache/m2")
     command += bind(".cache/wrapper", "/cache/wrapper")
-    command += ["--env", "MAVEN_CONFIG=/tmp/m2", "--env", "MAVEN_USER_HOME=/cache/wrapper",
+    command += ["--env", "HOME=/tmp/home", "--env", "MAVEN_CONFIG=/tmp/m2", "--env", "MAVEN_USER_HOME=/cache/wrapper",
                 "--env", "MAVEN_OPTS=-Duser.home=/tmp/home -Djansi.tmpdir=/native", "--workdir", "/workspace"]
     goals = {"java-resolve": ["dependency:go-offline", "-DskipTests"],
              "java-tooling-resolve": ["-f", "/workspace/build-tools-pom.xml", "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:resolve"],
@@ -86,7 +86,9 @@ def frontend_command(name, action):
         "frontend-format": ["run", "format"],
         "frontend-check": ["run", "check"],
     }
-    return command + ["--env", "npm_config_cache=/cache/npm", "--env", "VITE_CACHE_DIR=/tmp/vite-cache",
+    return command + ["--env", "HOME=/tmp", "--env", "XDG_DATA_HOME=/tmp/.local/share",
+                      "--env", "XDG_CACHE_HOME=/tmp/.cache",
+                      "--env", "npm_config_cache=/cache/npm", "--env", "VITE_CACHE_DIR=/tmp/vite-cache",
                       "--workdir", "/workspace/frontend",
                       "--entrypoint", "npm", TOOLCHAINS["images"]["node"]] + commands[action]
 

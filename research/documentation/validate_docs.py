@@ -39,6 +39,14 @@ def main():
                 escaped.append(row)
             elif not destination.exists():
                 broken.append(row)
+            else:
+                rel_dest = destination.relative_to(ROOT).as_posix()
+                ephemeral = (
+                    (rel_dest.startswith("tests/reports/") and rel_dest != "tests/reports/README.md")
+                    or rel_dest.startswith((".cache/", "backend/target/", "crawler/target/", "frontend/dist/", "frontend/node_modules/"))
+                )
+                if ephemeral:
+                    broken.append({**row, "reason": "ephemeral/gitignored path breaks clean CI checkouts"})
     migration = json.loads((ROOT / "docs/archive/MIGRATION_MANIFEST.json").read_text(encoding="utf-8"))
     changed_archive = [entry["archive_path"] for entry in migration["documents"]
                        if hashlib.sha256((ROOT / entry["archive_path"]).read_bytes()).hexdigest() != entry["archived_sha256"]]

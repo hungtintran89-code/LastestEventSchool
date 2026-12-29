@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
@@ -52,12 +53,27 @@ public class FeedReadService {
 
   @Transactional(readOnly = true)
   public FeedPage listAnnouncements(Integer requestedLimit, UUID sourceId, String rawCursor) {
-    return listAnnouncements(requestedLimit, sourceId, null, rawCursor);
+    return listAnnouncements(requestedLimit, sourceId, List.of(), false, rawCursor);
   }
 
   @Transactional(readOnly = true)
   public FeedPage listAnnouncements(
       Integer requestedLimit, UUID sourceId, UUID facultyId, String rawCursor) {
+    return listAnnouncements(
+        requestedLimit,
+        sourceId,
+        facultyId == null ? List.of() : List.of(facultyId),
+        false,
+        rawCursor);
+  }
+
+  @Transactional(readOnly = true)
+  public FeedPage listAnnouncements(
+      Integer requestedLimit,
+      UUID sourceId,
+      List<UUID> facultyIds,
+      boolean commonOnly,
+      String rawCursor) {
     int limit = requestedLimit == null ? DEFAULT_LIMIT : requestedLimit;
     if (limit < MIN_LIMIT || limit > MAX_LIMIT) {
       throw new InvalidRequestException(
@@ -67,21 +83,29 @@ public class FeedReadService {
           "Parameter 'limit' must be an integer between 1 and 100.");
     }
 
-    faculties.requireExists(facultyId);
+    List<UUID> normalizedFaculties =
+        facultyIds == null
+            ? List.of()
+            : facultyIds.stream().filter(Objects::nonNull).distinct().sorted().toList();
+    if (commonOnly && !normalizedFaculties.isEmpty()) {
+      throw new InvalidRequestException(
+          "CONFLICTING_FACULTY_FILTER",
+          INVALID_REQUEST_TYPE,
+          "Conflicting faculty filter",
+          "Do not combine commonOnly with facultyIds.");
+    }
+
+    faculties.requireAllExist(normalizedFaculties);
     CursorCodec.FeedCursor cursor =
-        rawCursor == null ? null : cursorCodec.decode(rawCursor, sourceId, facultyId);
+        rawCursor == null
+            ? null
+            : cursorCodec.decode(rawCursor, sourceId, normalizedFaculties, commonOnly);
     Instant snapshotAt =
         cursor != null ? cursor.snapshotAt() : clock.instant().truncatedTo(ChronoUnit.MICROS);
 
     int fetchSize = limit + 1;
     List<AnnouncementEntity> fetched =
-        facultyId == null
-            ? queryRows(sourceId, snapshotAt, cursor, fetchSize)
-            : cursor == null
-                ? announcementRepository.findFirstVisiblePageByFaculty(
-                    facultyId, sourceId, snapshotAt, fetchSize)
-                : announcementRepository.findNextVisiblePageByFaculty(
-                    facultyId, sourceId, snapshotAt, cursor.displayTime(), cursor.id(), fetchSize);
+        queryRows(sourceId, normalizedFaculties, commonOnly, snapshotAt, cursor, fetchSize);
 
     boolean hasMore = fetched.size() > limit;
     List<AnnouncementEntity> pageRows = hasMore ? fetched.subList(0, limit) : fetched;
@@ -102,14 +126,37 @@ public class FeedReadService {
       nextCursor =
           cursorCodec.encode(
               new CursorCodec.FeedCursor(
-                  snapshotAt, last.displayTime(), last.getId(), sourceId, facultyId));
+                  snapshotAt,
+                  last.displayTime(),
+                  last.getId(),
+                  sourceId,
+                  normalizedFaculties,
+                  commonOnly));
     }
 
     return new FeedPage(items, nextCursor, snapshotAt);
   }
 
   private List<AnnouncementEntity> queryRows(
-      UUID sourceId, Instant snapshotAt, CursorCodec.FeedCursor cursor, int fetchSize) {
+      UUID sourceId,
+      List<UUID> facultyIds,
+      boolean commonOnly,
+      Instant snapshotAt,
+      CursorCodec.FeedCursor cursor,
+      int fetchSize) {
+    if (commonOnly) {
+      return cursor == null
+          ? announcementRepository.findFirstVisiblePageCommonOnly(sourceId, snapshotAt, fetchSize)
+          : announcementRepository.findNextVisiblePageCommonOnly(
+              sourceId, snapshotAt, cursor.displayTime(), cursor.id(), fetchSize);
+    }
+    if (!facultyIds.isEmpty()) {
+      return cursor == null
+          ? announcementRepository.findFirstVisiblePageByFaculties(
+              facultyIds, sourceId, snapshotAt, fetchSize)
+          : announcementRepository.findNextVisiblePageByFaculties(
+              facultyIds, sourceId, snapshotAt, cursor.displayTime(), cursor.id(), fetchSize);
+    }
     if (sourceId == null) {
       return cursor == null
           ? announcementRepository.findFirstVisiblePage(snapshotAt, fetchSize)

@@ -27,4 +27,14 @@ public class FacultyReadService {
   public void requireExists(UUID id) {
     if (id != null && !repository.existsById(id)) throw new FacultyNotFoundException();
   }
+
+  @Transactional(readOnly = true)
+  public void requireAllExist(Collection<UUID> ids) {
+    if (ids == null || ids.isEmpty()) return;
+    for (UUID id : ids) {
+      if (id == null || !repository.existsById(id)) {
+        throw new FacultyNotFoundException();
+      }
+    }
+  }
 }

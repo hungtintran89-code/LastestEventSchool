@@ -18,6 +18,9 @@ chỉ một admin, session cookie; **mọi API ghi cần CSRF**. endpoint công 
 | POST `/sources/{id}/sync` | không body; chạy đồng bộ có giới hạn, trả SyncReport |
 | GET `/sources/{id}/runs` | tối đa 30 run gần nhất, timestamp UTC, warnings là mảng mã an toàn |
 | GET `/sources/{id}/checkpoint` | trạng thái recovery/bootstrap/lượt thử kế; không trả cursor/scan nội bộ |
+| GET `/feedback` | danh sách tối đa 100 góp ý người dùng mới nhất (`?status=NEW\|READ\|ARCHIVED`) |
+| PUT `/feedback/{id}/status` | `{status: "NEW"\|"READ"\|"ARCHIVED"}`; cập nhật trạng thái xử lý và ghi audit |
+| DELETE `/feedback/{id}` | 204, xóa góp ý và ghi audit |
 
 SourceInput ví dụ (ID khoa phải lấy từ API, không dùng ID giả này khi chạy):
 

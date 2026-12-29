@@ -1,10 +1,8 @@
-# M06 — giao diện bảng tin
+# M06 — giao diện Stitch, góp ý nâng cấp và `/admin` ẩn
 
-phạm vi test: API thật, mobile, accessibility và E2E.
+phạm vi test: contract fixtures, unit/component FE (Vitest), API/DB/CSRF/rate-limit BE (JUnit trên PG17 + Redis) và E2E trình duyệt Chromium thật (desktop + mobile).
 
-- [kịch bản để bổ sung](TEST_CASES.md).
-- vị trí test tự động chính: `frontend/tests; tests/e2e`.
-- chưa có runner hoặc test tự động của milestone này. thêm test khi triển khai chức năng; không coi file kế hoạch là test đã chạy.
-
-JUnit/Vitest ở module để IDE, Maven và CI nhận đúng; test tích hợp bổ sung có thể viết tại đây rồi đăng ký command trong [test matrix](../../tests/test-matrix.json).
-
+- runner chuẩn: `python -B test/M06/run.py` (ủy quyền qua [runner.py](../runner.py)).
+- kịch bản & kết quả: [TEST_CASES.md](TEST_CASES.md).
+- vị trí test tự động chính: `frontend/tests`, `backend/src/test`, `tests/e2e`.
+- suite CI đã kích hoạt tại [test-matrix.json](../../tests/test-matrix.json) (`frontend-api-e2e`) và [.github/workflows/application-checks.yml](../../.github/workflows/application-checks.yml).

@@ -61,6 +61,15 @@ class ApplicationPolicyTest(unittest.TestCase):
         self.assertTrue(validate_npmrc(NPMRC.replace("ignore-scripts=true", "ignore-scripts=false")))
         self.assertTrue(validate_npmrc(NPMRC.replace("registry.npmjs.org", "evil.example")))
 
+    def test_enforces_single_gate_job_over_all_upstream_jobs(self):
+        self.assertTrue(validate_workflow(WORKFLOW.replace("if: always()", "# removed")))
+        unwired = WORKFLOW.replace(
+            "  application-checks:",
+            "  extra-job:\n    runs-on: ubuntu-24.04\n    steps:\n      - run: echo hi\n\n  application-checks:",
+        )
+        self.assertTrue(validate_workflow(unwired))
+        self.assertTrue(validate_workflow(WORKFLOW.replace("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9", "actions/upload-artifact@v7")))
+
 
 if __name__ == "__main__":
     unittest.main()

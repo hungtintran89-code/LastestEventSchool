@@ -7,7 +7,7 @@ ghi nhận kết quả chạy thực tế trên PostgreSQL 17.12 tạm và artif
 follow-up D-22/M03-T06 bổ sung `FacultyReadApiIT` (catalog, nguồn chung + khoa, phân trang không trùng, cursor gắn khoa/nguồn, input/unknown faculty và read-only routes), contract fixture `faculties.json` và cursor round-trip tương thích. kết quả mới ghi riêng ở [task M03-T06](../../progress/tasks/M03-T06.md); các số test và kết quả dưới đây là lịch sử trước follow-up, không tự đổi thành kết quả hiện hành.
 
 **Lệnh chạy:** `python -B test/M03/run.py`  
-**Bằng chứng:** [M03-validation.json](../../progress/evidence/M03-validation.json), [m02-database.json](../../tests/reports/m02-database.json), [m03-read-api-smoke.json](../../tests/reports/m03-read-api-smoke.json)
+**Bằng chứng:** [M03-validation.json](../../progress/evidence/M03-validation.json) (report tạm local: `tests/reports/m02-database.json`, `tests/reports/m03-read-api-smoke.json`)
 
 | mã | kiểm tra | kết quả mong đợi | thực tế / bằng chứng |
 | --- | --- | --- | --- |

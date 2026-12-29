@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:13:00+00:00",
-  "active_milestone": "M06",
-  "next_task": "M06-T01",
+  "updated_at": "2026-12-29T07:48:00+00:00",
+  "active_milestone": "M07",
+  "next_task": "M07-T01",
   "milestones": [
     {
       "id": "M00",
@@ -361,7 +361,7 @@
     {
       "id": "M06",
       "title": "giao diện Stitch và tích hợp bảng tin",
-      "status": "planned",
+      "status": "done",
       "depends_on": [
         "M03",
         "M05"
@@ -371,32 +371,62 @@
         {
           "id": "M06-T01",
           "title": "chuyển Stitch thành component và CSS build, bỏ runtime CDN",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M06-T01.md",
+            "frontend/src/app/styles.css",
+            "frontend/src/components/Icons.tsx",
+            "progress/evidence/M06-validation.json"
+          ]
         },
         {
           "id": "M06-T02",
           "title": "nối REST, phân trang, source status và Telegram config chưa bật",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M06-T02.md",
+            "backend/src/main/resources/db/migration/V4__user_feedback.sql",
+            "frontend/src/features/announcements/PublicFeedPage.tsx",
+            "frontend/src/features/announcements/FacultyPicker.tsx",
+            "frontend/src/features/feedback/FeedbackWidget.tsx",
+            "progress/evidence/M06-validation.json"
+          ]
         },
         {
           "id": "M06-T03",
           "title": "bổ sung loading/empty/error/stale, accessibility và mobile",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M06-T03.md",
+            "frontend/src/lib/format.ts",
+            "frontend/tests/unit/format.test.ts",
+            "progress/evidence/M06-validation.json"
+          ]
         },
         {
           "id": "M06-T04",
           "title": "test e2e với API, không chỉ chụp UI mock",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M06-T04.md",
+            "tests/e2e/m06_e2e.py",
+            "tests/e2e/m06-e2e.mjs",
+            "test/M06/run.py",
+            "test/M06/TEST_CASES.md",
+            "progress/evidence/M06-validation.json"
+          ]
         },
         {
           "id": "M06-T05",
           "title": "D-22: giao diện admin tối thiểu và kiểm thử phân quyền",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M06-T05.md",
+            "frontend/src/features/admin/AdminPage.tsx",
+            "frontend/src/app/App.tsx",
+            "frontend/tests/component/App.test.tsx",
+            "progress/evidence/M06-validation.json"
+          ]
         }
       ]
     },

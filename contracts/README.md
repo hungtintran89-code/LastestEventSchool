@@ -8,6 +8,13 @@ M02 sở hữu [OpenAPI v1](openapi/v1.json), SourceAdapter/SourcePost/SourcePag
 
 thêm field tùy chọn có thể tương thích. đổi tên/kiểu/ý nghĩa hoặc xóa field cần impact note, cập nhật producer/consumer/tests và version/migration khi cần. không để FE sửa mock một mình rồi coi API đã đổi.
 
+## impact note M06 — D-25 (OpenAPI 1.3.0, migration cộng thêm V4)
+
+- `GET /api/v1/announcements` và `GET /api/v1/sources` giữ nguyên `facultyId` cũ (tương thích ngược) và bổ sung tùy chọn cộng thêm: `facultyIds` (danh sách tối đa 20 UUID khoa phân tách bằng dấu phẩy, lọc nguồn `university_wide=true` **hoặc** gắn ít nhất một khoa trong danh sách) và `commonOnly=true` (chỉ lọc nguồn `university_wide=true`). truyền đồng thời tham số xung đột (`facultyId` + `facultyIds`, hoặc `commonOnly=true` kèm khoa) trả HTTP 400 `CONFLICTING_FACULTY_FILTER`.
+- cursor v1 mở rộng payload nội bộ với `cs` (danh sách khoa đã chuẩn hóa) và `co` (`commonOnly`), giữ `MAX_PAYLOAD_BYTES=1024` và tương thích cursor cũ; đổi phạm vi khoa bắt buộc bắt đầu lại trang 1, dùng cursor của phạm vi khác bị từ chối HTTP 400 `INVALID_CURSOR`.
+- bổ sung endpoint góp ý nâng cấp công khai `POST /api/v1/feedback` (`201 Created`, trả `FeedbackReceipt`, xem fixture [feedback-receipt.json](fixtures/feedback-receipt.json)), giới hạn tần suất 3 lượt/15 phút/IP (HTTP 429 kèm `Retry-After: 900`), bẫy bot ẩn `website`, kiểm tra độ dài/ký tự điều khiển.
+- bổ sung migration cộng thêm [V4__user_feedback.sql](../backend/src/main/resources/db/migration/V4__user_feedback.sql) (không sửa V1/V2/V3) lưu bảng `user_feedback` và 3 endpoint quản trị dưới `/api/admin/feedback` (cần session + CSRF, ghi `admin_audit_events`): [hợp đồng admin](admin-api.md). các endpoint đọc `/api/v1/announcements|sources|faculties|public-config` vẫn giữ nguyên chỉ đọc (405 cho phương thức ghi).
+
 ## impact note M05
 
 - public DTO `Announcement` thêm `publicationPrecision` = `SECOND` / `DAY` / `UNKNOWN`, có ở mọi response mới. DAY chỉ được hiện ngày; UNKNOWN dùng ngày phát hiện và ghi rõ nhãn. Flyway V3 bổ sung precision vào bài/revision, không đổi V1/V2. fixture và kiểm tra DTO cùng cập nhật; FE nghiệp vụ chưa code, M06 phải dùng field này.

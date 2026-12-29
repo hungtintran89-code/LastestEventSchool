@@ -3,7 +3,9 @@ package vn.sgunotice.controller;
 import java.security.Principal;
 import java.util.*;
 import org.springframework.context.annotation.Profile;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import vn.sgunotice.dto.*;
 import vn.sgunotice.service.*;
@@ -19,12 +21,16 @@ public class AdminController {
 
   public record EnabledInput(boolean enabled, long version) {}
 
+  public record FeedbackStatusInput(String status) {}
+
   private final SourceAdminService admin;
   private final SyncService sync;
+  private final FeedbackService feedback;
 
-  public AdminController(SourceAdminService admin, SyncService sync) {
+  public AdminController(SourceAdminService admin, SyncService sync, FeedbackService feedback) {
     this.admin = admin;
     this.sync = sync;
+    this.feedback = feedback;
   }
 
   @GetMapping("/faculties")
@@ -88,5 +94,23 @@ public class AdminController {
   @GetMapping("/sources/{id}/checkpoint")
   public Map<String, Object> checkpoint(@PathVariable UUID id) {
     return admin.checkpoint(id);
+  }
+
+  @GetMapping("/feedback")
+  public List<AdminFeedbackView> feedbackList(
+      @RequestParam(name = "status", required = false) String status) {
+    return feedback.listForAdmin(status);
+  }
+
+  @PutMapping(value = "/feedback/{id}/status", consumes = MediaType.APPLICATION_JSON_VALUE)
+  public AdminFeedbackView updateFeedbackStatus(
+      @PathVariable UUID id, @RequestBody FeedbackStatusInput input, Principal p) {
+    return feedback.updateStatus(id, input == null ? null : input.status(), p.getName());
+  }
+
+  @DeleteMapping("/feedback/{id}")
+  public ResponseEntity<Void> deleteFeedback(@PathVariable UUID id, Principal p) {
+    feedback.delete(id, p.getName());
+    return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
   }
 }

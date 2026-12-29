@@ -33,15 +33,18 @@ import vn.sgunotice.service.InvalidRequestException;
 public class ApiExceptionHandler {
   @ExceptionHandler(vn.sgunotice.service.OperationException.class)
   public ResponseEntity<ProblemView> handleOperation(vn.sgunotice.service.OperationException ex) {
-    return ResponseEntity.status(ex.status())
-        .contentType(PROBLEM_JSON)
-        .body(
-            new ProblemView(
-                URI.create("https://sgunotice.invalid/problems/operation"),
-                "Operation could not be completed",
-                ex.status(),
-                "Check the safe error code and source status.",
-                ex.code()));
+    ResponseEntity.BodyBuilder builder =
+        ResponseEntity.status(ex.status()).contentType(PROBLEM_JSON);
+    if (ex.status() == 429) {
+      builder.header(HttpHeaders.RETRY_AFTER, "900");
+    }
+    return builder.body(
+        new ProblemView(
+            URI.create("https://sgunotice.invalid/problems/operation"),
+            "Operation could not be completed",
+            ex.status(),
+            "Check the safe error code and source status.",
+            ex.code()));
   }
 
   @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)

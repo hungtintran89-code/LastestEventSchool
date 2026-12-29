@@ -25,18 +25,35 @@ public class PublicQueryService {
   }
 
   public FeedPage feed(Integer limit, UUID source, UUID faculty, String cursor) {
+    return feed(limit, source, faculty == null ? List.of() : List.of(faculty), false, cursor);
+  }
+
+  public FeedPage feed(
+      Integer limit, UUID source, List<UUID> facultyIds, boolean commonOnly, String cursor) {
+    List<UUID> sorted =
+        facultyIds == null
+            ? List.of()
+            : facultyIds.stream().filter(Objects::nonNull).distinct().sorted().toList();
     return cache.get(
-        "feed:" + limit + ":" + source + ":" + faculty + ":" + cursor,
+        "feed:" + limit + ":" + source + ":" + commonOnly + ":" + sorted + ":" + cursor,
         FeedPage.class,
-        () -> feed.listAnnouncements(limit, source, faculty, cursor));
+        () -> feed.listAnnouncements(limit, source, sorted, commonOnly, cursor));
   }
 
   public List<SourceView> sources(UUID faculty) {
+    return sources(faculty == null ? List.of() : List.of(faculty), false);
+  }
+
+  public List<SourceView> sources(List<UUID> facultyIds, boolean commonOnly) {
+    List<UUID> sorted =
+        facultyIds == null
+            ? List.of()
+            : facultyIds.stream().filter(Objects::nonNull).distinct().sorted().toList();
     return List.of(
         cache.get(
-            "sources:" + faculty,
+            "sources:" + commonOnly + ":" + sorted,
             SourceView[].class,
-            () -> sources.listSources(faculty).toArray(SourceView[]::new)));
+            () -> sources.listSources(sorted, commonOnly).toArray(SourceView[]::new)));
   }
 
   public List<FacultyView> faculties() {
