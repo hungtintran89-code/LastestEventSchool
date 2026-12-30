@@ -1,0 +1,13 @@
+[Unit]
+Description=LatestEventSchool pull-based CD deployer
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tin
+Group=tin
+WorkingDirectory=/opt/latesteventschool
+ExecStart=/opt/latesteventschool/deploy.sh
+NoNewPrivileges=true
+PrivateTmp=true

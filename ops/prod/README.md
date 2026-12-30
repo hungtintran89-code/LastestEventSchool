@@ -123,3 +123,27 @@ python -B research/documentation/validate_docs.py
 14 test ops, 201 JUnit và 3 test recovery M07 đã chạy đạt trong phiên này. chưa chạy lại FE/E2E vì không sửa FE/DTO. chưa có Named Tunnel/domain cố định, CD tự động/rollback image hoặc cảnh báo qua kênh bên ngoài. chọn metrics nhẹ trong đợt này; không đăng ký dịch vụ trả phí. interruption giữa batch/spool khi job đang chạy vẫn cần bài diễn tập riêng; restart backend sau bootstrap không thay thế phép kiểm đó.
 
 [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) tạo hostname tạm; dừng tiến trình thì URL ngừng hoạt động, tạo tunnel mới sẽ đổi hostname. cron/host không sleep không tự biến Quick Tunnel thành địa chỉ production cố định.
+
+
+## GHCR Pull-based CD & rollback (M08-T03)
+
+luồng phát hành tự động không cần mở cổng SSH ra GitHub và không lưu SSH private key trên GitHub Secrets:
+
+1. khi `Application checks` xanh trên `main`, workflow `.github/workflows/release-cd.yml` build image **Java 21 JRE** bất biến từ `ops/prod/Dockerfile` (base `eclipse-temurin@sha256:c862c5...` ghim trong `ops/toolchains.json`, gồm `/app/backend.jar` + `/app/frontend-dist`, tuyệt đối không chứa secret) và đẩy lên `ghcr.io/hungtintran89-code/lastesteventschool:<vYYYYMMDD-HHMM-shortsha>` cùng `:latest`.
+2. trên server, `/opt/latesteventschool/deploy.sh` (chạy tay hoặc qua `systemd` timer `sgu-notice-cd.timer` mỗi 5 phút):
+   - khóa `flock`, kéo image từ `ghcr.io` (không cần PAT nếu package GHCR đặt `Public`; chỉ tạo `/opt/latesteventschool/secrets/ghcr.env` quyền `600` nếu chuyển sang `Private`).
+   - so sánh `Image ID` với bản đang chạy trong `/opt/latesteventschool/.env` (trùng thì thoát sạch, 0 downtime).
+   - trích `/app/frontend-dist` ra `/opt/latesteventschool/frontend` bằng `docker create` + `docker cp` (không chạy lệnh lạ, `chmod 755/644`) cho Nginx trên host phục vụ.
+   - gọi `backup.sh` (`maintenance.py`), lưu snapshot bản cũ vào `/opt/latesteventschool/previous/`, ghim digest `@sha256:...` mới vào `.env`, chạy `docker compose up -d --force-recreate backend`, kiểm `/actuator/health` (`UP`) + Nginx (`/` 200, `/api/v1/sources` 200, `/actuator/health` 404).
+   - lỗi smoke gate thì tự động rollback về đúng digest image cũ và gửi cảnh báo Telegram Ops (nếu cấu hình `/opt/latesteventschool/secrets/ops-alert.env`).
+3. rollback chủ động 1 lệnh: `/opt/latesteventschool/rollback.sh` (lưu ý: không tự hoàn tác migration DB).
+
+bật timer tự pull mỗi 5 phút trên VM (`sudo` chạy 1 lần):
+
+```bash
+sudo cp /opt/latesteventschool/systemd/sgu-notice-cd.service /etc/systemd/system/
+sudo cp /opt/latesteventschool/systemd/sgu-notice-cd.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now sgu-notice-cd.timer
+systemctl list-timers sgu-notice-cd.timer
+```

@@ -2,7 +2,8 @@ name: latestevent-prod
 
 # Production Docker Compose for VM / VPS behind host Nginx + Cloudflare Tunnel (M08).
 # PostgreSQL and Redis stay strictly on an internal Docker network (no host ports).
-# Backend binds loopback 127.0.0.1:8080 only so host Nginx is the sole entry point.
+# Backend pulls immutable JRE 21 image from GHCR (pinned by digest via /opt/latesteventschool/.env)
+# and binds loopback 127.0.0.1:8080 only so host Nginx is the sole entry point.
 services:
   postgres:
     image: postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
@@ -71,7 +72,7 @@ services:
     networks: [internal]
 
   backend:
-    image: maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+    image: ${APP_IMAGE:-ghcr.io/hungtintran89-code/lastesteventschool:latest}
     restart: unless-stopped
     depends_on:
       postgres:
@@ -102,16 +103,7 @@ services:
       APP_SYNC_SPOOL_DIR: /var/lib/sgunotice/spool
       # Always true in production behind HTTPS (Cloudflare Tunnel / TLS).
       APP_ADMIN_COOKIE_SECURE: "true"
-    entrypoint: [java]
-    command:
-      - -Xms128m
-      - -Xmx384m
-      - -XX:+UseSerialGC
-      - -jar
-      - /app/backend.jar
-      - --spring.profiles.active=prod,data
     volumes:
-      - /opt/latesteventschool/app/latesteventschool-backend.jar:/app/backend.jar:ro
       - /opt/latesteventschool/spool:/var/lib/sgunotice/spool:rw
     ports:
       - 127.0.0.1:8080:8080
