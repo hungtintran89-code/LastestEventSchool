@@ -17,7 +17,10 @@ function statusDotClass(source: SourceItem): string {
 
 export function SourceSidebar({ sources, loading, error }: SourceSidebarProps) {
   return (
-    <section className="side-card" aria-labelledby="sources-heading">
+    <section
+      className="side-card side-card--accent-head"
+      aria-labelledby="sources-heading"
+    >
       <div className="side-card-head">
         <h2 id="sources-heading" className="side-card-title">
           Nguồn đang theo dõi
