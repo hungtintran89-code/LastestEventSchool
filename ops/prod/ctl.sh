@@ -14,8 +14,6 @@ CD_TIMER="sgu-notice-cd.timer"
 LOCAL_ORIGIN="http://127.0.0.1:80"
 HEALTH_URL="http://127.0.0.1:8080/actuator/health"
 
-mkdir -p "${LOG_DIR}"
-
 log() {
   printf '%s [sgu] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"
 }
@@ -26,6 +24,7 @@ die() {
 }
 
 acquire_lock() {
+  mkdir -p "${LOG_DIR}"
   exec 9>"${LOCK_FILE}"
   if ! flock -n 9; then
     die "Mot lenh sgu khac dang chay (${LOCK_FILE}); vui long doi vai giay."
