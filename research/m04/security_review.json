@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-29T20:54:47.589259+00:00",
-  "jarSha256": "54934e3b34c569a6197939c716a25595e5da3e9c73776e5681106470ecdda389",
+  "reviewedAt": "2026-12-30T03:53:48.931629+00:00",
+  "jarSha256": "e03990022153e709fb2e2f13c51f97679c19d9cf5392b78e9a0de715942c2114",
   "defenderExitCode": 0,
   "defenderResult": "found no threats",
-  "defenderVersion": "CurrentVersion",
+  "defenderVersion": "4.18.26110.10-0",
   "runtimeAuditPassed": true,
   "runtimeAdvisoryCount": 0,
   "runtimePackagesAudited": 90,
@@ -96,7 +96,7 @@
     "backend/src/main/java/vn/sgunotice/repository/RuntimeSettingsRepository.java": "21dbd0525e767a4088a5750901a3548a4203c171e61056a19126c5a0afb8180c",
     "backend/src/main/java/vn/sgunotice/repository/SourceRepository.java": "79f4d561f568a1d51d05e985dd1971d8746e1c3516f2defd6c5bb708798d529e",
     "backend/src/main/java/vn/sgunotice/repository/SubscriptionRepository.java": "ffa5e78e3498e344c400e2cf5d6f9e75c53ebc960e23e10083c0890227b186bb",
-    "backend/src/main/java/vn/sgunotice/repository/SyncDataRepository.java": "64763fd7cbbed78f02a7445ab3700245e638bdf59e2cc3827a71a6de08ef9bc0",
+    "backend/src/main/java/vn/sgunotice/repository/SyncDataRepository.java": "9a8181e7d9bd14c3702b8de74c85e090e69704355a3a7be14c47734e721760ac",
     "backend/src/main/java/vn/sgunotice/repository/SyncStore.java": "e51897de2cc6483755926d30b80435d8ae6daea9a586335494c14061bd6f0846",
     "backend/src/main/java/vn/sgunotice/repository/TelegramOutboxRepository.java": "2d5627a2a27c8245600790c6655ab72f2ada6f2c7f8d7d4bd761448f6bc27484",
     "backend/src/main/java/vn/sgunotice/service/ArchiveImportException.java": "5ec42d4c4afc28d090ab3e6f77401e3681d1302c6eef5aa9b755fa1a91d85db4",
@@ -126,7 +126,7 @@
     "backend/src/main/java/vn/sgunotice/service/SourceGateway.java": "375f359ee590af993dce5e38c929abdd9f7a2425616c80ab67e1e485b9abffb5",
     "backend/src/main/java/vn/sgunotice/service/SourceStatusService.java": "5823c4b0b93d0c443a65716f360cd7ea14e54bfd6eac3c89656822edc0db569a",
     "backend/src/main/java/vn/sgunotice/service/SubscriptionNotificationService.java": "3a156c1cb22d41b1097e41ce4399d6d4691177043eeb0166b4c968f493417f73",
-    "backend/src/main/java/vn/sgunotice/service/SyncService.java": "902e290f1553b704000c4881d7703f20b1fa8856300dbc5508ab0ff54c6a46ce",
+    "backend/src/main/java/vn/sgunotice/service/SyncService.java": "8c972a832df16962b2bad8ad859824058d193830bac2a54f4fb34d63f2b9ae7b",
     "backend/src/main/java/vn/sgunotice/service/SyncSpool.java": "a9fe34339965150d9d7ffeae83ace21e432bda72d67b260f29baf7b9b45bdbaf",
     "backend/src/main/java/vn/sgunotice/service/TelegramBotClient.java": "8b9a733780e002617069eee2e3e72df0c94c6cf44c5758a9074d623e0b0b0054",
     "backend/src/main/java/vn/sgunotice/service/TelegramMessageFormatter.java": "db50e81160c0e43b4c83a53cc001986e41aab0322f5701a963229c4f046a1835",
@@ -148,9 +148,10 @@
     "crawler/pom.xml": "9b2c02a01a58624cec154359019a2122e7246e86e079efa73e0b411a6ad7c2cf",
     "crawler/src/main/java/vn/sgunotice/crawler/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "crawler/src/main/java/vn/sgunotice/crawler/cli/CollectSample.java": "728cbd09b7a352f391a12ae58a75eb9f1cf40024b299d1393be039c9bd78ea8a",
-    "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookAdapter.java": "60a5643568edfc7fb02399c4ffc0be8814941a4309542e72a291704c45b4a2da",
+    "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookAdapter.java": "e707d6ca4476fb547657cded279aedd76cb4f8c56bf031b1eba5d496c65fe867",
     "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookPageAddress.java": "42618fcbcdcdd3d1c6318b4e61f054b22e6364d92f821101b8569e6cccef72d2",
-    "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookParser.java": "9df6cd17e29fbe1066ee73bdea3c27cad6eccace9fc1cdebe21a5ceede159ddb",
+    "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookParser.java": "c6683c6afc3a64bb2ff7fc2e743e86a732fbc00ab9e86e53b1ce010e7b1a8f7e",
+    "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookPostIdentity.java": "d0a3b59727724eaba70d1540ce1a15c70d2a7ce7a6f83360ea607076968bd61a",
     "crawler/src/main/java/vn/sgunotice/crawler/model/ContentState.java": "177a740e4a1b7c18eee5bbb3a297296c00930ba4b16df26180bb71bb9c8e7f04",
     "crawler/src/main/java/vn/sgunotice/crawler/model/MediaReference.java": "0ba0f9d848136df2c8aee50b56cbfd47eb93f0c694bbe6b91e8089fe27b7ec73",
     "crawler/src/main/java/vn/sgunotice/crawler/model/PublicationPrecision.java": "288d8d0d716f1dbd03ca637e787445d3f7ccede8128265df0518f7fb16499c5e",
@@ -167,6 +168,7 @@
     "crawler/src/main/resources/META-INF/LICENSE.facebook-upstream": "673fc3664e8dfe80e3426f8ab0d35e05acf089432de5b5696d971d582505fb4d",
     "crawler/src/main/resources/META-INF/NOTICE.facebook": "eb135441ec452b0c3fd8e1da9bb55e5f2ce8dd50c5f6dd1c81f9320a17092fc4",
     "crawler/src/main/resources/facebook/variables.json": "ba122a424335bb10aa4723ff5dfa47f338a0f95116e396c100caa6fbad5c5ea8",
+    "crawler/src/test/java/vn/sgunotice/crawler/FacebookPostIdentityTest.java": "38989ec64d1db595fa19d48978bff00fdba2aadb2fb1a40d536f29ab526b9dfd",
     "ops/local/admin_browser_check.py": "f6e4745ffed3de2b249a9ed58c5032440b595ac45258f460968f02d252da6222",
     "ops/local/admin_credentials.py": "ec5d258c95e3f47fab5728c0b636948624b62ed3d46e06c65d182531c885aaec",
     "ops/local/ai_credentials.py": "58ac8f2881eabe876f35804525dfd2700881730056a5c67d8626c69bbd80672e",
@@ -175,10 +177,13 @@
     "ops/local/dev_init.py": "a4f6055550efa14af96f7256efef3721c651d5a680159e061f8789a86d977fca",
     "ops/local/foundation.py": "48d1b2bafd46c2b6cf00a6a335d064c0e1af5ececfac21c1adececf66ebcd800",
     "ops/local/mail_credentials.py": "c62d4bb6fc88ff85310ba6aa3b8db3554135edeeb63b01d38d869b32812c41c5",
+    "ops/local/recover_facebook_links.py": "40cfb9ddaf27a9f3818d5426eeaef79afbc1f9eef1bb3661d6a7a836c5ce9683",
     "ops/local/sync_trial.py": "53f6929a599cdb9c184f653217090c42ed844f8b7accdb4ba3920ee567950903",
     "ops/local/telegram_credentials.py": "cc44f0f4527b5c8c4afb6638a8c2038978ba9f379bbb2eb0040db7ff0928f801",
+    "ops/security/audit_maven.py": "adf6bed01df7bb4b953dab088a83d4f83ef9cd333daa437ddef92247e7361465",
     "ops/toolchains.json": "eaf40d0f21b01d63b52ed7ca8571ce8e7e8e966da1d41b2ddc37b4b65e2d782c",
-    "pom.xml": "5e6b59a29090fc0e88005b3fc01e7875e74cf220edfd3a74ec88651197e65ea7"
+    "pom.xml": "5e6b59a29090fc0e88005b3fc01e7875e74cf220edfd3a74ec88651197e65ea7",
+    "tests/integration/test_facebook_link_recovery.py": "4b47b2c0120d5303cd7d4e0cfafebacfc50fcad3c22fe2a422aca5eb1c58b26d"
   },
   "limits": [
     "Local review record, not a malware-free certificate or signature protecting against edits to both files and record",
@@ -187,6 +192,6 @@
     "Hybrid Facebook reader combines anonymous GraphQL + official plugins/page.php timelinePosts; older historical posts beyond anonymous windows remain bounded"
   ],
   "launcherRescannedAt": "2026-12-29T20:54:47.589259+00:00",
-  "jarReviewedAt": "2026-12-29T20:54:47.589259+00:00",
-  "jarReviewReason": "M07-T05 complete (D-28..D-30, D-32): hybrid Facebook GraphQL + official Page Plugin collector with zero-duplicate & zero-false-revision deduplication/upgrade, instant async Telegram/Email dispatch on new posts & confirmed +DRL (0.08s live Gmail verified), encrypted live /admin settings (Flyway V7), CLI-safe TelegramScheduler, and customer UX fixes; 193/193 JUnit, 44/44 Vitest, 31/31 CI guards, real Chromium E2E pass, OSV 90 packages 0 findings, Defender 171 staged files exit 0 / found no threats."
+  "jarReviewedAt": "2026-12-30T03:53:48.931629+00:00",
+  "jarReviewReason": "M07-T06 / D-33 final: full-caption Facebook identity, no time/prefix dedup; same photo does not override different captions. Prior broad 200 JUnit passed, final focused 49 JUnit plus package passed; exact final bundle Defender exit 0/no threats and OSV 90 packages/0 findings. Anonymous source windows remain bounded."
 }

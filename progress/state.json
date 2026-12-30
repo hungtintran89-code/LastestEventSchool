@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T20:56:00+00:00",
+  "updated_at": "2026-12-30T03:55:04.456779+00:00",
   "active_milestone": "M08",
   "next_task": "M08-T01",
   "milestones": [
@@ -524,6 +524,18 @@
             "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookAdapter.java",
             "frontend/src/features/telegram/NotificationSubscribeCard.tsx"
           ]
+        },
+        {
+          "id": "M07-T06",
+          "title": "D-33: sửa bỏ bài Facebook cùng giờ, đối chiếu đầy đủ nội dung và phục hồi 4 link bị sót",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M07-T06.md",
+            "progress/evidence/M07-T06-validation.json",
+            "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookPostIdentity.java",
+            "tests/integration/test_facebook_link_recovery.py",
+            "experiments/m07/20261230_missing_link_posts.json"
+          ]
         }
       ]
     },
@@ -546,7 +558,7 @@
             "progress/M08_INPUTS.md",
             "progress/evidence/M08-review.json"
           ],
-          "reason": "Theo chỉ đạo mới: làm từng bước Cloudflare trước, chờ anh cho biết tên miền hiện có; máy server-notice đã xác nhận. Anh tự chạy sudo; chưa chốt uptime/Tunnel/backup ngoài máy."
+          "reason": "Anh đã chọn Quick Tunnel/link tạm miễn phí và SSH vào VM được; tiếp tục từng bước, hiện chờ kết quả sudo apt update trước khi cài cloudflared. Uptime, hostname production, CD và backup ngoài máy chưa nghiệm thu."
         },
         {
           "id": "M08-T02",
@@ -612,7 +624,7 @@
       "affects": [
         "M08"
       ],
-      "detail": "Đã chốt server-notice + Cloudflare + giữ DB + admin internet + CD tự động. SSH đọc được Debian 13.8/2 CPU/~4 GB RAM/~52 GB trống; sudo cần anh tự chạy. Bước hiện tại chỉ hỏi tên miền Cloudflare, làm xong từng bước mới vào VM/Nginx. Uptime, Tunnel, backup ngoài máy và cảnh báo còn mở."
+      "detail": "Đã chốt server-notice + Quick Tunnel miễn phí để thử + giữ DB + admin internet + CD tự động. Anh tự chạy sudo, đã SSH vào VM; chờ kết quả sudo apt update rồi mới hướng dẫn cloudflared từng bước. Chưa có hostname ổn định/uptime/backup ngoài máy/CD thật được nghiệm thu."
     },
     {
       "id": "B-02",
@@ -628,7 +640,7 @@
       "affects": [
         "M09"
       ],
-      "detail": "Java đã port và lấy mẫu thật được cả hai Page; API còn cảnh báo nguồn. chưa đo độ bao phủ/ổn định nhiều ngày để nghiệm thu production, không cam kết đủ 99%."
+      "detail": "D-33 đã sửa dedup theo giây/prefix và phục hồi 4 link askITwithERIC bằng metadata PARTIAL, ngày đăng chưa biết; API/phân trang đã kiểm chứng. Facebook ẩn danh/plugin vẫn có cửa sổ giới hạn; chưa đo bao phủ/ổn định nhiều ngày, không cam kết đủ 99%."
     },
     {
       "id": "B-04",

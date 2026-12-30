@@ -9,6 +9,8 @@
 
 ## chỉ đạo mới nhất ngày 30/12/2026
 
+**checkpoint cập nhật sau M07-T06:** anh đã đồng ý dùng Quick Tunnel/link tạm miễn phí và xác nhận SSH vào VM được. em mới hướng dẫn `sudo apt update`, chưa nhận kết quả; chưa hướng dẫn/cài `cloudflared`. sau khi xử lý lỗi Facebook, tiếp tục đúng bước này; không hỏi lại domain như đầu vào bắt buộc của bản chạy thử. hostname ổn định/production vẫn chưa giải quyết.
+
 - **làm từng phần, Cloudflare trước → VM → Nginx rồi mới các phần sau**, chờ anh hoàn thành từng bước, không triển khai gộp hoặc chạy công việc độc lập hàng loạt.
 - anh tự chạy lệnh cài đặt có sudo; không yêu cầu mật khẩu trong chat.
 - SSH chỉ đọc đã xác nhận Debian 13.8 x86_64, 2 CPU, 3921 MiB RAM, khoảng 52 GiB ổ trống, swap 3168 MiB. Docker/Nginx/cloudflared chưa có; tài khoản SSH không có sudo không tương tác. chưa cài/sửa gì trên VM.

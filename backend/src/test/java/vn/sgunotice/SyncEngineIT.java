@@ -673,4 +673,86 @@ class SyncEngineIT {
     assertThat(rows.get(1).get("canonical_url"))
         .isEqualTo("https://www.facebook.com/TestUniversity/posts/1834886905308299");
   }
+
+  @Test
+  void sameSecondAndSameOpeningNeverOverwritePostsAndLegacyAliasesUpgradeIdempotently() {
+    var s = source();
+    String opening = "Thông báo mới dành cho sinh viên trong khoa: ".repeat(4);
+    Instant time = clock.instant().minusSeconds(60);
+    SourcePost legacy = identityPost("plugin-" + time.getEpochSecond(), opening + "A", time);
+    SourcePost graphB = identityPost("200000000002", opening + "B", time);
+    fake.fetch =
+        c ->
+            new SourcePage(
+                List.of(legacy, graphB), null, SourcePage.Boundary.END_REPORTED, List.of());
+    assertThat(sync.run(s.id(), false).inserted()).isEqualTo(2);
+    UUID oldId =
+        jdbc.queryForObject(
+            "SELECT id FROM announcements WHERE external_id=?", UUID.class, legacy.externalId());
+    SourcePost pluginA = identityPost("plugin-v2-alpha", opening + "A", time);
+    SourcePost pluginC = identityPost("plugin-v2-charlie", opening + "C", time);
+    fake.fetch =
+        c ->
+            new SourcePage(
+                List.of(pluginA, graphB, pluginC),
+                null,
+                SourcePage.Boundary.END_REPORTED,
+                List.of());
+    assertThat(sync.run(s.id(), false).inserted()).isEqualTo(1);
+    assertThat(sync.run(s.id(), false).inserted()).isZero();
+    assertThat(posts()).isEqualTo(3);
+    assertThat(
+            jdbc.queryForObject(
+                "SELECT id FROM announcements WHERE external_id='plugin-v2-alpha'", UUID.class))
+        .isEqualTo(oldId);
+    assertThat(jdbc.queryForObject("SELECT count(*) FROM announcement_revisions", Long.class))
+        .isZero();
+  }
+
+  @Test
+  void completeContentAliasDoesNotDependOnDateAndAmbiguousOrBlankContentIsKeptSeparate() {
+    var s = source();
+    Instant time = clock.instant().minusSeconds(60);
+    SourcePost plugin =
+        identityPost("plugin-v2-alpha", "Nội dung chính xác để ghép hai nguồn", time);
+    fake.fetch =
+        c -> new SourcePage(List.of(plugin), null, SourcePage.Boundary.END_REPORTED, List.of());
+    sync.run(s.id(), false);
+    SourcePost graph = identityPost("200000000001", plugin.content(), time.minusSeconds(172800));
+    fake.fetch =
+        c -> new SourcePage(List.of(graph), null, SourcePage.Boundary.END_REPORTED, List.of());
+    assertThat(sync.run(s.id(), false).inserted()).isZero();
+    assertThat(posts()).isEqualTo(1);
+
+    SourcePost graphTwin = identityPost("200000000002", graph.content(), time);
+    fake.fetch =
+        c ->
+            new SourcePage(
+                List.of(graph, graphTwin), null, SourcePage.Boundary.END_REPORTED, List.of());
+    sync.run(s.id(), false);
+    SourcePost ambiguous = identityPost("plugin-v2-ambiguous", graph.content(), time);
+    SourcePost blank = identityPost("200000000003", "", time);
+    SourcePost blankPlugin = identityPost("plugin-v2-blank", "", time);
+    fake.fetch =
+        c ->
+            new SourcePage(
+                List.of(ambiguous, blank, blankPlugin),
+                null,
+                SourcePage.Boundary.END_REPORTED,
+                List.of());
+    assertThat(sync.run(s.id(), false).inserted()).isEqualTo(3);
+    assertThat(posts()).isEqualTo(5);
+  }
+
+  private SourcePost identityPost(String id, String content, Instant time) {
+    return new SourcePost(
+        id,
+        URI.create("https://www.facebook.com/TestUniversity/posts/" + id),
+        null,
+        content,
+        content.isEmpty() ? ContentState.NO_CAPTION : ContentState.PRESENT,
+        time,
+        clock.instant(),
+        List.of());
+  }
 }

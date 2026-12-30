@@ -198,6 +198,32 @@ class FacebookAdapterTest {
   }
 
   @Test
+  void pagePluginNeverDropsDifferentContentAtSameOrNearbySecondOrWithSameOpening()
+      throws Exception {
+    String opening = "Thông báo chung dành cho tất cả các bạn sinh viên trong khoa: ".repeat(2);
+    String graphqlText = opening + "Nội dung riêng của bài A";
+    String plugin =
+        "<script>{\"timelinePosts\":["
+            + "{\"message\":\"Bài B đăng cùng giây nhưng khác nội dung\",\"createdTime\":1797924619},"
+            + "{\"message\":\"Bài C đăng gần giây nhưng khác nội dung\",\"createdTime\":1797924620},"
+            + "{\"message\":\""
+            + opening
+            + "Nội dung riêng của bài D\",\"createdTime\":1797924700}"
+            + "]}</script>";
+    var adapter =
+        new FacebookAdapter(
+            (method, uri, headers, body) ->
+                WebsiteAdapterTest.response(
+                    uri, method.equals("POST") ? FacebookParserTest.batch(graphqlText) : plugin),
+            CLOCK,
+            "28591463417151325",
+            true);
+    var page = adapter.fetch(request(null));
+    assertEquals(4, page.posts().size());
+    assertEquals(4, page.posts().stream().map(p -> p.externalId()).distinct().count());
+  }
+
+  @Test
   void pagePluginSupplementRecoversOmittedPostsDeduplicatesOverlapsAndSurvivesFailure()
       throws Exception {
     String pluginHtml =
@@ -222,7 +248,7 @@ class FacebookAdapterTest {
             true);
     var page = adapter.fetch(request(null));
     assertEquals(2, page.posts().size());
-    assertEquals("plugin-1797925000", page.posts().get(0).externalId());
+    assertTrue(page.posts().get(0).externalId().matches("plugin-v2-[0-9a-f]{64}"));
     assertEquals("123", page.posts().get(1).externalId());
     assertEquals(
         "https://www.facebook.com/100068228343950/posts/123",

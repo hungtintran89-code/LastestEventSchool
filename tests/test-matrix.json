@@ -181,6 +181,25 @@
         "tests/integration/foundation_smoke.py"
       ],
       "mode": "ci"
+    },
+    {
+      "id": "facebook-linked-post-recovery",
+      "introduced_in": "M07",
+      "location": "tests/integration",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/integration",
+        "-p",
+        "test_facebook_link_recovery.py",
+        "-v"
+      ],
+      "mode": "ci"
     }
   ]
 }

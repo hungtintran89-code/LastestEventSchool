@@ -4,7 +4,6 @@ import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
-import java.time.Instant;
 import java.util.*;
 import tools.jackson.databind.json.JsonMapper;
 import vn.sgunotice.crawler.model.*;
@@ -83,7 +82,7 @@ public final class FacebookAdapter implements SourceAdapter {
     List<SourcePost> posts = new ArrayList<>(parsed.posts());
     List<String> warnings = new ArrayList<>(parsed.warningCodes());
     if (supplementFromPagePlugin && after == null) {
-      mergePagePluginSupplement(address.url(), posts);
+      mergePagePluginSupplement(address.url(), posts, warnings);
     }
     boolean detailFailed = false;
     int details = 0;
@@ -162,7 +161,9 @@ public final class FacebookAdapter implements SourceAdapter {
     }
   }
 
-  private void mergePagePluginSupplement(URI pageUrl, List<SourcePost> posts) {
+  private void mergePagePluginSupplement(
+      URI pageUrl, List<SourcePost> posts, List<String> warnings) {
+    warnings.add("PLUGIN_WINDOW_LIMITED");
     try {
       URI pluginUri =
           URI.create(
@@ -175,8 +176,9 @@ public final class FacebookAdapter implements SourceAdapter {
       if (pluginPosts.isEmpty()) return;
 
       boolean added = false;
+      Set<String> matchedGraphIds = new HashSet<>();
       for (SourcePost candidate : pluginPosts) {
-        if (!matchesExisting(posts, candidate)) {
+        if (!matchesExisting(posts, candidate, matchedGraphIds, warnings)) {
           posts.add(candidate);
           added = true;
         }
@@ -187,35 +189,25 @@ public final class FacebookAdapter implements SourceAdapter {
                 SourcePost::publishedAt, Comparator.nullsLast(Comparator.reverseOrder())));
       }
     } catch (SourceAccessException | RuntimeException ignored) {
+      warnings.add("PLUGIN_SUPPLEMENT_UNAVAILABLE");
       // Page plugin is a best-effort supplement; never fail GraphQL collection on plugin issues.
     }
   }
 
-  private static boolean matchesExisting(List<SourcePost> existing, SourcePost candidate) {
-    Instant candTime = candidate.publishedAt();
-    String candPrefix = normalizedPrefix(candidate.content());
-    for (SourcePost p : existing) {
-      if (p.externalId().equals(candidate.externalId())) return true;
-      if (candTime != null && p.publishedAt() != null) {
-        long diff = Math.abs(candTime.getEpochSecond() - p.publishedAt().getEpochSecond());
-        if (diff <= 2) return true;
-      }
-      if (!candPrefix.isEmpty() && candPrefix.equals(normalizedPrefix(p.content()))) {
-        if (candTime == null
-            || p.publishedAt() == null
-            || Math.abs(candTime.getEpochSecond() - p.publishedAt().getEpochSecond()) <= 3600) {
-          return true;
-        }
-      }
-    }
+  private static boolean matchesExisting(
+      List<SourcePost> existing,
+      SourcePost candidate,
+      Set<String> matchedGraphIds,
+      List<String> warnings) {
+    if (existing.stream().anyMatch(p -> p.externalId().equals(candidate.externalId()))) return true;
+    var matches =
+        existing.stream()
+            .filter(p -> !FacebookPostIdentity.isPlugin(p))
+            .filter(p -> FacebookPostIdentity.sameCompleteContent(p, candidate))
+            .toList();
+    if (matches.size() == 1 && matchedGraphIds.add(matches.getFirst().externalId())) return true;
+    if (!matches.isEmpty()) warnings.add("PLUGIN_ALIAS_AMBIGUOUS");
     return false;
-  }
-
-  private static String normalizedPrefix(String text) {
-    if (text == null || text.isBlank()) return "";
-    String collapsed = text.replaceAll("(?U)\\s+", " ").strip();
-    if (collapsed.length() < 24) return "";
-    return collapsed.substring(0, Math.min(80, collapsed.length())).toLowerCase(Locale.ROOT);
   }
 
   private static String encode(String value) {

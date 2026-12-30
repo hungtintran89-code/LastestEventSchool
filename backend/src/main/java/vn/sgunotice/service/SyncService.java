@@ -273,17 +273,24 @@ public class SyncService {
           warnings.addAll(b.page().warningCodes());
           int inserted = 0, revised = 0;
           boolean enqueued = false;
+          Set<UUID> matchedAliasIds = new HashSet<>();
           for (SourcePost p : b.page().posts()) {
             SourcePost incoming = p;
             var stored = data.find(j, source.id(), incoming.externalId());
             String visitId = incoming.externalId();
-            if (stored == null && incoming.publishedAt() != null) {
+            if (stored == null
+                && source.kind() == vn.sgunotice.crawler.model.SourceKind.FACEBOOK_PAGE) {
               var matched =
                   matchPluginAlias(
-                      data.findByPublishedAt(j, source.id(), incoming.publishedAt()), incoming);
+                      data.findPluginAliasCandidates(j, source.id(), incoming), incoming);
+              if (matched != null && !matchedAliasIds.add(matched.id())) {
+                matched = null;
+                warnings.add("PLUGIN_ALIAS_AMBIGUOUS");
+              }
               if (matched != null) {
                 visitId = matched.post().externalId();
-                if (incoming.externalId().startsWith("plugin-")) {
+                if (incoming.externalId().startsWith("plugin-")
+                    && !matched.post().externalId().startsWith("plugin-")) {
                   // Keep richer GraphQL numeric ID, canonical /posts/<id> URL, and media refs
                   // already stored (prevents false revisions on posts #4..#5 of the plugin window).
                   stored = matched;
@@ -305,7 +312,7 @@ public class SyncService {
                               : matched.post().media(),
                           matched.post().publicationPrecision());
                 } else {
-                  // Upgrade earlier plugin-<epoch> row to canonical GraphQL numeric post_id & URL.
+                  // Upgrade a legacy plugin alias in place, preserving row/history/outbox IDs.
                   data.upgradeExternalIdentity(
                       j, matched.id(), incoming.externalId(), incoming.originalUrl());
                   SourcePost upgradedPost =
@@ -404,23 +411,15 @@ public class SyncService {
   }
 
   private static StoredObservation matchPluginAlias(
-      List<StoredObservation> sameTime, SourcePost incoming) {
-    if (sameTime.isEmpty()) return null;
-    boolean incomingIsPlugin = incoming.externalId().startsWith("plugin-");
-    for (StoredObservation obs : sameTime) {
-      boolean storedIsPlugin = obs.post().externalId().startsWith("plugin-");
-      if (incomingIsPlugin == storedIsPlugin) continue;
-      if (sameContentPrefix(obs.post().content(), incoming.content())) return obs;
-    }
-    return null;
-  }
-
-  private static boolean sameContentPrefix(String a, String b) {
-    String na = a == null ? "" : a.replaceAll("(?U)\\s+", " ").strip();
-    String nb = b == null ? "" : b.replaceAll("(?U)\\s+", " ").strip();
-    if (na.isEmpty() || nb.isEmpty()) return true;
-    int len = Math.min(40, Math.min(na.length(), nb.length()));
-    return na.substring(0, len).equalsIgnoreCase(nb.substring(0, len));
+      List<StoredObservation> candidates, SourcePost incoming) {
+    var matches =
+        candidates.stream()
+            .filter(obs ->
+                vn.sgunotice.crawler.facebook.FacebookPostIdentity.sameCompleteContent(
+                    obs.post(), incoming))
+            .toList();
+    // Ambiguous or unavailable captions must not overwrite another post.
+    return matches.size() == 1 ? matches.getFirst() : null;
   }
 
   private Scan readScan(String raw) {

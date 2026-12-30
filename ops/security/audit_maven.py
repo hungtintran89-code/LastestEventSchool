@@ -1,5 +1,6 @@
 """Query OSV for the exact third-party JARs shipped in the built backend."""
 
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -12,13 +13,16 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def runtime_packages():
+def runtime_packages(jar_path=None):
+    jar_path = (Path(jar_path) if jar_path else ROOT / "backend/target/latesteventschool-backend.jar").resolve()
+    if not jar_path.is_relative_to(ROOT):
+        raise ValueError("Audit artifact must remain inside the workspace")
     cache = ROOT / ".cache/m2"
     by_name = {}
     for path in cache.rglob("*.jar"):
         by_name.setdefault(path.name, []).append(path)
     packages, own = [], []
-    with zipfile.ZipFile(ROOT / "backend/target/latesteventschool-backend.jar") as jar:
+    with zipfile.ZipFile(jar_path) as jar:
         for entry in jar.infolist():
             if not entry.filename.startswith("BOOT-INF/lib/") or not entry.filename.endswith(".jar"):
                 continue
@@ -79,11 +83,15 @@ def findings_for(packages, response):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jar", type=Path, help="Audit a staged JAR without replacing the running artifact")
+    args = parser.parse_args()
     report = {"checked_at": datetime.now(timezone.utc).isoformat(), "checks_passed": False,
               "scope": "Packaged third-party Maven runtime JARs only; not build plugins, container OS, source audit or a zero-CVE guarantee"}
     code = 2
     try:
-        packages, own = runtime_packages()
+        packages, own = runtime_packages(args.jar)
+        report["artifact"] = str((args.jar or ROOT / "backend/target/latesteventschool-backend.jar").resolve().relative_to(ROOT))
         report.update({"packages": packages, "first_party_modules": own})
         queries = [{"package": {"ecosystem": "Maven", "name": p["name"]}, "version": p["version"]} for p in packages]
         request = urllib.request.Request("https://api.osv.dev/v1/querybatch", data=json.dumps({"queries": queries}).encode(),
