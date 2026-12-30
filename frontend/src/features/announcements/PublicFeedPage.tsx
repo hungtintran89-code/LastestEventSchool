@@ -288,11 +288,8 @@ export function PublicFeedPage() {
             </button>
           </div>
         ) : (
-          <div className="layout-grid">
-            <section
-              className="feed-column"
-              aria-label="Danh sách thông báo công khai"
-            >
+          <>
+            <div className="feed-toolbar">
               <div
                 className="drl-filter"
                 role="group"
@@ -320,114 +317,126 @@ export function PublicFeedPage() {
                   bài”.
                 </p>
               )}
-              <div className="section-bar">
-                <h2 className="section-bar-title">{scopeHeading}</h2>
-                <span className="section-bar-meta">
-                  {feedLoading
-                    ? 'Đang tải…'
-                    : `Đang hiển thị ${items.length} tin`}
-                </span>
-              </div>
+            </div>
 
-              {hasStaleOrErrorSource && !feedLoading && items.length > 0 && (
-                <div className="banner banner--warning" role="status">
-                  <span>
-                    Một số nguồn đang cập nhật chậm hoặc tạm lỗi — các thông báo
-                    đã lưu vẫn được giữ nguyên.
+            <div className="layout-grid">
+              <section
+                className="feed-column"
+                aria-label="Danh sách thông báo công khai"
+              >
+                <div className="section-bar">
+                  <h2 className="section-bar-title">{scopeHeading}</h2>
+                  <span className="section-bar-meta">
+                    {feedLoading
+                      ? 'Đang tải…'
+                      : `Đang hiển thị ${items.length} tin`}
                   </span>
                 </div>
-              )}
 
-              {feedError && (
-                <div className="banner banner--error" role="alert">
-                  <span>{feedError}</span>
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => setReloadTick((n) => n + 1)}
+                {hasStaleOrErrorSource && !feedLoading && items.length > 0 && (
+                  <div className="banner banner--warning" role="status">
+                    <span>
+                      Một số nguồn đang cập nhật chậm hoặc tạm lỗi — các thông
+                      báo đã lưu vẫn được giữ nguyên.
+                    </span>
+                  </div>
+                )}
+
+                {feedError && (
+                  <div className="banner banner--error" role="alert">
+                    <span>{feedError}</span>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => setReloadTick((n) => n + 1)}
+                    >
+                      Thử lại
+                    </button>
+                  </div>
+                )}
+
+                {feedLoading ? (
+                  <ul
+                    className="card-grid"
+                    aria-label="Đang tải danh sách thông báo"
                   >
-                    Thử lại
-                  </button>
-                </div>
-              )}
-
-              {feedLoading ? (
-                <ul
-                  className="card-grid"
-                  aria-label="Đang tải danh sách thông báo"
-                >
-                  {Array.from({ length: 6 }).map((_, idx) => (
-                    <li key={idx} className="skeleton-card" aria-hidden="true">
-                      <div className="skeleton-line skeleton-line--short" />
-                      <div className="skeleton-line skeleton-line--title" />
-                      <div className="skeleton-line" />
-                      <div className="skeleton-line skeleton-line--short" />
-                    </li>
-                  ))}
-                </ul>
-              ) : items.length === 0 && !feedError ? (
-                <div className="empty-state">
-                  <h2>
-                    {drlOnly && sources.length > 0
-                      ? 'Chưa có bài được xác định có thông tin cộng ĐRL'
-                      : sources.length === 0
-                        ? 'Phạm vi đang chọn chưa có nguồn tin được kết nối'
-                        : 'Chưa có thông báo nào trong phạm vi này'}
-                  </h2>
-                  <p>
-                    {sources.length === 0
-                      ? 'Bạn có thể đổi lựa chọn khoa hoặc gửi góp ý đề xuất thêm nguồn tin ở cột bên cạnh.'
-                      : 'Thông báo mới sẽ xuất hiện ngay sau khi hệ thống đồng bộ từ nguồn chính thức.'}
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <ul className="card-grid">
-                    {items.map((item, idx) => (
-                      <AnnouncementCard
-                        key={item.id}
-                        item={item}
-                        isNewest={idx === 0}
-                      />
+                    {Array.from({ length: 6 }).map((_, idx) => (
+                      <li
+                        key={idx}
+                        className="skeleton-card"
+                        aria-hidden="true"
+                      >
+                        <div className="skeleton-line skeleton-line--short" />
+                        <div className="skeleton-line skeleton-line--title" />
+                        <div className="skeleton-line" />
+                        <div className="skeleton-line skeleton-line--short" />
+                      </li>
                     ))}
                   </ul>
-
-                  <div className="load-more-bar">
-                    {nextCursor ? (
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        disabled={loadingMore}
-                        onClick={handleLoadMore}
-                      >
-                        {loadingMore ? 'Đang tải thêm…' : 'Xem thêm tin cũ'}
-                      </button>
-                    ) : (
-                      <p className="end-of-feed">
-                        Đã hiển thị hết các thông báo hiện có.
-                      </p>
-                    )}
+                ) : items.length === 0 && !feedError ? (
+                  <div className="empty-state">
+                    <h2>
+                      {drlOnly && sources.length > 0
+                        ? 'Chưa có bài được xác định có thông tin cộng ĐRL'
+                        : sources.length === 0
+                          ? 'Phạm vi đang chọn chưa có nguồn tin được kết nối'
+                          : 'Chưa có thông báo nào trong phạm vi này'}
+                    </h2>
+                    <p>
+                      {sources.length === 0
+                        ? 'Bạn có thể đổi lựa chọn khoa hoặc gửi góp ý đề xuất thêm nguồn tin ở cột bên cạnh.'
+                        : 'Thông báo mới sẽ xuất hiện ngay sau khi hệ thống đồng bộ từ nguồn chính thức.'}
+                    </p>
                   </div>
-                </>
-              )}
-            </section>
+                ) : (
+                  <>
+                    <ul className="card-grid">
+                      {items.map((item, idx) => (
+                        <AnnouncementCard
+                          key={item.id}
+                          item={item}
+                          isNewest={idx === 0}
+                        />
+                      ))}
+                    </ul>
 
-            <aside
-              className="sidebar-column"
-              aria-label="Thông tin nguồn và tiện ích"
-            >
-              <SourceSidebar
-                sources={sources}
-                loading={sourcesLoading}
-                error={sourcesError}
-              />
-              <NotificationSubscribeCard
-                faculties={faculties}
-                selectedFacultyIds={selectedFacultyIds ?? []}
-              />
-              <FeedbackWidget />
-            </aside>
-          </div>
+                    <div className="load-more-bar">
+                      {nextCursor ? (
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          disabled={loadingMore}
+                          onClick={handleLoadMore}
+                        >
+                          {loadingMore ? 'Đang tải thêm…' : 'Xem thêm tin cũ'}
+                        </button>
+                      ) : (
+                        <p className="end-of-feed">
+                          Đã hiển thị hết các thông báo hiện có.
+                        </p>
+                      )}
+                    </div>
+                  </>
+                )}
+              </section>
+
+              <aside
+                className="sidebar-column"
+                aria-label="Thông tin nguồn và tiện ích"
+              >
+                <SourceSidebar
+                  sources={sources}
+                  loading={sourcesLoading}
+                  error={sourcesError}
+                />
+                <NotificationSubscribeCard
+                  faculties={faculties}
+                  selectedFacultyIds={selectedFacultyIds ?? []}
+                />
+                <FeedbackWidget />
+              </aside>
+            </div>
+          </>
         )}
       </main>
 

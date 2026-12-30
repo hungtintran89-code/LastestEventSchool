@@ -192,8 +192,19 @@ textarea {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
+}
+
+.feed-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.feed-toolbar .picker-empty {
+  margin-bottom: 0;
 }
 
 .hero-title {
@@ -366,7 +377,8 @@ textarea {
   background: var(--blue-accent);
   color: #ffffff;
   border-radius: var(--radius-lg);
-  padding: 12px 20px;
+  min-height: 48px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -378,6 +390,7 @@ textarea {
 .section-bar-title {
   font-size: 16px;
   font-weight: 600;
+  line-height: 1.4;
   margin: 0;
 }
 
@@ -644,6 +657,29 @@ textarea {
   background: var(--blue-accent);
   color: #ffffff;
   padding: 12px 16px;
+}
+
+.side-card--accent-head {
+  border: none;
+}
+
+.side-card--accent-head .side-card-head {
+  min-height: 48px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.side-card--accent-head .side-card-title {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.side-card--accent-head .side-card-body {
+  border: 1px solid var(--blue-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
 .side-card-head--subtle {
@@ -1096,11 +1132,12 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 .drl-filter [aria-pressed='true'] {
-  background: var(--primary, #036b9c);
-  color: white;
+  background: var(--blue-accent);
+  border-color: var(--blue-accent);
+  color: #ffffff;
 }
 .drl-review-item {
   overflow-wrap: anywhere;
