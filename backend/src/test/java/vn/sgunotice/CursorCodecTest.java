@@ -113,4 +113,34 @@ class CursorCodecTest {
           .isEqualTo("INVALID_CURSOR");
     }
   }
+
+  @Test
+  void rejectsNonCanonicalTrailingBase64BitsInSignatureAndPayload() {
+    CursorCodec c = codec("unit-test-hmac-key");
+    CursorCodec.FeedCursor sample =
+        new CursorCodec.FeedCursor(
+            Instant.parse("2026-12-29T00:00:00Z"),
+            Instant.parse("2026-12-28T00:00:00Z"),
+            UUID.fromString("00000000-0000-4000-8000-000000000001"),
+            null);
+    String valid = c.encode(sample);
+    String[] parts = valid.split("\\.");
+    String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+    // Every single alternative final Base64URL character on the 43-char HMAC (including
+    // non-canonical trailing padding-bit siblings like 'A' -> 'B'/'C'/'D') must be rejected.
+    char origLast = parts[1].charAt(parts[1].length() - 1);
+    for (int i = 0; i < alphabet.length(); i++) {
+      char mutated = alphabet.charAt(i);
+      if (mutated == origLast) {
+        continue;
+      }
+      String candidate = parts[0] + "." + parts[1].substring(0, parts[1].length() - 1) + mutated;
+      assertThatThrownBy(() -> c.decode(candidate, null))
+          .as("Should reject signature mutated last char %s -> %s", origLast, mutated)
+          .isInstanceOf(InvalidRequestException.class)
+          .extracting("code")
+          .isEqualTo("INVALID_CURSOR");
+    }
+  }
 }

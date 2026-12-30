@@ -188,8 +188,17 @@ public class CursorCodec {
       throw invalidCursor("Cursor payload or signature size is invalid.");
     }
 
+    Base64.Encoder encoder = Base64.getUrlEncoder().withoutPadding();
+    if (!encoder.encodeToString(payloadBytes).equals(payloadPart)) {
+      throw invalidCursor("Cursor payload encoding is not canonical Base64URL.");
+    }
+
     byte[] expectedSig = computeHmac(payloadBytes);
-    if (!MessageDigest.isEqual(expectedSig, providedSig)) {
+    String expectedSigPart = encoder.encodeToString(expectedSig);
+    if (!MessageDigest.isEqual(expectedSig, providedSig)
+        || !MessageDigest.isEqual(
+            expectedSigPart.getBytes(StandardCharsets.UTF_8),
+            sigPart.getBytes(StandardCharsets.UTF_8))) {
       throw invalidCursor("Cursor signature verification failed.");
     }
 

@@ -838,6 +838,12 @@ public class SubscriptionNotificationService {
     return lower;
   }
 
+  public void resetRateLimitForTests() {
+    synchronized (rateWindows) {
+      rateWindows.clear();
+    }
+  }
+
   private void checkRateLimit(String key) {
     long now = System.nanoTime();
     synchronized (rateWindows) {
