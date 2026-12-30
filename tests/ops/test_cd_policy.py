@@ -14,6 +14,7 @@ PROD_NGINX = (ROOT / "ops/prod/nginx-sgu-notice.conf").read_text(encoding="utf-8
 DEPLOY_SH = (ROOT / "ops/prod/deploy.sh").read_text(encoding="utf-8")
 ROLLBACK_SH = (ROOT / "ops/prod/rollback.sh").read_text(encoding="utf-8")
 BACKUP_SH = (ROOT / "ops/prod/backup.sh").read_text(encoding="utf-8")
+CTL_SH = (ROOT / "ops/prod/ctl.sh").read_text(encoding="utf-8")
 
 
 class CdAndProductionPolicyTest(unittest.TestCase):
@@ -78,7 +79,7 @@ class CdAndProductionPolicyTest(unittest.TestCase):
         self.assertNotIn("$args", active_nginx)
 
     def test_prod_scripts_are_strict_extract_fe_and_rollback(self):
-        for script in (DEPLOY_SH, ROLLBACK_SH):
+        for script in (DEPLOY_SH, ROLLBACK_SH, CTL_SH):
             self.assertIn("set -euo pipefail", script)
         self.assertIn("set -eu", BACKUP_SH)
         self.assertIn("maintenance.py", BACKUP_SH)
@@ -87,6 +88,19 @@ class CdAndProductionPolicyTest(unittest.TestCase):
         self.assertIn("docker create", DEPLOY_SH)
         self.assertIn("frontend-dist", DEPLOY_SH)
         self.assertIn("--password-stdin", DEPLOY_SH)
+
+    def test_ctl_script_supports_safe_start_stop_and_never_drops_db_volumes(self):
+        self.assertNotIn(b"\r\n", (ROOT / "ops/prod/ctl.sh").read_bytes())
+        self.assertIn("flock -n", CTL_SH)
+        self.assertIn("--edge-ip-version 4", CTL_SH)
+        self.assertIn("--protocol http2", CTL_SH)
+        self.assertIn("http://127.0.0.1:80", CTL_SH)
+        self.assertIn("/proc/${pid}/cmdline", CTL_SH)
+        self.assertNotIn("down -v", CTL_SH)
+        self.assertNotIn("--volumes", CTL_SH)
+        self.assertNotIn("/secrets/", CTL_SH)
+        for subcmd in ("start)", "stop)", "stop-tunnel)", "status)", "url)", "poweroff)"):
+            self.assertIn(subcmd, CTL_SH)
 
 
 if __name__ == "__main__":
