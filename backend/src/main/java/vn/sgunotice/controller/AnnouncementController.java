@@ -36,16 +36,22 @@ public class AnnouncementController {
       @RequestParam(name = "facultyId", required = false) String rawFacultyId,
       @RequestParam(name = "facultyIds", required = false) String rawFacultyIds,
       @RequestParam(name = "commonOnly", required = false) String rawCommonOnly,
+      @RequestParam(name = "includeCommon", required = false) String rawIncludeCommon,
       @RequestParam(name = "drlOnly", required = false) String rawDrlOnly,
       @RequestParam(name = "cursor", required = false) String rawCursor) {
     Integer limit = parseStrictLimit(rawLimit);
     UUID sourceId = QueryParameters.optionalUuid(rawSourceId, "sourceId", "INVALID_SOURCE_ID");
     boolean commonOnly =
         QueryParameters.optionalBoolean(rawCommonOnly, "commonOnly", "INVALID_COMMON_ONLY");
+    boolean includeCommon =
+        QueryParameters.optionalBooleanDefaultTrue(
+            rawIncludeCommon, "includeCommon", "INVALID_INCLUDE_COMMON");
     List<UUID> facultyIds =
         QueryParameters.resolveFacultySelection(rawFacultyId, rawFacultyIds, commonOnly);
+    QueryParameters.validateIncludeCommon(includeCommon, commonOnly, facultyIds);
     boolean drlOnly = QueryParameters.optionalBoolean(rawDrlOnly, "drlOnly", "INVALID_DRL_ONLY");
-    return feedReadService.feed(limit, sourceId, facultyIds, commonOnly, drlOnly, rawCursor);
+    return feedReadService.feed(
+        limit, sourceId, facultyIds, commonOnly, includeCommon, drlOnly, rawCursor);
   }
 
   private static Integer parseStrictLimit(String rawLimit) {

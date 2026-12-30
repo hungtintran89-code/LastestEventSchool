@@ -90,12 +90,24 @@ it('sends DRL selection on first/next page and faculty changes, clears the old c
     ),
   ).toBe(true);
   fireEvent.click(screen.getByRole('button', { name: /Chọn khoa/ }));
-  fireEvent.click(screen.getByRole('button', { name: 'Chỉ Toàn trường' }));
+  fireEvent.click(screen.getByLabelText('CNTT'));
   await waitFor(() =>
     expect(
       urls.some(
         (u) =>
-          u.includes('commonOnly=true') &&
+          u.includes('facultyIds=faculty-a') &&
+          u.includes('drlOnly=true') &&
+          !u.includes('cursor='),
+      ),
+    ).toBe(true),
+  );
+  fireEvent.click(screen.getByLabelText(/Toàn trường/));
+  await waitFor(() =>
+    expect(
+      urls.some(
+        (u) =>
+          u.includes('facultyIds=faculty-a') &&
+          u.includes('includeCommon=false') &&
           u.includes('drlOnly=true') &&
           !u.includes('cursor='),
       ),

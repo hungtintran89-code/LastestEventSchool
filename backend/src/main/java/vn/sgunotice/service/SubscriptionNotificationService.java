@@ -169,6 +169,10 @@ public class SubscriptionNotificationService {
       throw new OperationException(404, "FACULTY_NOT_FOUND");
     }
     boolean effectiveCommonOnly = input.commonOnly() || facultyIds.isEmpty();
+    boolean effectiveIncludeCommon = effectiveCommonOnly ? true : input.effectiveIncludeCommon();
+    if (!input.effectiveIncludeCommon() && facultyIds.isEmpty()) {
+      throw new OperationException(400, "EMPTY_SUBSCRIPTION_SCOPE");
+    }
 
     String destHash = sha256Hex(channel + ":" + destination);
     checkRateLimit("ip:" + (remoteAddress == null ? "unknown" : remoteAddress));
@@ -196,6 +200,7 @@ public class SubscriptionNotificationService {
             destHash,
             scopeMode,
             effectiveCommonOnly,
+            effectiveIncludeCommon,
             facultyIds,
             sha256Hex(code),
             sha256Hex(rawVerifyToken),

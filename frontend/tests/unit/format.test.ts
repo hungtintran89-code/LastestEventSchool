@@ -7,9 +7,9 @@ import {
   sourceStatusLabel,
 } from '../../src/lib/format';
 import {
-  loadStoredFacultyIds,
-  resolveInitialFacultySelection,
-  saveStoredFacultyIds,
+  loadStoredScope,
+  resolveInitialScopeSelection,
+  saveStoredScope,
 } from '../../src/lib/storage';
 
 describe('formatAnnouncementTime', () => {
@@ -86,7 +86,7 @@ describe('sourceStatusLabel and formatHeaderTimestamp', () => {
   });
 });
 
-describe('faculty selection storage', () => {
+describe('scope selection storage', () => {
   const faculties: FacultyItem[] = [
     { id: 'fac-cntt', key: 'sgu-cntt', name: 'Khoa Công nghệ Thông tin' },
     { id: 'fac-toan', key: 'sgu-toan', name: 'Khoa Toán - Ứng dụng' },
@@ -96,27 +96,35 @@ describe('faculty selection storage', () => {
     window.localStorage.clear();
   });
 
-  it('defaults to CNTT on first visit when no preference is stored', () => {
-    expect(loadStoredFacultyIds()).toBeNull();
-    expect(resolveInitialFacultySelection(faculties, 'sgu-cntt', null)).toEqual(
-      ['fac-cntt'],
+  it('defaults to Toàn trường only on first visit when no preference is stored', () => {
+    expect(loadStoredScope()).toBeNull();
+    expect(resolveInitialScopeSelection(faculties, null)).toEqual({
+      includeCommon: true,
+      facultyIds: [],
+    });
+  });
+
+  it('persists includeCommon=false for external-only channels and drops removed IDs', () => {
+    saveStoredScope({
+      includeCommon: false,
+      facultyIds: ['fac-cntt', 'fac-toan', 'fac-deleted'],
+    });
+    const stored = loadStoredScope();
+    expect(resolveInitialScopeSelection(faculties, stored)).toEqual({
+      includeCommon: false,
+      facultyIds: ['fac-cntt', 'fac-toan'],
+    });
+  });
+
+  it('migrates legacy v1 faculty array storage with includeCommon=true', () => {
+    window.localStorage.setItem(
+      'sgu_notice_selected_faculties_v1',
+      JSON.stringify(['fac-toan']),
     );
-  });
-
-  it('preserves explicit empty array (university-wide only) across reloads', () => {
-    saveStoredFacultyIds([]);
-    const stored = loadStoredFacultyIds();
-    expect(stored).toEqual([]);
-    expect(
-      resolveInitialFacultySelection(faculties, 'sgu-cntt', stored),
-    ).toEqual([]);
-  });
-
-  it('persists multi-faculty choices and drops removed IDs', () => {
-    saveStoredFacultyIds(['fac-cntt', 'fac-toan', 'fac-deleted']);
-    const stored = loadStoredFacultyIds();
-    expect(
-      resolveInitialFacultySelection(faculties, 'sgu-cntt', stored),
-    ).toEqual(['fac-cntt', 'fac-toan']);
+    const stored = loadStoredScope();
+    expect(resolveInitialScopeSelection(faculties, stored)).toEqual({
+      includeCommon: true,
+      facultyIds: ['fac-toan'],
+    });
   });
 });

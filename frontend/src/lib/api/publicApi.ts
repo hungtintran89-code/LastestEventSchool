@@ -16,6 +16,7 @@ export interface FeedQuery {
   cursor?: string | null;
   facultyIds?: string[];
   commonOnly?: boolean;
+  includeCommon?: boolean;
   sourceId?: string | null;
   drlOnly?: boolean;
 }
@@ -29,7 +30,11 @@ export function fetchFaculties(signal?: AbortSignal): Promise<FacultyItem[]> {
 }
 
 export function fetchSources(
-  options: { facultyIds?: string[]; commonOnly?: boolean } = {},
+  options: {
+    facultyIds?: string[];
+    commonOnly?: boolean;
+    includeCommon?: boolean;
+  } = {},
   signal?: AbortSignal,
 ): Promise<SourceItem[]> {
   const params = new URLSearchParams();
@@ -37,6 +42,9 @@ export function fetchSources(
     params.set('commonOnly', 'true');
   } else if (options.facultyIds && options.facultyIds.length > 0) {
     params.set('facultyIds', options.facultyIds.join(','));
+    if (options.includeCommon === false) {
+      params.set('includeCommon', 'false');
+    }
   }
   const qs = params.toString();
   return requestJson<SourceItem[]>(
@@ -57,6 +65,9 @@ export function fetchFeed(
     params.set('commonOnly', 'true');
   } else if (query.facultyIds && query.facultyIds.length > 0) {
     params.set('facultyIds', query.facultyIds.join(','));
+    if (query.includeCommon === false) {
+      params.set('includeCommon', 'false');
+    }
   }
   if (query.cursor) params.set('cursor', query.cursor);
   const qs = params.toString();

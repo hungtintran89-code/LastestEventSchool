@@ -61,7 +61,19 @@ public class CursorCodec {
       UUID sourceId,
       List<UUID> facultyIds,
       boolean commonOnly,
-      boolean drlOnly) {
+      boolean drlOnly,
+      boolean includeCommon) {
+    public FeedCursor(
+        Instant snapshotAt,
+        Instant displayTime,
+        UUID id,
+        UUID sourceId,
+        List<UUID> facultyIds,
+        boolean commonOnly,
+        boolean drlOnly) {
+      this(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly, drlOnly, true);
+    }
+
     public FeedCursor(
         Instant snapshotAt,
         Instant displayTime,
@@ -69,11 +81,11 @@ public class CursorCodec {
         UUID sourceId,
         List<UUID> facultyIds,
         boolean commonOnly) {
-      this(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly, false);
+      this(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly, false, true);
     }
 
     public FeedCursor(Instant snapshotAt, Instant displayTime, UUID id, UUID sourceId) {
-      this(snapshotAt, displayTime, id, sourceId, List.of(), false);
+      this(snapshotAt, displayTime, id, sourceId, List.of(), false, false, true);
     }
 
     public FeedCursor(
@@ -84,7 +96,9 @@ public class CursorCodec {
           id,
           sourceId,
           facultyId == null ? List.of() : List.of(facultyId),
-          false);
+          false,
+          false,
+          true);
     }
 
     public FeedCursor {
@@ -94,6 +108,10 @@ public class CursorCodec {
       facultyIds = normalizeFaculties(facultyIds);
       if (commonOnly && !facultyIds.isEmpty()) {
         throw new IllegalArgumentException("commonOnly cannot be combined with facultyIds");
+      }
+      if (!includeCommon && (commonOnly || facultyIds.isEmpty())) {
+        throw new IllegalArgumentException(
+            "includeCommon=false requires facultyIds without commonOnly");
       }
     }
 
@@ -118,7 +136,8 @@ public class CursorCodec {
             singleFaculty,
             multiFaculties,
             cursor.commonOnly() ? Boolean.TRUE : null,
-            cursor.drlOnly() ? Boolean.TRUE : null);
+            cursor.drlOnly() ? Boolean.TRUE : null,
+            cursor.includeCommon() ? null : Boolean.FALSE);
     byte[] jsonBytes = strictMapper.writeValueAsBytes(payload);
     if (jsonBytes.length > MAX_PAYLOAD_BYTES) {
       throw new IllegalStateException("Encoded cursor payload exceeds limit");
@@ -158,6 +177,17 @@ public class CursorCodec {
       List<UUID> expectedFacultyIds,
       boolean expectedCommonOnly,
       boolean expectedDrlOnly) {
+    return decode(
+        rawCursor, expectedSourceId, expectedFacultyIds, expectedCommonOnly, expectedDrlOnly, true);
+  }
+
+  public FeedCursor decode(
+      String rawCursor,
+      UUID expectedSourceId,
+      List<UUID> expectedFacultyIds,
+      boolean expectedCommonOnly,
+      boolean expectedDrlOnly,
+      boolean expectedIncludeCommon) {
     if (rawCursor == null || rawCursor.isBlank() || rawCursor.length() > MAX_CURSOR_LENGTH) {
       throw invalidCursor("Cursor is missing, empty, or exceeds maximum length.");
     }
@@ -252,7 +282,15 @@ public class CursorCodec {
     boolean drlOnly = Boolean.TRUE.equals(parsed.dr());
     if (drlOnly != expectedDrlOnly)
       throw invalidCursor("Cursor does not match requested DRL filter.");
-    return new FeedCursor(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly, drlOnly);
+    boolean includeCommon = !Boolean.FALSE.equals(parsed.ic());
+    if (!includeCommon && (commonOnly || facultyIds.isEmpty())) {
+      throw invalidCursor("Cursor includeCommon scope is invalid.");
+    }
+    if (includeCommon != expectedIncludeCommon) {
+      throw invalidCursor("Cursor does not match requested includeCommon filter.");
+    }
+    return new FeedCursor(
+        snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly, drlOnly, includeCommon);
   }
 
   private static List<UUID> normalizeFaculties(List<UUID> input) {
@@ -319,5 +357,6 @@ public class CursorCodec {
       String c,
       List<String> cs,
       Boolean co,
-      Boolean dr) {}
+      Boolean dr,
+      Boolean ic) {}
 }

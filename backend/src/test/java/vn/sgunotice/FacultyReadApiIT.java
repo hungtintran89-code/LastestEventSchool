@@ -255,6 +255,63 @@ class FacultyReadApiIT {
   }
 
   @Test
+  void includeCommonFalseExcludesUniversityWideSourcesAndBindsCursor() throws Exception {
+    seed();
+    // facultyIds=b&includeCommon=false must return ONLY onlyB + shared, excluding common.
+    List<String> sourceIds = new ArrayList<>();
+    String cursor = null;
+    for (int i = 0; i < 4; i++) {
+      var page =
+          get(
+              "/api/v1/announcements?limit=1&facultyIds="
+                  + b
+                  + "&includeCommon=false"
+                  + (cursor == null
+                      ? ""
+                      : "&cursor=" + URLEncoder.encode(cursor, StandardCharsets.UTF_8)),
+              200);
+      for (var item : page.path("items")) sourceIds.add(item.path("sourceId").asString());
+      cursor = page.path("nextCursor").isNull() ? null : page.path("nextCursor").asString();
+      if (cursor == null) break;
+    }
+    assertThat(sourceIds).containsExactly(onlyB.toString(), shared.toString());
+
+    // Sources endpoint also excludes university-wide sources when includeCommon=false.
+    var srcRows = get("/api/v1/sources?facultyIds=" + b + "&includeCommon=false", 200);
+    Set<String> srcIds = new HashSet<>();
+    for (var r : srcRows) srcIds.add(r.path("id").asString());
+    assertThat(srcIds).containsExactlyInAnyOrder(onlyB.toString(), shared.toString());
+
+    // Cursor created with includeCommon=false must be rejected when replayed with
+    // includeCommon=true.
+    String exclCursor =
+        get("/api/v1/announcements?limit=1&facultyIds=" + b + "&includeCommon=false", 200)
+            .path("nextCursor")
+            .asString();
+    String enc = "&cursor=" + URLEncoder.encode(exclCursor, StandardCharsets.UTF_8);
+    assertThat(
+            get("/api/v1/announcements?facultyIds=" + b + "&includeCommon=true" + enc, 400)
+                .path("code")
+                .asString())
+        .isEqualTo("INVALID_CURSOR");
+    get("/api/v1/announcements?facultyIds=" + b + "&includeCommon=false" + enc, 200);
+
+    // Invalid includeCommon combinations return 400.
+    assertThat(get("/api/v1/announcements?includeCommon=false", 400).path("code").asString())
+        .isEqualTo("CONFLICTING_FACULTY_FILTER");
+    assertThat(
+            get("/api/v1/announcements?commonOnly=true&includeCommon=false", 400)
+                .path("code")
+                .asString())
+        .isEqualTo("CONFLICTING_FACULTY_FILTER");
+    assertThat(
+            get("/api/v1/announcements?facultyIds=" + b + "&includeCommon=maybe", 400)
+                .path("code")
+                .asString())
+        .isEqualTo("INVALID_INCLUDE_COMMON");
+  }
+
+  @Test
   void publicRoutesProvideNoFacultyOrSourceWriteCapability() throws Exception {
     for (String route : List.of("/api/v1/faculties", "/api/v1/sources"))
       for (String method : List.of("POST", "PUT", "PATCH", "DELETE"))

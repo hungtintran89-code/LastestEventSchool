@@ -110,7 +110,7 @@ def build_seed_sql():
             f"VALUES ('{ann_id}', '{source_id}', 'ext-{idx}', '{url}', {t_sql}, '{content}', '[]'::jsonb, '{state}', '{content_hash}', {pub_sql}, '{first_seen.isoformat()}', '{first_seen.isoformat()}', '{precision}');"
         )
 
-    # 12 common posts + 11 CNTT posts = 23 items for default view (page 1 = 20, page 2 = 3)
+    # 23 common posts (page 1 = 20, page 2 = 3 for default Toàn trường view) + 2 CNTT + 2 Toán
     add_post(
         1, src_common, "Thông báo toàn trường mới nhất",
         "Sinh viên toàn trường xem kế hoạch học kỳ mới trên cổng thông tin.",
@@ -130,33 +130,32 @@ def build_seed_sql():
         datetime(2026, 4, 15, 0, 0, 0, tzinfo=timezone.utc), now - timedelta(minutes=30), "UNAVAILABLE", "DAY",
     )
     add_post(
-        4, src_cntt, None, "",
-        "https://www.facebook.com/fit.sgu.edu.vn/posts/2002",
+        4, src_common, None, "",
+        "https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/1002",
         None, now - timedelta(minutes=40), "NO_CAPTION", "UNKNOWN",
     )
-    for i in range(5, 15):
+    for i in range(5, 25):
         add_post(
             i, src_common, f"Thông báo toàn trường số {i}",
             f"Trích đoạn thông báo chung số {i} dành cho sinh viên SGU.",
             f"https://www.facebook.com/TruongDaihocSaiGon.SGU/posts/{1000 + i}",
             now - timedelta(hours=i), now - timedelta(hours=i), "PRESENT", "SECOND",
         )
-    for i in range(15, 24):
-        add_post(
-            i, src_cntt, f"Thông báo CNTT số {i}",
-            f"Trích đoạn thông báo riêng Khoa Công nghệ Thông tin số {i}.",
-            f"https://www.facebook.com/fit.sgu.edu.vn/posts/{2000 + i}",
-            now - timedelta(hours=i), now - timedelta(hours=i), "PRESENT", "SECOND",
-        )
-    # 2 posts exclusive to Khoa Toán - Ứng dụng (must NOT show in default CNTT view, MUST show when checked)
     add_post(
-        24, src_toan, "Thông báo riêng Khoa Toán về Olympic Toán học",
+        25, src_cntt, "Thông báo CNTT số 25",
+        "Trích đoạn thông báo riêng Khoa Công nghệ Thông tin số 25.",
+        "https://www.facebook.com/fit.sgu.edu.vn/posts/2025",
+        now - timedelta(hours=2), now - timedelta(hours=2), "PRESENT", "SECOND",
+    )
+    # 2 posts exclusive to Khoa Toán - Ứng dụng (must NOT show in default Toàn trường view, MUST show when checked)
+    add_post(
+        26, src_toan, "Thông báo riêng Khoa Toán về Olympic Toán học",
         "Đăng ký đội tuyển Olympic Toán học sinh viên năm 2026.",
         "https://ctsv.sgu.edu.vn/khoa-toan-olympic",
         now - timedelta(minutes=5), now - timedelta(minutes=3), "PRESENT", "SECOND",
     )
     add_post(
-        25, src_toan, "Thông báo lịch seminar Khoa Toán",
+        27, src_toan, "Thông báo lịch seminar Khoa Toán",
         "Lịch sinh hoạt học thuật của bộ môn Toán Ứng dụng.",
         "https://ctsv.sgu.edu.vn/khoa-toan-seminar",
         now - timedelta(hours=2), now - timedelta(hours=2), "PRESENT", "SECOND",

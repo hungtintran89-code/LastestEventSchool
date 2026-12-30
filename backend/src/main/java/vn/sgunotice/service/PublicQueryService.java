@@ -40,17 +40,30 @@ public class PublicQueryService {
       boolean commonOnly,
       boolean drlOnly,
       String cursor) {
+    return feed(limit, source, facultyIds, commonOnly, true, drlOnly, cursor);
+  }
+
+  public FeedPage feed(
+      Integer limit,
+      UUID source,
+      List<UUID> facultyIds,
+      boolean commonOnly,
+      boolean includeCommon,
+      boolean drlOnly,
+      String cursor) {
     List<UUID> sorted =
         facultyIds == null
             ? List.of()
             : facultyIds.stream().filter(Objects::nonNull).distinct().sorted().toList();
     return cache.get(
-        "feed:drl1:"
+        "feed:drl2:"
             + limit
             + ":"
             + source
             + ":"
             + commonOnly
+            + ":"
+            + includeCommon
             + ":"
             + sorted
             + ":"
@@ -58,23 +71,31 @@ public class PublicQueryService {
             + ":"
             + cursor,
         FeedPage.class,
-        () -> feed.listAnnouncements(limit, source, sorted, commonOnly, drlOnly, cursor));
+        () ->
+            feed.listAnnouncements(
+                limit, source, sorted, commonOnly, includeCommon, drlOnly, cursor));
   }
 
   public List<SourceView> sources(UUID faculty) {
-    return sources(faculty == null ? List.of() : List.of(faculty), false);
+    return sources(faculty == null ? List.of() : List.of(faculty), false, true);
   }
 
   public List<SourceView> sources(List<UUID> facultyIds, boolean commonOnly) {
+    return sources(facultyIds, commonOnly, true);
+  }
+
+  public List<SourceView> sources(
+      List<UUID> facultyIds, boolean commonOnly, boolean includeCommon) {
     List<UUID> sorted =
         facultyIds == null
             ? List.of()
             : facultyIds.stream().filter(Objects::nonNull).distinct().sorted().toList();
     return List.of(
         cache.get(
-            "sources:" + commonOnly + ":" + sorted,
+            "sources2:" + commonOnly + ":" + includeCommon + ":" + sorted,
             SourceView[].class,
-            () -> sources.listSources(sorted, commonOnly).toArray(SourceView[]::new)));
+            () ->
+                sources.listSources(sorted, commonOnly, includeCommon).toArray(SourceView[]::new)));
   }
 
   public List<FacultyView> faculties() {

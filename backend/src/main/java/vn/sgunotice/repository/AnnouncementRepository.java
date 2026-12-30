@@ -19,7 +19,7 @@ public interface AnnouncementRepository extends JpaRepository<AnnouncementEntity
             AND a.has_drl IS TRUE AND a.drl_status='CLASSIFIED' AND a.drl_input_hash=a.content_hash
             AND (CAST(:sourceId AS uuid) IS NULL OR a.source_id=CAST(:sourceId AS uuid))
             AND (:commonOnly=false OR s.university_wide)
-            AND (:hasFaculties=false OR s.university_wide OR EXISTS
+            AND (:hasFaculties=false OR (:includeCommon=true AND s.university_wide) OR EXISTS
               (SELECT 1 FROM source_faculties sf WHERE sf.source_id=s.id AND sf.faculty_id IN (:facultyIds)))
             AND (:hasCursor=false OR (coalesce(a.published_at,a.first_seen_at),a.id)<(:displayTime,:cursorId))
           ORDER BY coalesce(a.published_at,a.first_seen_at) DESC,a.id DESC LIMIT :limit
@@ -29,6 +29,7 @@ public interface AnnouncementRepository extends JpaRepository<AnnouncementEntity
       @Param("sourceId") UUID sourceId,
       @Param("snapshotAt") Instant snapshotAt,
       @Param("commonOnly") boolean commonOnly,
+      @Param("includeCommon") boolean includeCommon,
       @Param("hasFaculties") boolean hasFaculties,
       @Param("facultyIds") Collection<UUID> facultyIds,
       @Param("hasCursor") boolean hasCursor,
@@ -101,6 +102,43 @@ public interface AnnouncementRepository extends JpaRepository<AnnouncementEntity
           """,
       nativeQuery = true)
   List<AnnouncementEntity> findNextVisiblePageByFaculties(
+      @Param("facultyIds") Collection<UUID> facultyIds,
+      @Param("sourceId") UUID sourceId,
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("cursorDisplayTime") Instant cursorDisplayTime,
+      @Param("cursorId") UUID cursorId,
+      @Param("limit") int limit);
+
+  @Query(
+      value =
+          """
+          SELECT a.* FROM announcements a
+          WHERE a.hidden_at IS NULL AND a.first_seen_at <= :snapshotAt
+            AND (CAST(:sourceId AS uuid) IS NULL OR a.source_id = CAST(:sourceId AS uuid))
+            AND EXISTS (SELECT 1 FROM source_faculties sf
+              WHERE sf.source_id = a.source_id AND sf.faculty_id IN (:facultyIds))
+          ORDER BY coalesce(a.published_at,a.first_seen_at) DESC,a.id DESC LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findFirstVisiblePageByFacultiesOnly(
+      @Param("facultyIds") Collection<UUID> facultyIds,
+      @Param("sourceId") UUID sourceId,
+      @Param("snapshotAt") Instant snapshotAt,
+      @Param("limit") int limit);
+
+  @Query(
+      value =
+          """
+          SELECT a.* FROM announcements a
+          WHERE a.hidden_at IS NULL AND a.first_seen_at <= :snapshotAt
+            AND (CAST(:sourceId AS uuid) IS NULL OR a.source_id = CAST(:sourceId AS uuid))
+            AND (coalesce(a.published_at,a.first_seen_at),a.id) < (:cursorDisplayTime,:cursorId)
+            AND EXISTS (SELECT 1 FROM source_faculties sf
+              WHERE sf.source_id = a.source_id AND sf.faculty_id IN (:facultyIds))
+          ORDER BY coalesce(a.published_at,a.first_seen_at) DESC,a.id DESC LIMIT :limit
+          """,
+      nativeQuery = true)
+  List<AnnouncementEntity> findNextVisiblePageByFacultiesOnly(
       @Param("facultyIds") Collection<UUID> facultyIds,
       @Param("sourceId") UUID sourceId,
       @Param("snapshotAt") Instant snapshotAt,

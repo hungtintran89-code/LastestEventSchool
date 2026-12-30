@@ -218,8 +218,8 @@ async function run() {
 
     assert.equal(initialCheck.cardCount, 20);
     assert.equal(initialCheck.hasCommonPost, true, 'Missing university-wide post');
-    assert.equal(initialCheck.hasCnttPost, true, 'Missing default CNTT post');
-    assert.equal(initialCheck.hasToanPost, false, 'Unselected Khoa Toan post leaked into default feed');
+    assert.equal(initialCheck.hasCnttPost, false, 'Unselected Khoa CNTT post leaked into default Toàn trường feed');
+    assert.equal(initialCheck.hasToanPost, false, 'Unselected Khoa Toan post leaked into default Toàn trường feed');
     assert.equal(initialCheck.hasDayWithoutMidnight, true, 'DAY precision failed');
     assert.equal(initialCheck.hasFirstSeenLabel, true, 'FIRST_SEEN label missing');
     assert.equal(initialCheck.hasNoCaptionLabel, true, 'NO_CAPTION label missing');
@@ -244,43 +244,67 @@ async function run() {
     assert.equal(uniqueTitles.total, 23);
     assert.equal(uniqueTitles.unique, 23, 'Duplicate cards found across cursor pages');
 
-    // 3. Multi-faculty selection + stale banner + Common-only + reload persistence
+    // 3. Multi-faculty selection + stale banner + toggling Toàn trường OFF + reload persistence
     await cdp.eval(`(() => {
-      const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Chọn khoa:'));
+      const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Chọn khoa / kênh:'));
       btn.click();
     })()`);
     await cdp.waitFor('Boolean(document.getElementById("faculty-picker-panel"))', 'faculty picker opened');
 
-    // Check Khoa Toán - Ứng dụng
+    // Check Khoa CNTT, then Khoa Toán - Ứng dụng
+    await cdp.eval(`(() => {
+      const label = [...document.querySelectorAll('.picker-option')].find(el => el.textContent.includes('Công nghệ Thông tin'));
+      label.querySelector('input').click();
+    })()`);
+    await cdp.waitFor(
+      'document.body.innerText.includes("Thông báo riêng Khoa CNTT")',
+      'Khoa CNTT selected',
+    );
     await cdp.eval(`(() => {
       const label = [...document.querySelectorAll('.picker-option')].find(el => el.textContent.includes('Khoa Toán'));
       label.querySelector('input').click();
     })()`);
     await cdp.waitFor(
-      'document.body.innerText.includes("Thông báo riêng Khoa Toán") && document.body.innerText.includes("các thông báo đã lưu vẫn được giữ nguyên")',
-      'multi-faculty includes Khoa Toan + stale/error banner',
+      'document.body.innerText.includes("Thông báo riêng Khoa CNTT") && document.body.innerText.includes("Thông báo riêng Khoa Toán") && document.body.innerText.includes("các thông báo đã lưu vẫn được giữ nguyên")',
+      'multi-faculty includes Khoa CNTT & Khoa Toan + stale/error banner',
     );
 
-    // Uncheck all ("Chỉ Toàn trường")
+    // Uncheck Toàn trường -> must hide university-wide posts while keeping selected channels
     await cdp.eval(`(() => {
-      const btn = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Chỉ Toàn trường');
-      btn.click();
+      const label = [...document.querySelectorAll('.picker-option')].find(el => el.textContent.includes('Toàn trường'));
+      label.querySelector('input').click();
     })()`);
     await cdp.waitFor(
-      '!document.body.innerText.includes("Thông báo riêng Khoa CNTT") && !document.body.innerText.includes("Thông báo riêng Khoa Toán") && document.body.innerText.includes("Thông báo toàn trường mới nhất")',
-      'common-only hides faculty posts',
+      '!document.body.innerText.includes("Thông báo toàn trường mới nhất") && document.body.innerText.includes("Thông báo riêng Khoa CNTT") && document.body.innerText.includes("Thông báo riêng Khoa Toán")',
+      'disabling Toàn trường hides common posts while showing selected channels',
     );
 
     // Escape closes faculty picker
     await cdp.pressEscape();
     await cdp.waitFor('!document.getElementById("faculty-picker-panel")', 'Escape closes picker');
 
-    // Reload page -> localStorage must persist common-only
+    // Reload page -> localStorage must persist includeCommon=false + selected channels
     await cdp.send('Page.reload', { ignoreCache: false });
     await cdp.waitFor(
-      'document.querySelectorAll("[data-testid=announcement-card]").length > 0 && document.body.innerText.includes("Chỉ Toàn trường")',
-      'common-only persisted after reload',
+      'document.querySelectorAll("[data-testid=announcement-card]").length === 4 && !document.body.innerText.includes("Thông báo toàn trường mới nhất") && document.body.innerText.includes("Thông báo riêng Khoa Toán")',
+      'includeCommon=false persisted after reload',
     );
+
+    // Reset back to default (Toàn trường) before DRL step
+    await cdp.eval(`(() => {
+      const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Chọn khoa / kênh:'));
+      btn.click();
+    })()`);
+    await cdp.waitFor('Boolean(document.getElementById("faculty-picker-panel"))', 'faculty picker reopened');
+    await cdp.eval(`(() => {
+      const btn = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Mặc định (Toàn trường)');
+      btn.click();
+    })()`);
+    await cdp.waitFor(
+      'document.body.innerText.includes("Thông báo toàn trường mới nhất") && !document.body.innerText.includes("Thông báo riêng Khoa Toán")',
+      'reset to default Toàn trường',
+    );
+    await cdp.pressEscape();
 
     // 4. Submit Feedback with XSS probe payload
     const xssPayload = '<script>window.__m06Xss=1</script> Mong thêm Page Khoa Ngoại ngữ SGU';

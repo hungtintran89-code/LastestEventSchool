@@ -136,6 +136,11 @@ class DrlApiIT {
         "INSERT INTO faculties(id,faculty_key,name) VALUES(?,?,'A')", faculty, faculty.toString());
     assertThat(get("/api/v1/announcements?drlOnly=true&facultyId=" + faculty).path("items").size())
         .isEqualTo(5);
+    assertThat(
+            get("/api/v1/announcements?drlOnly=true&facultyId=" + faculty + "&includeCommon=false")
+                .path("items")
+                .size())
+        .isZero();
     assertThat(get("/api/v1/announcements?drlOnly=true&commonOnly=true").path("items").size())
         .isEqualTo(5);
     jdbc.update("UPDATE sources SET university_wide=false WHERE id=?", source);
