@@ -61,8 +61,8 @@ export function SourceSidebar({ sources, loading, error }: SourceSidebarProps) {
           </ul>
         )}
         <p className="side-note">
-          Hai cổng website Đào tạo SGU hiện chưa tích hợp bộ đọc tự động; các
-          nguồn gặp lỗi vẫn giữ nguyên thông báo cũ.
+          Hai cổng website Đào tạo hiện chưa tích hợp bộ đọc tự động; các nguồn
+          gặp lỗi vẫn giữ nguyên thông báo cũ.
         </p>
       </div>
     </section>

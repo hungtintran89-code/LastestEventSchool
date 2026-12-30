@@ -27,7 +27,7 @@ public record MailProperties(
     username = (username == null || username.isBlank()) ? null : username.trim();
     password = (password == null || password.isBlank()) ? null : password;
     fromAddress = (fromAddress == null || fromAddress.isBlank()) ? null : fromAddress.trim();
-    fromName = (fromName == null || fromName.isBlank()) ? "Bảng tin SGU" : fromName.trim();
+    fromName = (fromName == null || fromName.isBlank()) ? "Bảng tin sự kiện" : fromName.trim();
     publicBaseUrl =
         (publicBaseUrl == null || publicBaseUrl.isBlank())
             ? "http://127.0.0.1:5173"

@@ -214,18 +214,18 @@ export function PublicFeedPage() {
 
       <header className="site-header">
         <div className="container header-inner">
-          <a href="/" className="brand-link" aria-label="Bảng tin SGU">
+          <a href="/" className="brand-link" aria-label="Bảng tin sự kiện">
             <span className="brand-badge" aria-hidden="true">
               <BellIcon size={20} />
             </span>
             <span>
-              <span className="brand-title">Bảng tin SGU</span>
+              <span className="brand-title">Bảng tin sự kiện</span>
               <span className="brand-subtitle">
                 {selectedNames.length > 0
                   ? selectedNames.join(' · ')
                   : selectedFacultyIds !== null
-                    ? 'Toàn trường · Đại học Sài Gòn'
-                    : (config?.facultyName ?? 'Đại học Sài Gòn')}
+                    ? 'Tất cả nguồn theo dõi'
+                    : (config?.facultyName ?? 'Thông báo và sự kiện')}
               </span>
             </span>
           </a>
@@ -259,7 +259,7 @@ export function PublicFeedPage() {
               Thông báo mới nhất
             </h1>
             <p className="hero-subtitle">
-              Tin trường, tin khoa — xem nhanh tại một nơi, luôn dẫn về bài gốc.
+              Thông báo và sự kiện — xem nhanh tại một nơi, luôn dẫn về bài gốc.
             </p>
           </div>
 
@@ -433,8 +433,8 @@ export function PublicFeedPage() {
 
       <footer className="site-footer">
         <div className="container">
-          Dự án tổng hợp thông báo độc lập dành cho sinh viên SGU. Nội dung tham
-          khảo từ nguồn công khai được dẫn; vui lòng mở bài gốc để đối chiếu.
+          Bảng tin tổng hợp thông báo và sự kiện độc lập. Nội dung tham khảo từ
+          nguồn công khai được dẫn; vui lòng mở bài gốc để đối chiếu.
         </div>
       </footer>
     </div>

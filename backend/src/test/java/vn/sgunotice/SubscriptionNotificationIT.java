@@ -565,6 +565,127 @@ class SubscriptionNotificationIT {
         .contains("Thông báo Website ngày hôm nay (DAY precision)");
   }
 
+  @Test
+  void emailUnsubscribeBySixDigitCodeRejectsUnregisteredAndCancelsActiveSubscription()
+      throws Exception {
+    HttpClient http = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
+
+    // 1. Unregistered email -> 404 SUBSCRIPTION_NOT_FOUND
+    HttpResponse<String> notFound =
+        http.send(
+            HttpRequest.newBuilder(
+                    URI.create(
+                        "http://127.0.0.1:" + port + "/api/v1/subscriptions/unsubscribe-request"))
+                .header("Content-Type", "application/json")
+                .POST(
+                    HttpRequest.BodyPublishers.ofString(
+                        """
+                        {"channel":"EMAIL","destination":"missing@gmail.com","scopeMode":"ALL","facultyIds":[],"commonOnly":true,"website":""}
+                        """))
+                .build(),
+            HttpResponse.BodyHandlers.ofString());
+    assertThat(notFound.statusCode()).isEqualTo(404);
+    assertThat(mapper.readTree(notFound.body()).path("code").asString())
+        .isEqualTo("SUBSCRIPTION_NOT_FOUND");
+
+    // 2. Register & activate an email subscription
+    HttpResponse<String> reqResp =
+        http.send(
+            HttpRequest.newBuilder(
+                    URI.create("http://127.0.0.1:" + port + "/api/v1/subscriptions/request"))
+                .header("Content-Type", "application/json")
+                .POST(
+                    HttpRequest.BodyPublishers.ofString(
+                        """
+                        {"channel":"EMAIL","destination":"unsub.code@gmail.com","scopeMode":"ALL","facultyIds":[],"commonOnly":true,"website":""}
+                        """))
+                .build(),
+            HttpResponse.BodyHandlers.ofString());
+    assertThat(reqResp.statusCode()).isEqualTo(202);
+    String subId = mapper.readTree(reqResp.body()).path("subscriptionId").asString();
+    String activateCode = extractSixDigits(SMTP_SENT_DECODED.getLast());
+
+    HttpResponse<String> verifyResp =
+        http.send(
+            HttpRequest.newBuilder(
+                    URI.create("http://127.0.0.1:" + port + "/api/v1/subscriptions/verify"))
+                .header("Content-Type", "application/json")
+                .POST(
+                    HttpRequest.BodyPublishers.ofString(
+                        "{\"subscriptionId\":\"" + subId + "\",\"code\":\"" + activateCode + "\"}"))
+                .build(),
+            HttpResponse.BodyHandlers.ofString());
+    assertThat(verifyResp.statusCode()).isEqualTo(200);
+    SMTP_SENT_DECODED.clear();
+
+    // 3. Request unsubscribe 6-digit code -> 202 PENDING_UNSUBSCRIBE + email sent
+    HttpResponse<String> unsubReq =
+        http.send(
+            HttpRequest.newBuilder(
+                    URI.create(
+                        "http://127.0.0.1:" + port + "/api/v1/subscriptions/unsubscribe-request"))
+                .header("Content-Type", "application/json")
+                .POST(
+                    HttpRequest.BodyPublishers.ofString(
+                        """
+                        {"channel":"EMAIL","destination":"unsub.code@gmail.com","scopeMode":"ALL","facultyIds":[],"commonOnly":true,"website":""}
+                        """))
+                .build(),
+            HttpResponse.BodyHandlers.ofString());
+    assertThat(unsubReq.statusCode()).isEqualTo(202);
+    assertThat(mapper.readTree(unsubReq.body()).path("status").asString())
+        .isEqualTo("PENDING_UNSUBSCRIBE");
+    assertThat(SMTP_SENT_DECODED).hasSize(1);
+    String unsubCode = extractSixDigits(SMTP_SENT_DECODED.getFirst());
+
+    // 4. Wrong code -> 400 VERIFICATION_CODE_MISMATCH (subscription remains ACTIVE)
+    String wrongCode = "000000".equals(unsubCode) ? "111111" : "000000";
+    HttpResponse<String> badVerify =
+        http.send(
+            HttpRequest.newBuilder(
+                    URI.create(
+                        "http://127.0.0.1:" + port + "/api/v1/subscriptions/unsubscribe-verify"))
+                .header("Content-Type", "application/json")
+                .POST(
+                    HttpRequest.BodyPublishers.ofString(
+                        "{\"subscriptionId\":\"" + subId + "\",\"code\":\"" + wrongCode + "\"}"))
+                .build(),
+            HttpResponse.BodyHandlers.ofString());
+    assertThat(badVerify.statusCode()).isEqualTo(400);
+
+    // 5. Right 6-digit code -> 200 UNSUBSCRIBED
+    HttpResponse<String> okVerify =
+        http.send(
+            HttpRequest.newBuilder(
+                    URI.create(
+                        "http://127.0.0.1:" + port + "/api/v1/subscriptions/unsubscribe-verify"))
+                .header("Content-Type", "application/json")
+                .POST(
+                    HttpRequest.BodyPublishers.ofString(
+                        "{\"subscriptionId\":\"" + subId + "\",\"code\":\"" + unsubCode + "\"}"))
+                .build(),
+            HttpResponse.BodyHandlers.ofString());
+    assertThat(okVerify.statusCode()).isEqualTo(200);
+    assertThat(mapper.readTree(okVerify.body()).path("status").asString())
+        .isEqualTo("UNSUBSCRIBED");
+
+    // 6. Calling unsubscribe-request again after unsubscribing -> 404 SUBSCRIPTION_NOT_FOUND
+    HttpResponse<String> alreadyGone =
+        http.send(
+            HttpRequest.newBuilder(
+                    URI.create(
+                        "http://127.0.0.1:" + port + "/api/v1/subscriptions/unsubscribe-request"))
+                .header("Content-Type", "application/json")
+                .POST(
+                    HttpRequest.BodyPublishers.ofString(
+                        """
+                        {"channel":"EMAIL","destination":"unsub.code@gmail.com","scopeMode":"ALL","facultyIds":[],"commonOnly":true,"website":""}
+                        """))
+                .build(),
+            HttpResponse.BodyHandlers.ofString());
+    assertThat(alreadyGone.statusCode()).isEqualTo(404);
+  }
+
   private UUID insertValidatedSource(String key, boolean universityWide, UUID facultyId) {
     UUID id = UUID.randomUUID();
     jdbc.update(

@@ -340,7 +340,7 @@ async function run() {
       document.querySelector('form button[type="submit"]').click();
     })()`);
     await cdp.waitFor(
-      'document.body.innerText.includes("Quản trị Bảng tin SGU")',
+      'document.body.innerText.includes("Quản trị Bảng tin sự kiện")',
       'admin authenticated',
     );
 

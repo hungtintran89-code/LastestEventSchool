@@ -110,6 +110,36 @@ export function verifySubscription(
   });
 }
 
+export function requestUnsubscribe(
+  payload: SubscriptionRequestPayload,
+  signal?: AbortSignal,
+): Promise<SubscriptionReceipt> {
+  return requestJson<SubscriptionReceipt>(
+    '/api/v1/subscriptions/unsubscribe-request',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal,
+    },
+  );
+}
+
+export function verifyUnsubscribe(
+  payload: { subscriptionId: string; code: string },
+  signal?: AbortSignal,
+): Promise<SubscriptionReceipt> {
+  return requestJson<SubscriptionReceipt>(
+    '/api/v1/subscriptions/unsubscribe-verify',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal,
+    },
+  );
+}
+
 export function unsubscribeNotification(
   token: string,
   signal?: AbortSignal,

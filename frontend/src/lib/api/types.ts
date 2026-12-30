@@ -277,7 +277,7 @@ export interface SubscriptionReceipt {
   maskedDestination: string;
   scopeMode: SubscriptionScopeMode;
   commonOnly: boolean;
-  status: 'PENDING_VERIFY' | 'ACTIVE' | 'UNSUBSCRIBED';
+  status: 'PENDING_VERIFY' | 'PENDING_UNSUBSCRIBE' | 'ACTIVE' | 'UNSUBSCRIBED';
   expiresAt: string | null;
 }
 
@@ -288,7 +288,7 @@ export interface AdminSubscriberItem {
   scopeMode: SubscriptionScopeMode;
   commonOnly: boolean;
   facultyCount: number;
-  status: 'PENDING_VERIFY' | 'ACTIVE' | 'UNSUBSCRIBED';
+  status: 'PENDING_VERIFY' | 'PENDING_UNSUBSCRIBE' | 'ACTIVE' | 'UNSUBSCRIBED';
   createdAt: string;
   activatedAt: string | null;
 }

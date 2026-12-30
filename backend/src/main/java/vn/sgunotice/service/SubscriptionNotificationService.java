@@ -214,7 +214,7 @@ public class SubscriptionNotificationService {
       }
     } else {
       String verifyLink = buildPublicUrl("verifySub", rawVerifyToken);
-      String subject = "[Bảng tin SGU] Mã xác nhận đăng ký thông báo: " + code;
+      String subject = "[Bảng tin sự kiện] Mã xác nhận đăng ký thông báo: " + code;
       String body = formatEmailVerificationBody(code, verifyLink, scopeMode);
       SmtpMailClient.SendResult res = mailClient.sendPlainText(destination, subject, body);
       if (res.outcome() == SmtpMailClient.Outcome.PERMANENT) {
@@ -302,6 +302,127 @@ public class SubscriptionNotificationService {
         row.scopeMode(),
         row.commonOnly(),
         "ACTIVE",
+        null);
+  }
+
+  public SubscriptionReceiptView requestUnsubscribe(
+      SubscriptionRequestInput input, String remoteAddress) {
+    if (input == null || (input.website() != null && !input.website().isBlank())) {
+      throw new OperationException(400, "INVALID_SUBSCRIPTION");
+    }
+    String channel = parseChannel(input.channel());
+    String destination = normalizeAndValidateDestination(channel, input.destination());
+    String destHash = sha256Hex(channel + ":" + destination);
+    checkRateLimit("ip:" + (remoteAddress == null ? "unknown" : remoteAddress));
+    checkRateLimit("unsub-dst:" + destHash);
+
+    SubscriptionRepository.SubscriptionRow row =
+        repository
+            .findByChannelAndDestinationHash(channel, destHash)
+            .filter(r -> "ACTIVE".equals(r.status()))
+            .orElseThrow(() -> new OperationException(404, "SUBSCRIPTION_NOT_FOUND"));
+
+    TelegramProperties tg = settings.telegram();
+    MailProperties mail = settings.mail();
+    if ("TELEGRAM".equals(channel) && !tg.botConfigured()) {
+      throw new OperationException(503, "TELEGRAM_NOT_CONFIGURED");
+    }
+    if ("EMAIL".equals(channel) && !mail.isConfigured()) {
+      throw new OperationException(503, "EMAIL_NOT_CONFIGURED");
+    }
+
+    Instant now = clock.instant();
+    Instant expiresAt = now.plus(VERIFY_TTL);
+    String code = generateSixDigitCode();
+    repository.setVerifyChallenge(row.id(), sha256Hex(code), expiresAt, now);
+
+    if ("TELEGRAM".equals(channel)) {
+      String text =
+          "[Bảng tin sự kiện] Mã xác nhận HỦY nhận thông báo của bạn là: "
+              + code
+              + "\nMã có hiệu lực trong 15 phút. Nếu bạn không yêu cầu hủy, hãy bỏ qua tin nhắn này.";
+      TelegramBotClient.SendResult res = telegramClient.sendMessageTo(destination, text);
+      if (res.outcome() == TelegramBotClient.Outcome.PERMANENT) {
+        throw new OperationException(422, "TELEGRAM_CHAT_UNREACHABLE");
+      }
+      if (res.outcome() != TelegramBotClient.Outcome.SENT) {
+        throw new OperationException(503, "TELEGRAM_VERIFICATION_FAILED");
+      }
+    } else {
+      String unsubLink = buildPublicUrl("unsub", row.unsubscribeToken());
+      String subject = "[Bảng tin sự kiện] Mã xác nhận hủy thông báo: " + code;
+      String body = formatEmailUnsubscribeCodeBody(code, unsubLink);
+      SmtpMailClient.SendResult res = mailClient.sendPlainText(destination, subject, body);
+      if (res.outcome() == SmtpMailClient.Outcome.PERMANENT) {
+        throw new OperationException(422, "EMAIL_REJECTED");
+      }
+      if (res.outcome() != SmtpMailClient.Outcome.SENT) {
+        throw new OperationException(503, "EMAIL_VERIFICATION_FAILED");
+      }
+    }
+
+    return new SubscriptionReceiptView(
+        row.id(),
+        channel,
+        maskDestination(channel, destination),
+        row.scopeMode(),
+        row.commonOnly(),
+        "PENDING_UNSUBSCRIBE",
+        expiresAt);
+  }
+
+  public SubscriptionReceiptView verifyUnsubscribe(SubscriptionVerifyInput input) {
+    if (input == null
+        || input.subscriptionId() == null
+        || input.code() == null
+        || input.code().isBlank()) {
+      throw new OperationException(400, "INVALID_VERIFICATION");
+    }
+    String cleanedCode = input.code().trim();
+    if (!cleanedCode.matches("[0-9]{6}")) {
+      throw new OperationException(400, "INVALID_VERIFICATION_CODE");
+    }
+    Instant now = clock.instant();
+    SubscriptionRepository.SubscriptionRow row =
+        repository
+            .findById(input.subscriptionId())
+            .orElseThrow(() -> new OperationException(404, "SUBSCRIPTION_NOT_FOUND"));
+    if (!"ACTIVE".equals(row.status())) {
+      return new SubscriptionReceiptView(
+          row.id(),
+          row.channel(),
+          maskDestination(row.channel(), row.destination()),
+          row.scopeMode(),
+          row.commonOnly(),
+          "UNSUBSCRIBED",
+          null);
+    }
+    if (row.verifyCodeHash() == null
+        || row.verifyExpiresAt() == null
+        || now.isAfter(row.verifyExpiresAt())) {
+      repository.clearVerifyChallenge(row.id(), now);
+      throw new OperationException(410, "VERIFICATION_EXPIRED");
+    }
+    if (row.verifyAttempts() >= MAX_VERIFY_ATTEMPTS) {
+      repository.clearVerifyChallenge(row.id(), now);
+      throw new OperationException(429, "VERIFICATION_ATTEMPTS_EXCEEDED");
+    }
+    if (!constantTimeEquals(row.verifyCodeHash(), sha256Hex(cleanedCode))) {
+      int attempts = repository.incrementVerifyAttempts(row.id(), now);
+      if (attempts >= MAX_VERIFY_ATTEMPTS) {
+        repository.clearVerifyChallenge(row.id(), now);
+      }
+      throw new OperationException(400, "VERIFICATION_CODE_MISMATCH");
+    }
+
+    repository.unsubscribe(row.id(), now);
+    return new SubscriptionReceiptView(
+        row.id(),
+        row.channel(),
+        maskDestination(row.channel(), row.destination()),
+        row.scopeMode(),
+        row.commonOnly(),
+        "UNSUBSCRIBED",
         null);
   }
 
@@ -510,8 +631,8 @@ public class SubscriptionNotificationService {
     SmtpMailClient.SendResult res =
         mailClient.sendPlainText(
             email,
-            "[TEST] Kiểm tra kết nối Email — Bảng tin SGU",
-            "Đây là thư kiểm tra kết nối SMTP từ trang quản trị Bảng tin SGU.\n"
+            "[TEST] Kiểm tra kết nối Email — Bảng tin sự kiện",
+            "Đây là thư kiểm tra kết nối SMTP từ trang quản trị Bảng tin sự kiện.\n"
                 + "Thời điểm: "
                 + clock.instant()
                 + "\nKhông phải thông báo chính thức của trường.");
@@ -530,7 +651,7 @@ public class SubscriptionNotificationService {
     TelegramBotClient.SendResult res =
         telegramClient.sendMessageTo(
             chatId,
-            "[TEST] Kiểm tra kết nối Bot Telegram — Bảng tin SGU.\n"
+            "[TEST] Kiểm tra kết nối Bot Telegram — Bảng tin sự kiện.\n"
                 + "Thời điểm: "
                 + clock.instant()
                 + "\nKhông phải thông báo chính thức của trường.");
@@ -543,17 +664,27 @@ public class SubscriptionNotificationService {
 
   private String formatTelegramVerificationMessage(String code, String scopeMode) {
     String scopeLabel = "DRL_ONLY".equals(scopeMode) ? "Chỉ thông báo +ĐRL" : "Toàn bộ thông báo";
-    return "[Bảng tin SGU] Mã xác nhận đăng ký thông báo của bạn là: "
+    return "[Bảng tin sự kiện] Mã xác nhận đăng ký thông báo của bạn là: "
         + code
         + "\nMục đăng ký: "
         + scopeLabel
         + "\nMã có hiệu lực trong 15 phút. Nếu bạn không yêu cầu, hãy bỏ qua tin nhắn này.";
   }
 
+  private String formatEmailUnsubscribeCodeBody(String code, String unsubLink) {
+    return "Xin chào,\n\n"
+        + "Bạn vừa yêu cầu HỦY nhận thông báo từ Bảng tin sự kiện.\n\n"
+        + "Mã xác nhận hủy 6 số của bạn: "
+        + code
+        + "\nHoặc bấm trực tiếp liên kết sau để hủy ngay (mã có hiệu lực 15 phút):\n"
+        + unsubLink
+        + "\n\nNếu bạn không thực hiện yêu cầu này, hãy bỏ qua email này — đăng ký của bạn vẫn được giữ nguyên.";
+  }
+
   private String formatEmailVerificationBody(String code, String verifyLink, String scopeMode) {
     String scopeLabel = "DRL_ONLY".equals(scopeMode) ? "Chỉ thông báo +ĐRL" : "Toàn bộ thông báo";
     return "Xin chào,\n\n"
-        + "Bạn vừa đăng ký nhận thông báo từ Bảng tin SGU ("
+        + "Bạn vừa đăng ký nhận thông báo từ Bảng tin sự kiện ("
         + scopeLabel
         + ").\n\n"
         + "Mã xác nhận 6 số của bạn: "
@@ -611,7 +742,7 @@ public class SubscriptionNotificationService {
             item.publicationPrecision(),
             item.effectiveHasDrl());
     return TelegramMessageFormatter.formatAnnouncement(asTelegram)
-        + "\n\n---\nBạn nhận được email này vì đã xác nhận đăng ký trên Bảng tin SGU.\n"
+        + "\n\n---\nBạn nhận được email này vì đã xác nhận đăng ký trên Bảng tin sự kiện.\n"
         + "Hủy đăng ký nhanh (1-click): "
         + buildPublicUrl("unsub", item.unsubscribeToken());
   }

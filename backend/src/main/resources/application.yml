@@ -81,7 +81,7 @@ app:
     username: ${APP_MAIL_SMTP_USERNAME:}
     password: ${APP_MAIL_SMTP_PASSWORD:}
     from-address: ${APP_MAIL_FROM_ADDRESS:}
-    from-name: ${APP_MAIL_FROM_NAME:Bảng tin SGU}
+    from-name: ${APP_MAIL_FROM_NAME:Bảng tin sự kiện}
     start-tls: ${APP_MAIL_SMTP_STARTTLS:true}
     ssl: ${APP_MAIL_SMTP_SSL:false}
     public-base-url: ${APP_PUBLIC_BASE_URL:http://127.0.0.1:5173}

@@ -193,7 +193,7 @@ public class RuntimeSettingsService {
     patch.put(MAIL_PORT, plain(Integer.toString(port)));
     patch.put(MAIL_USER, plain(username == null ? "" : username));
     patch.put(MAIL_FROM, plain(from == null ? "" : from));
-    patch.put(MAIL_FROM_NAME, plain(fromName == null ? "Bảng tin SGU" : fromName));
+    patch.put(MAIL_FROM_NAME, plain(fromName == null ? "Bảng tin sự kiện" : fromName));
     patch.put(MAIL_STARTTLS, plain(Boolean.toString(input.startTls())));
     patch.put(MAIL_SSL, plain(Boolean.toString(input.ssl())));
     patch.put(

@@ -71,7 +71,7 @@ export function TelegramAdminPanel({
   const [mailUsername, setMailUsername] = useState('');
   const [mailPassword, setMailPassword] = useState('');
   const [mailFromAddress, setMailFromAddress] = useState('');
-  const [mailFromName, setMailFromName] = useState('Bảng tin SGU');
+  const [mailFromName, setMailFromName] = useState('Bảng tin sự kiện');
   const [mailStartTls, setMailStartTls] = useState(true);
   const [mailSsl, setMailSsl] = useState(false);
   const [mailPublicBaseUrl, setMailPublicBaseUrl] = useState(
@@ -103,7 +103,7 @@ export function TelegramAdminPanel({
     setMailUsername(cfg.mailUsername ?? '');
     setMailPassword('');
     setMailFromAddress(cfg.mailFromAddress ?? '');
-    setMailFromName(cfg.mailFromName || 'Bảng tin SGU');
+    setMailFromName(cfg.mailFromName || 'Bảng tin sự kiện');
     setMailStartTls(cfg.mailStartTls);
     setMailSsl(cfg.mailSsl);
     setMailPublicBaseUrl(cfg.mailPublicBaseUrl || 'http://127.0.0.1:5173');
@@ -894,7 +894,7 @@ export function TelegramAdminPanel({
               <input
                 id="cfg-mail-from-name"
                 type="text"
-                placeholder="Bảng tin SGU"
+                placeholder="Bảng tin sự kiện"
                 value={mailFromName}
                 onChange={(e) => setMailFromName(e.target.value)}
               />

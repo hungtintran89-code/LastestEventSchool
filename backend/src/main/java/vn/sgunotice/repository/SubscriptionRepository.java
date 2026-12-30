@@ -143,6 +143,22 @@ public class SubscriptionRepository {
     return id;
   }
 
+  public Optional<SubscriptionRow> findByChannelAndDestinationHash(
+      String channel, String destinationHash) {
+    List<SubscriptionRow> rows =
+        jdbc.query(
+            """
+            SELECT s.*,
+              (SELECT count(*) FROM notification_subscription_faculties f WHERE f.subscription_id = s.id) AS faculty_count
+            FROM notification_subscriptions s
+            WHERE s.channel = ? AND s.destination_hash = ?
+            """,
+            (rs, n) -> mapSubscription(rs),
+            channel,
+            destinationHash);
+    return rows.isEmpty() ? Optional.empty() : Optional.of(rows.getFirst());
+  }
+
   public Optional<SubscriptionRow> findById(UUID id) {
     List<SubscriptionRow> rows =
         jdbc.query(
@@ -200,6 +216,24 @@ public class SubscriptionRepository {
             Timestamp.from(now),
             id);
     return next == null ? 0 : next;
+  }
+
+  @Transactional
+  public void setVerifyChallenge(
+      UUID id, String verifyCodeHash, Instant verifyExpiresAt, Instant now) {
+    jdbc.update(
+        """
+        UPDATE notification_subscriptions
+        SET verify_code_hash = ?,
+            verify_expires_at = ?,
+            verify_attempts = 0,
+            updated_at = ?
+        WHERE id = ?
+        """,
+        verifyCodeHash,
+        Timestamp.from(verifyExpiresAt),
+        Timestamp.from(now),
+        id);
   }
 
   @Transactional
