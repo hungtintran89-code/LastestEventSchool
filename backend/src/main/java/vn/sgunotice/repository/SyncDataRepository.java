@@ -111,14 +111,21 @@ public class SyncDataRepository {
     return rows.isEmpty() ? null : rows.getFirst();
   }
 
-  public List<StoredObservation> findByPublishedAt(
-      JdbcTemplate j, UUID source, Instant publishedAt) {
-    if (publishedAt == null) return List.of();
+  public List<StoredObservation> findPluginAliasCandidates(
+      JdbcTemplate j, UUID source, SourcePost incoming) {
+    String content =
+        vn.sgunotice.crawler.facebook.FacebookPostIdentity.normalizedContent(incoming.content());
     return j.query(
-        "SELECT * FROM announcements WHERE source_id=? AND published_at=?",
+        "SELECT * FROM announcements WHERE source_id=? AND "
+            + (vn.sgunotice.crawler.facebook.FacebookPostIdentity.isPlugin(incoming)
+                ? "(external_id NOT LIKE 'plugin-%' OR external_id ~ '^plugin-[0-9]+$')"
+                : "external_id LIKE 'plugin-%'")
+            + " AND ((? <> '' AND btrim(regexp_replace(normalize(content_text,NFC),'[[:space:]]+',' ','g'))=?) OR canonical_url=?)",
         (r, n) -> mapObservation(r),
         source,
-        Timestamp.from(publishedAt));
+        content,
+        content,
+        incoming.originalUrl().toString());
   }
 
   public void upgradeExternalIdentity(

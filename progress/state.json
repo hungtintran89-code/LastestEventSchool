@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T20:56:00+00:00",
+  "updated_at": "2026-12-30T05:49:27.800294+00:00",
   "active_milestone": "M08",
-  "next_task": "M08-T01",
+  "next_task": "M08-T04",
   "milestones": [
     {
       "id": "M00",
@@ -524,6 +524,18 @@
             "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookAdapter.java",
             "frontend/src/features/telegram/NotificationSubscribeCard.tsx"
           ]
+        },
+        {
+          "id": "M07-T06",
+          "title": "D-33: sửa bỏ bài Facebook cùng giờ, đối chiếu đầy đủ nội dung và phục hồi 4 link bị sót",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M07-T06.md",
+            "progress/evidence/M07-T06-validation.json",
+            "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookPostIdentity.java",
+            "tests/integration/test_facebook_link_recovery.py",
+            "experiments/m07/20261230_missing_link_posts.json"
+          ]
         }
       ]
     },
@@ -540,31 +552,44 @@
         {
           "id": "M08-T01",
           "title": "chốt máy bật liên tục/domain/đường CD/backup ngoài máy",
-          "status": "blocked",
+          "status": "in_progress",
           "evidence": [
             "progress/tasks/M08-T01.md",
             "progress/M08_INPUTS.md",
-            "progress/evidence/M08-review.json"
-          ],
-          "reason": "Theo chỉ đạo mới: làm từng bước Cloudflare trước, chờ anh cho biết tên miền hiện có; máy server-notice đã xác nhận. Anh tự chạy sudo; chưa chốt uptime/Tunnel/backup ngoài máy."
+            "progress/evidence/M08-review.json",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         },
         {
           "id": "M08-T02",
           "title": "viết Compose/images/Nginx/secrets và profile quan sát theo tài nguyên",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M08-T02.md",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         },
         {
           "id": "M08-T03",
           "title": "nối release/CD, health/smoke/rollback và cảnh báo",
-          "status": "planned",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": [
+            "progress/tasks/M08-T03.md",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         },
         {
           "id": "M08-T04",
           "title": "diễn tập backup/restore, Redis mất, restart job và kiểm tra bề mặt public",
-          "status": "planned",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": [
+            "progress/tasks/M08-T04.md",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         }
       ]
     },
@@ -612,7 +637,7 @@
       "affects": [
         "M08"
       ],
-      "detail": "Đã chốt server-notice + Cloudflare + giữ DB + admin internet + CD tự động. SSH đọc được Debian 13.8/2 CPU/~4 GB RAM/~52 GB trống; sudo cần anh tự chạy. Bước hiện tại chỉ hỏi tên miền Cloudflare, làm xong từng bước mới vào VM/Nginx. Uptime, Tunnel, backup ngoài máy và cảnh báo còn mở."
+      "detail": "server-notice đã chạy stack/Quick Tunnel và nạp 148 bài; cron backup/heartbeat/restore thử, Redis fail-open, local alert/recovery và HTTPS surface đã kiểm chứng. Host AC sleep đã tắt; có một bản dump ngoài VM trên host được anh duyệt. Còn hostname cố định, uptime dài ngày, CD/rollback image, cảnh báo ngoài máy và backup tự động trên thiết bị độc lập; không còn chờ sudo apt update như checkpoint cũ."
     },
     {
       "id": "B-02",
@@ -628,7 +653,7 @@
       "affects": [
         "M09"
       ],
-      "detail": "Java đã port và lấy mẫu thật được cả hai Page; API còn cảnh báo nguồn. chưa đo độ bao phủ/ổn định nhiều ngày để nghiệm thu production, không cam kết đủ 99%."
+      "detail": "D-33 đã sửa dedup theo giây/prefix và phục hồi 4 link askITwithERIC bằng metadata PARTIAL, ngày đăng chưa biết; API/phân trang đã kiểm chứng. Facebook ẩn danh/plugin vẫn có cửa sổ giới hạn; chưa đo bao phủ/ổn định nhiều ngày, không cam kết đủ 99%."
     },
     {
       "id": "B-04",

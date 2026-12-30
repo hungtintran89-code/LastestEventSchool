@@ -1,0 +1,138 @@
+name: latestevent-prod
+
+# Production Docker Compose for VM / VPS behind host Nginx + Cloudflare Tunnel (M08).
+# PostgreSQL and Redis stay strictly on an internal Docker network (no host ports).
+# Backend pulls immutable JRE 21 image from GHCR (pinned by digest via /opt/latesteventschool/.env)
+# and binds loopback 127.0.0.1:8080 only so host Nginx is the sole entry point.
+services:
+  postgres:
+    image: postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    restart: unless-stopped
+    env_file:
+      - path: /opt/latesteventschool/secrets/local.env
+        required: true
+    volumes:
+      - latestevent_prod_pgdata:/var/lib/postgresql/data
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/var/run/postgresql:rw,nosuid,size=16m,uid=999,gid=999,mode=0770"
+      - "/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"
+    mem_limit: 512m
+    cpus: 1.5
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [internal]
+
+  redis:
+    image: redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+    restart: unless-stopped
+    env_file:
+      - path: /opt/latesteventschool/secrets/local.env
+        required: true
+    entrypoint: [sh, -c]
+    command:
+      - >
+        exec redis-server
+        --requirepass "$$APP_CACHE_PASSWORD"
+        --save ""
+        --appendonly no
+        --maxmemory 64mb
+        --maxmemory-policy allkeys-lru
+    user: "999:999"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/data:rw,noexec,nosuid,size=16m,uid=999,gid=999,mode=0700"
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$${APP_CACHE_PASSWORD}\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  backend:
+    image: ${APP_IMAGE:-ghcr.io/hungtintran89-code/lastesteventschool:latest}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - path: /opt/latesteventschool/secrets/local.env
+        required: true
+      - path: /opt/latesteventschool/secrets/admin.env
+        required: false
+      - path: /opt/latesteventschool/secrets/telegram.env
+        required: false
+      - path: /opt/latesteventschool/secrets/mail.env
+        required: false
+      - path: /opt/latesteventschool/secrets/ai.env
+        required: false
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      APP_CACHE_ENABLED: "true"
+      APP_CACHE_HOST: redis
+      APP_CACHE_PORT: "6379"
+      APP_SYNC_ENABLED: "true"
+      APP_SYNC_INTERVAL: "PT30M"
+      APP_SYNC_MAX_BATCHES: "12"
+      APP_SYNC_INITIAL_TARGET: "18"
+      APP_DRL_ENABLED: "true"
+      APP_SYNC_SPOOL_DIR: /var/lib/sgunotice/spool
+      # Always true in production behind HTTPS (Cloudflare Tunnel / TLS).
+      APP_ADMIN_COOKIE_SECURE: "true"
+    volumes:
+      - /opt/latesteventschool/spool:/var/lib/sgunotice/spool:rw
+    ports:
+      - 127.0.0.1:8080:8080
+    user: "${PROD_UID:-1000}:${PROD_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777"
+    mem_limit: 768m
+    cpus: 1.5
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS --max-time 3 http://127.0.0.1:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks: [internal, egress]
+
+volumes:
+  latestevent_prod_pgdata:
+
+networks:
+  internal:
+    internal: true
+  egress: {}

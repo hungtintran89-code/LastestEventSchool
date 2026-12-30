@@ -1,0 +1,160 @@
+name: Release CD (GHCR)
+
+on:
+  workflow_run:
+    workflows: ["Application checks"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-cd-main
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    name: Build verified release artifacts
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      release_tag: ${{ steps.meta.outputs.release_tag }}
+      commit_sha: ${{ steps.meta.outputs.commit_sha }}
+      built_at: ${{ steps.meta.outputs.built_at }}
+    steps:
+      - name: Determine trusted main commit SHA
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          GITHUB_SHA_VAL: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            TARGET_SHA="$RUN_SHA"
+          else
+            TARGET_SHA="$GITHUB_SHA_VAL"
+          fi
+          SHORT_SHA="$(printf '%s' "$TARGET_SHA" | cut -c1-7)"
+          BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          TAG="v$(date -u +%Y%m%d-%H%M)-${SHORT_SHA}"
+          echo "commit_sha=${TARGET_SHA}" >> "$GITHUB_OUTPUT"
+          echo "release_tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "built_at=${BUILT_AT}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout exact CI-verified main commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ steps.meta.outputs.commit_sha }}
+          persist-credentials: false
+
+      - name: Verify project, application and ops CD policies
+        run: |
+          python3 -B tests/ci/check_project.py
+          python3 -B tests/ci/check_application.py
+          python3 -B -m unittest discover -s tests/ops -p 'test_*.py' -v
+
+      - name: Build static production frontend
+        run: |
+          python3 -B research/m01/review_npm_lock.py
+          python3 -B ops/local/foundation.py frontend-install
+          python3 -B ops/local/foundation.py frontend-audit
+          python3 -B ops/local/foundation.py frontend-check
+
+      - name: Build backend JAR and audit Maven runtime dependencies
+        run: |
+          python3 -B ops/local/foundation.py wrapper-bootstrap
+          python3 -B ops/local/foundation.py wrapper-check
+          python3 -B ops/local/foundation.py java-build
+          python3 -B ops/security/audit_maven.py
+
+      - name: Assemble immutable Docker build context
+        env:
+          RELEASE_TAG: ${{ steps.meta.outputs.release_tag }}
+          COMMIT_SHA: ${{ steps.meta.outputs.commit_sha }}
+          BUILT_AT: ${{ steps.meta.outputs.built_at }}
+        run: |
+          mkdir -p image-context/frontend-dist
+          cp ops/prod/Dockerfile image-context/Dockerfile
+          cp backend/target/latesteventschool-backend.jar image-context/latesteventschool-backend.jar
+          cp -a frontend/dist/. image-context/frontend-dist/
+          printf '{"tag":"%s","commit":"%s","builtAt":"%s"}\n' \
+            "$RELEASE_TAG" "$COMMIT_SHA" "$BUILT_AT" \
+            > image-context/release-meta.json
+          (
+            cd image-context
+            find . -type f ! -name 'SHA256SUMS.txt' | sort | xargs sha256sum > SHA256SUMS.txt
+          )
+
+      - name: Upload verified Docker build context
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-context
+          path: image-context
+          retention-days: 3
+          if-no-files-found: error
+
+  publish-ghcr:
+    name: Build & push immutable image to GHCR
+    needs: [build-release]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Download verified Docker build context
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image-context
+          path: image-context
+
+      - name: Verify artifact integrity before building container image
+        run: |
+          cd image-context
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+
+      - name: Build and push immutable JRE 21 image to GHCR
+        env:
+          REPO_FULL: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.build-release.outputs.release_tag }}
+          COMMIT_SHA: ${{ needs.build-release.outputs.commit_sha }}
+          BUILT_AT: ${{ needs.build-release.outputs.built_at }}
+        run: |
+          IMAGE_NAME="ghcr.io/$(printf '%s' "$REPO_FULL" | tr '[:upper:]' '[:lower:]')"
+          docker build \
+            --pull \
+            --platform linux/amd64 \
+            --build-arg APP_VERSION="$RELEASE_TAG" \
+            --build-arg GIT_COMMIT="$COMMIT_SHA" \
+            --build-arg BUILD_TIME="$BUILT_AT" \
+            -t "${IMAGE_NAME}:${RELEASE_TAG}" \
+            -t "${IMAGE_NAME}:latest" \
+            -f image-context/Dockerfile \
+            image-context
+          docker push "${IMAGE_NAME}:${RELEASE_TAG}"
+          docker push "${IMAGE_NAME}:latest"
+          DIGEST="$(docker inspect --format '{{index .RepoDigests 0}}' "${IMAGE_NAME}:${RELEASE_TAG}")"
+          {
+            echo "### Published GHCR Image"
+            echo "- Tag: \`${IMAGE_NAME}:${RELEASE_TAG}\`"
+            echo "- Rolling tag: \`${IMAGE_NAME}:latest\`"
+            echo "- Immutable digest: \`${DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Log out of GHCR
+        if: always()
+        run: docker logout ghcr.io || true

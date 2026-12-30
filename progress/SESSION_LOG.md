@@ -218,3 +218,32 @@
 - **kiểm chứng tổng thể bản JAR cuối (`54934e3b34c569a6197939c73776e5681106470ecdda389`):**
   - **193/193 JUnit** (43 crawler + 150 backend, 7 Flyway migrations, 17 bảng), **44/44 Vitest** + Prettier/ESLint/`tsc`/Vite build + `npm audit` 0 lỗ hổng (251 gói), **31/31 CI guards**, `check_fixtures.py` (6 public + 3 negative), `foundation_smoke.py`, `read_api_smoke.py` (48 bài / 0 outbox / DB-down 503), Playwright Chromium E2E `m06_e2e.py` (desktop + mobile + 0 JS errors), OSV **90 gói / 0 lỗ hổng**, Windows Defender **171 tệp / exit 0 / found no threats**.
   - **chạy thật trên stack dev:** 3 email thật gửi tức thì qua Gmail SMTP trong **0.08s** / 4.13s / 7.19s; Telegram Bot `@Noti_SGU_bot` qua `getMe` (`ok=true`). đóng `M07-T05` tại [M07-T05-validation.json](evidence/M07-T05-validation.json); giữ nguyên checkpoint `M08`/`B-01` và giữ `M07-T04` chờ anh nhập 1 Chat ID Telegram thật để test DM.
+
+
+## 30/12/2026 — D-33 / M07-T06: sửa lỗi bỏ bài cùng giây/prefix, phục hồi 4 link Hỏi dân IT
+
+- theo yêu cầu mới, tạm dừng bước Cloudflare để kiểm tra thiếu bài. phát hiện `seenTimes`, ID `plugin-<epoch>`, ghép lệch <=2 giây và prefix 40/80 ký tự có thể gộp bài khác. anh xác nhận chỉ phiên này phụ trách khi có file bị một phiên khác sửa đồng thời; giữ các thay đổi còn lại của dự án.
+- thêm `FacebookPostIdentity`, fingerprint toàn nội dung/link/media không theo giờ; giữ distinct numeric IDs, đối chiếu nội dung đầy đủ, chặn ghép mơ hồ/blank/partial, nâng alias legacy tại chỗ không đổi UUID/outbox. bỏ query theo published_at, thêm test hồi quy và cảnh báo cửa sổ plugin có giới hạn.
+- phân giải công khai 4 link anh đưa sang ID thật; xác nhận chưa có numeric ID/photo alias tương ứng trong DB. tool offline tạo archive metadata có kiểm tra đúng Page/host, luôn PARTIAL và published_at=null, không chạy script hoặc tải media.
+- 200/200 JUnit (48 crawler, 152 backend) đạt trên DB/Redis tạm; lệnh verify ban đầu lỗi ở repackage local nên không ghi toàn lệnh pass. đóng gói lại trong cache riêng thành công (skipTests, cùng mã đã test). sửa audit hỗ trợ --jar staging, runtime OSV 90 package/0 finding; Defender exact bundle exit 0/found no threats; cập nhật manifest sau kiểm chứng và guard đạt.
+- backup DB gitignored, TOC đạt; dry-run thêm 4/sửa 0/outbox 0; nhập thật đúng 4/sửa 0/outbox 0. thay artifact đã quét, recreate riêng backend dev. API và cursor limit=2 trả đủ 4 qua 2 trang/0 trùng, ngày là FIRST_SEEN, cả 4 PARTIAL. hai outbox không có delivery cho 4 bài lịch sử.
+- evidence và giới hạn tại [M07-T06](tasks/M07-T06.md) / [validation](evidence/M07-T06-validation.json). không chạy lại FE/E2E vì không sửa FE/DTO; không push/merge/deploy, không thay chu kỳ lấy tin hoặc gửi test notification.
+- đóng M07-T06, M07 vẫn chờ Telegram Chat ID ở T04. checkpoint quay về M08-T01: anh đã đồng ý Quick Tunnel/link tạm 0đ, SSH vào VM được, mới được hướng dẫn sudo apt update và chưa trả kết quả. tiếp tục từng bước, không hỏi lại domain cho bản thử.
+
+
+### M07-T06 — rà cuối: cùng ảnh không được ghi đè lời đăng khác
+
+- bổ sung test cùng photo reference nhưng caption khác; siết helper để photo ID không thay thế việc đối chiếu đầy đủ nội dung. sau thay đổi cuối chạy lại 49/49 test liên quan (26 crawler, 23 SyncEngineIT) cùng verify/package trên output cache cô lập: đạt. bộ đầy đủ 200 test thuộc vòng trước, không ghi thành 201 test bản cuối.
+- exact JAR cuối `e03990022153e709fb2e2f13c51f97679c19d9cf5392b78e9a0de715942c2114` qua OSV 90 package/0 finding và Defender exit 0/found no threats; đối chiếu 175 hash nguồn, cập nhật manifest và guard đạt rồi mới thay backend dev. giữ bản artifact đã quét trước trong cache; không nhập lại 4 bài.
+- đọc hash từ container khớp bản cuối; API vẫn đủ 4 PARTIAL/FIRST_SEEN, cursor limit=2 lấy đủ 4 qua 3 trang/0 trùng. evidence cuối tại [M07-T06-validation](evidence/M07-T06-validation.json). đóng T06, quay checkpoint M08-T01 như trước.
+
+## 30/12/2026 — D-34 / M08 VM operations và gom commit M07-T06
+
+- tìm đúng repo `C:/TaiLieuHoc/Project/LatestEventSchool`, SSH alias `server-notice`, VirtualBox + Quick Tunnel. user tin có Docker/crontab, sudo cần mật khẩu. baseline VM đã có stack nhưng feed trống.
+- chạy lại full Java/DB: 49 crawler + 152 backend = 201 test, build SUCCESS; 3 recovery Python test và 14 test ops đạt. commit M07-T06 riêng `29d12f2`.
+- nạp DB từ volume local 148 bài/5 nguồn/4 khoa vào đích rỗng, giữ đủ bốn bài M07 phục hồi. một lỗi stdin đã tự rollback trước khi sửa và retry thành công. backend tiếp tục dùng JAR đã review e039900...; không tự deploy JAR mới build. dispatcher VM tạm dừng, không gửi queue thử cũ.
+- cài cron cá nhân: heartbeat mỗi phút, backup 02:00, restore-check Chủ nhật 03:30. backup atomic/checksum/TOC và restore riêng đạt đủ số lượng; dọn DB thử. chứng minh Redis fail-open API 200/3 bài và alert/recovery cục bộ. public HTTPS smoke 5/5 route đạt.
+- anh xác nhận mở 4G; log thật có chuỗi API 200 trong cửa sổ 12:40. `$uri` bị SPA rewrite, không có marker duy nhất/IP client; lưu giới hạn trong evidence.
+- Windows host trước AC sleep 60 phút, đã đổi 0; hibernate AC vẫn 0, pin/màn hình giữ nguyên. cron ping không chống host power-off.
+- auto-review ban đầu chặn copy dump ngoài VM vì thiếu phê duyệt payload/đích; đã hỏi đúng đường dẫn, anh đồng ý rõ, copy thành công và checksum khớp. dump/secrets không stage. chưa có backup tự động trên phần cứng độc lập.
+- M08-T02 đã có evidence runtime; T01/T03/T04 tiếp tục, không ghi toàn M08 done. còn Named Tunnel/domain, CD/rollback image, alert ngoài máy, uptime dài ngày, ngắt job giữa batch/spool. chi tiết ở [runbook](../ops/prod/README.md) và [M08 evidence](evidence/M08-vm-operations.json).

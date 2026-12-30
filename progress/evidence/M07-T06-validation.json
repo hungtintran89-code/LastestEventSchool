@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "milestone": "M07",
+  "task": "M07-T06",
+  "checkedAt": "2026-12-30T03:55:04.456779+00:00",
+  "status": "done_with_public_source_limits",
+  "rootCauses": [
+    "Timestamp-only plugin deduplication and external ID",
+    "Time proximity and caption-prefix cross-reader matching"
+  ],
+  "links": [
+    {
+      "shareId": "1AY9gfA22i",
+      "postId": "1834662498664073"
+    },
+    {
+      "shareId": "1H2JBe3FXr",
+      "postId": "1835008941962762"
+    },
+    {
+      "shareId": "1FV8a4LDdv",
+      "postId": "1835027508627572"
+    },
+    {
+      "shareId": "1FqSFCrV5x",
+      "postId": "1835041435292846"
+    }
+  ],
+  "before": {
+    "sourcePostCount": 56,
+    "pluginPostCount": 4,
+    "numericReportedIdsFound": 0
+  },
+  "recoveryArchive": "experiments/m07/20261230_missing_link_posts.json",
+  "recoveryCaptionState": "PARTIAL",
+  "recoveryPublishedAt": null,
+  "databaseRecoveryApplied": true,
+  "pythonRecoveryTests": {
+    "passed": 3,
+    "failures": 0
+  },
+  "javaDbSuite": "200 tests passed; initial overall command failed during repackage, isolated package then succeeded",
+  "deployed": false,
+  "java": {
+    "crawler": {
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backend": {
+      "tests": 152,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "totalPassed": 200
+  },
+  "packaging": {
+    "initialCommandExitCode": 1,
+    "initialFailure": "Maven repackage failed at the JAR output used by local bind mount",
+    "isolatedPackageExitCode": 0,
+    "isolatedDirectory": ".cache/m07-identity-build",
+    "jarSha256": "e03990022153e709fb2e2f13c51f97679c19d9cf5392b78e9a0de715942c2114",
+    "firstReviewedJarSha256": "0a76966f2fac46e6bb14ae6807c4d4802ef95863cab32308efaccff4464c210d",
+    "finalFocusedVerifyAndPackageExitCode": 0
+  },
+  "security": {
+    "runtimeAuditPassed": true,
+    "runtimePackageCount": 90,
+    "runtimeFindings": 0,
+    "defenderStatus": "passed",
+    "defenderExitCode": 0,
+    "defenderResult": "found no threats",
+    "defenderVersion": "4.18.26110.10-0",
+    "reviewedSourceFileCount": 175,
+    "collectorGuardPassed": true
+  },
+  "backup": {
+    "path": "ops/backups/before-facebook-recovery-20261230T032323Z.dump",
+    "tocValidated": true,
+    "sha256": "174d9dcbaf59c813f8c0875cf4bd2ab24c63cc1aeba3c65f13fa5c81ef39e920"
+  },
+  "checks": {
+    "ciGuardTestsPassed": 31,
+    "contractFixturesPassed": true,
+    "projectPlanPassed": true,
+    "applicationPolicyPassed": true,
+    "documentationPassed": true
+  },
+  "recoveryDryRun": {
+    "dryRun": true,
+    "sourcesReceived": 1,
+    "sourcesInserted": 0,
+    "sourcesUpdated": 1,
+    "postsReceived": 4,
+    "postsInserted": 4,
+    "postsRevised": 0,
+    "postsUnchanged": 0,
+    "captionsPreserved": 0,
+    "outboxRowsCreated": 0,
+    "executedAt": "2026-12-30T03:35:13.736999039Z"
+  },
+  "recoveryApplied": {
+    "dryRun": false,
+    "sourcesReceived": 1,
+    "sourcesInserted": 0,
+    "sourcesUpdated": 1,
+    "postsReceived": 4,
+    "postsInserted": 4,
+    "postsRevised": 0,
+    "postsUnchanged": 0,
+    "captionsPreserved": 0,
+    "outboxRowsCreated": 0,
+    "executedAt": "2026-12-30T03:36:49.663161269Z"
+  },
+  "publicApi": {
+    "checksPassed": true,
+    "runningJarSha256": "e03990022153e709fb2e2f13c51f97679c19d9cf5392b78e9a0de715942c2114",
+    "recovered": [
+      {
+        "postId": "1834662498664073",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      },
+      {
+        "postId": "1835008941962762",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      },
+      {
+        "postId": "1835027508627572",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      },
+      {
+        "postId": "1835041435292846",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      }
+    ],
+    "cursorPageSize": 2,
+    "cursorPagesChecked": 3,
+    "cursorRecoveredCount": 4,
+    "duplicateItems": 0
+  },
+  "localRuntimeUpdated": true,
+  "recoveredPostSubscriberDeliveries": 0,
+  "recoveredPostChannelOutboxRows": 0,
+  "remainingLimits": [
+    "Anonymous Page Plugin is a limited window, not proof of complete Facebook history coverage",
+    "Recovered public-link previews are PARTIAL; no publication date was exposed, so publishedAt remains null",
+    "Posts without enough stable metadata can have ambiguous identity; prefer keeping ambiguous candidates instead of deleting one",
+    "Frontend/E2E not rerun in this backend-only fix; no DTO changes"
+  ],
+  "finalReview": {
+    "additionalRegression": "Different captions on the same photo do not establish post identity",
+    "focusedSuite": "passed",
+    "restoredPostsUnchanged": true,
+    "java": {
+      "crawler": {
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "testsPassed": 49,
+    "packageExitCode": 0,
+    "jarSha256": "e03990022153e709fb2e2f13c51f97679c19d9cf5392b78e9a0de715942c2114",
+    "defenderStatus": "passed",
+    "runtimeAuditPassed": true,
+    "runtimePackages": 90,
+    "runtimeFindings": 0,
+    "defenderExitCode": 0,
+    "defenderResult": "found no threats",
+    "collectorGuardPassed": true,
+    "runtimeApplied": true,
+    "publicApiPassed": true
+  },
+  "initialPublicApi": {
+    "checksPassed": true,
+    "recovered": [
+      {
+        "postId": "1834662498664073",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      },
+      {
+        "postId": "1835008941962762",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      },
+      {
+        "postId": "1835027508627572",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      },
+      {
+        "postId": "1835041435292846",
+        "state": "PARTIAL",
+        "publishedAt": null,
+        "dateBasis": "FIRST_SEEN"
+      }
+    ],
+    "cursorPageSize": 2,
+    "cursorPagesChecked": 2,
+    "cursorRecoveredCount": 4,
+    "duplicateItems": 0
+  },
+  "manualTestMessagesSent": false,
+  "runningJarSha256": "e03990022153e709fb2e2f13c51f97679c19d9cf5392b78e9a0de715942c2114"
+}

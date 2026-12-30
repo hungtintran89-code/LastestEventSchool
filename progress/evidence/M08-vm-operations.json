@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "milestone": "M08",
+  "checkedAt": "2026-12-30T05:48:08.475907+00:00",
+  "scope": "DB bootstrap, user cron, bounded Redis incident, restore drill, local metrics and VM host idle policy",
+  "vm": {
+    "hostname": "server-notice-event-school",
+    "python": "3.13.5",
+    "reports": {
+      "bootstrap": {
+        "checked_at": "2026-12-30T05:38:50.016590+00:00",
+        "checksum_verified": true,
+        "before": {
+          "announcements": 0,
+          "sources": 0,
+          "faculties": 0,
+          "migrations": 7
+        },
+        "after": {
+          "announcements": 148,
+          "sources": 5,
+          "faculties": 4,
+          "migrations": 7
+        },
+        "pre_import_backup": "sgunotice-20261230T053811Z-69aa6640.dump",
+        "automatic_notification_dispatch": "paused until explicit enablement",
+        "health": "UP"
+      },
+      "backup": {
+        "checked_at": "2026-12-30T05:40:21.508728+00:00",
+        "file": "sgunotice-20261230T054019Z-a921eca9.dump",
+        "bytes": 216283,
+        "sha256": "9d9c58e615edbe1eb28cf4afbdff6dbea144f0dd5b92f9f59097124833acd0c5",
+        "toc_validated": true,
+        "duration_s": 2.332
+      },
+      "restore": {
+        "checked_at": "2026-12-30T05:40:26.063858+00:00",
+        "backup": "sgunotice-20261230T054019Z-a921eca9.dump",
+        "database": "sgu_restore_b2b3aa5a76934ec2",
+        "counts": {
+          "announcements": 148,
+          "sources": 5,
+          "faculties": 4,
+          "migrations": 7
+        },
+        "checks_passed": true,
+        "duration_s": 4.326,
+        "isolated_database_removed": true
+      },
+      "health": {
+        "checked_at": "2026-12-30T05:48:01.527985+00:00",
+        "checks": {
+          "application": true,
+          "gateway_ping": true,
+          "disk": true,
+          "memory": true,
+          "backup_fresh": true,
+          "backup_last_run": true,
+          "restore_last_run": true
+        },
+        "metrics": {
+          "http_duration_seconds": 0.08456,
+          "disk_used_ratio": 0.06232,
+          "memory_used_ratio": 0.26197,
+          "backup_age_seconds": 460.0
+        },
+        "healthy": true,
+        "consecutive_failures": 0,
+        "alert": false
+      },
+      "incident-drill": {
+        "checked_at": "2026-12-30T05:41:26.225006+00:00",
+        "before": {
+          "status": 200,
+          "items": 3,
+          "duration_s": 0.163
+        },
+        "redis_down": {
+          "status": 200,
+          "items": 3,
+          "duration_s": 0.186
+        },
+        "after": {
+          "status": 200,
+          "items": 3,
+          "duration_s": 0.062
+        },
+        "redis_healthy_after": true,
+        "synthetic_probe_alert": {
+          "alert": true,
+          "failures": 3
+        },
+        "probe_recovered": true,
+        "checks_passed": true
+      }
+    },
+    "managed_cron": "# BEGIN latestevent-managed-ops\nSHELL=/bin/sh\nPATH=/usr/local/bin:/usr/bin:/bin\n* * * * * /usr/bin/python3 /opt/latesteventschool/maintenance.py --root /opt/latesteventschool heartbeat >/dev/null 2>&1\n0 2 * * * /usr/bin/python3 /opt/latesteventschool/maintenance.py --root /opt/latesteventschool backup >/dev/null 2>&1\n30 3 * * 0 /usr/bin/python3 /opt/latesteventschool/maintenance.py --root /opt/latesteventschool restore-check >/dev/null 2>&1\n# END latestevent-managed-ops\n",
+    "secret_permissions": {
+      "admin.env": "0o600",
+      "ai.env": "0o600",
+      "local.env": "0o600",
+      "mail.env": "0o600",
+      "telegram.env": "0o600"
+    },
+    "four_g_window_requests": [
+      {
+        "time": "30/Dec/2026:12:40:11 +0700",
+        "method": "GET",
+        "path": "/api/v1/public-config",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:11 +0700",
+        "method": "GET",
+        "path": "/api/v1/subscriptions/config",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:11 +0700",
+        "method": "GET",
+        "path": "/api/v1/faculties",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:12 +0700",
+        "method": "GET",
+        "path": "/api/v1/sources",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:12 +0700",
+        "method": "GET",
+        "path": "/api/v1/announcements",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:16 +0700",
+        "method": "GET",
+        "path": "/api/v1/sources",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:16 +0700",
+        "method": "GET",
+        "path": "/api/v1/announcements",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:17 +0700",
+        "method": "GET",
+        "path": "/api/v1/sources",
+        "status": 200
+      },
+      {
+        "time": "30/Dec/2026:12:40:17 +0700",
+        "method": "GET",
+        "path": "/api/v1/announcements",
+        "status": 200
+      }
+    ]
+  },
+  "fourG": {
+    "userConfirmedMobileData": true,
+    "correlation": "UTC+7 12:40 API sequence after user confirmation",
+    "uniqueSpaMarkerObserved": false,
+    "limitation": "Nginx $uri is rewritten to /index.html by SPA fallback; origin peer is loopback, not client mobile IP"
+  },
+  "bootstrapInitialAttempt": {
+    "status": "rolled_back",
+    "cause": "SQL stdin used a stream without fileno",
+    "fixed": "temporary file descriptor; regression test added",
+    "retry": "passed"
+  },
+  "publicHttpsSmoke": {
+    "checked_at": "2026-12-30T05:42:28.646867+00:00",
+    "checks": [
+      {
+        "path": "/",
+        "expected": 200,
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/api/v1/announcements?limit=3",
+        "expected": 200,
+        "status": 200,
+        "items": 3,
+        "passed": true
+      },
+      {
+        "path": "/actuator/health",
+        "expected": 404,
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/actuator/metrics",
+        "expected": 404,
+        "status": 404,
+        "passed": true
+      },
+      {
+        "path": "/api/admin/sources",
+        "expected": 401,
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "checks_passed": true
+  },
+  "hostPower": {
+    "virtualMachine": "Server-LatestEventSchool",
+    "hypervisor": "VirtualBox",
+    "acSleepSeconds": 0,
+    "previousAcSleepSeconds": 3600,
+    "acHibernateSeconds": 0,
+    "batteryPolicyChanged": false,
+    "displayPolicyChanged": false,
+    "previousSettings": ".cache/m08/{standby,hibernate}-before.txt"
+  },
+  "offVmBackup": {
+    "explicitUserApproval": true,
+    "path": "ops/backups/vm-sgunotice-20261230T054019Z-a921eca9.dump",
+    "sha256": "9d9c58e615edbe1eb28cf4afbdff6dbea144f0dd5b92f9f59097124833acd0c5",
+    "matchesVmBackup": true,
+    "automaticOffVmCopy": false,
+    "samePhysicalHost": true
+  },
+  "validation": {
+    "java": {
+      "crawler": {
+        "tests": 49,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "tests": 152,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "opsUnitTests": 14,
+    "m07RecoveryTests": 3,
+    "frontendE2ERerun": false,
+    "m07FixCommit": "29d12f2",
+    "ciGuardTests": 31,
+    "projectPlanPassed": true,
+    "applicationPolicyPassed": true,
+    "documentationPassed": true,
+    "opsDrillCliDryRunPassed": true
+  },
+  "remaining": [
+    "Named Tunnel/fixed domain not configured",
+    "Automatic release/CD and image rollback not configured",
+    "Alerts are local logs/state, no external notification delivery",
+    "No independent physical/offsite automated backup",
+    "Overnight uptime not measured",
+    "Mid-batch worker interruption/spool recovery not exercised on VM"
+  ]
+}

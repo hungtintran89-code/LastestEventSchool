@@ -146,8 +146,19 @@
       "id": "ops-deployment",
       "introduced_in": "M08",
       "location": "tests/ops",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ops",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
       "mode": "ci"
     },
     {
@@ -179,6 +190,25 @@
         "python",
         "-B",
         "tests/integration/foundation_smoke.py"
+      ],
+      "mode": "ci"
+    },
+    {
+      "id": "facebook-linked-post-recovery",
+      "introduced_in": "M07",
+      "location": "tests/integration",
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/integration",
+        "-p",
+        "test_facebook_link_recovery.py",
+        "-v"
       ],
       "mode": "ci"
     }

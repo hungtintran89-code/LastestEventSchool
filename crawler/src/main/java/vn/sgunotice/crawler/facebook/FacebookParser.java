@@ -326,13 +326,11 @@ public final class FacebookParser {
         JsonNode array = JSON.readTree(slice);
         if (!array.isArray()) continue;
         List<SourcePost> results = new ArrayList<>();
-        Set<Long> seenTimes = new HashSet<>();
+        Set<String> seenIds = new HashSet<>();
         for (JsonNode item : array) {
           if (!item.isObject()) continue;
           SourcePost post = normalizePluginPost(item, pageUrl, observed);
-          if (post != null
-              && post.publishedAt() != null
-              && seenTimes.add(post.publishedAt().getEpochSecond())) {
+          if (post != null && post.publishedAt() != null && seenIds.add(post.externalId())) {
             results.add(post);
           }
         }
@@ -414,8 +412,18 @@ public final class FacebookParser {
     else if (kinds.contains(MediaReference.Kind.IMAGE)) state = ContentState.NO_CAPTION;
     else state = ContentState.UNAVAILABLE;
 
+    SourcePost post =
+        new SourcePost(
+            "plugin-pending", targetUrl, null, content, state, published, observed, refs);
     return new SourcePost(
-        "plugin-" + seconds, targetUrl, null, content, state, published, observed, refs);
+        FacebookPostIdentity.pluginId(pageUrl, post),
+        targetUrl,
+        null,
+        content,
+        state,
+        published,
+        observed,
+        refs);
   }
 
   private static URI resolvePluginPostUrl(JsonNode item, URI pageUrl) {

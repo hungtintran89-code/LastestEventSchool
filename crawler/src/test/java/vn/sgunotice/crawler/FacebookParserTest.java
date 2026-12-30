@@ -185,6 +185,23 @@ class FacebookParserTest {
   }
 
   @Test
+  void pagePluginKeepsDifferentPostsAtTheSameSecondAndStableIdsWhenOrderChanges() {
+    String a = "{\"message\":\"Nội dung bài thứ nhất\",\"createdTime\":1797924619}";
+    String b = "{\"message\":\"Nội dung bài thứ hai\",\"createdTime\":1797924619}";
+    var url = java.net.URI.create("https://www.facebook.com/Fixture.Page");
+    var posts =
+        FacebookParser.parsePagePlugin(
+            "<script>{\"timelinePosts\":[" + a + "," + b + "]}</script>", url, NOW);
+    assertEquals(2, posts.size());
+    assertNotEquals(posts.get(0).externalId(), posts.get(1).externalId());
+    var reversed =
+        FacebookParser.parsePagePlugin(
+            "<script>{\"timelinePosts\":[" + b + "," + a + "]}</script>", url, NOW);
+    assertEquals(posts.get(0).externalId(), reversed.get(1).externalId());
+    assertEquals(posts.get(1).externalId(), reversed.get(0).externalId());
+  }
+
+  @Test
   void parsePagePluginExtractsMissingPostsWithPhotoLinkAndAttachedStoryInertly() {
     String pluginHtml =
         """
@@ -205,7 +222,7 @@ class FacebookParserTest {
     var pageUrl = java.net.URI.create("https://www.facebook.com/Fixture.Page");
     var posts = FacebookParser.parsePagePlugin(pluginHtml, pageUrl, NOW);
     assertEquals(3, posts.size());
-    assertEquals("plugin-1797924619", posts.get(0).externalId());
+    assertTrue(posts.get(0).externalId().matches("plugin-v2-[0-9a-f]{64}"));
     assertEquals(
         "https://www.facebook.com/photo/?fbid=1694878352425710",
         posts.get(0).originalUrl().toString());
