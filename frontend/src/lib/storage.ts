@@ -1,57 +1,67 @@
 import type { FacultyItem } from './api/types';
 
-const STORAGE_KEY = 'sgu_notice_selected_faculties_v1';
+const LEGACY_STORAGE_KEY = 'sgu_notice_selected_faculties_v1';
+const SCOPE_STORAGE_KEY = 'sgu_notice_scope_v2';
+
+export interface ScopeSelection {
+  includeCommon: boolean;
+  facultyIds: string[];
+}
 
 /**
- * null  => user has not saved a preference yet (first visit -> default CNTT + common)
- * []    => user explicitly unchecked all faculties (common-only)
- * [...] => user explicitly selected one or more faculties (common + selected)
+ * null => user has not saved a preference yet (first visit -> default Toàn trường only)
  */
-export function loadStoredFacultyIds(): string[] | null {
+export function loadStoredScope(): ScopeSelection | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === null) return null;
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return null;
-    return parsed.filter((item): item is string => typeof item === 'string');
+    const rawV2 = window.localStorage.getItem(SCOPE_STORAGE_KEY);
+    if (rawV2 !== null) {
+      const parsed: unknown = JSON.parse(rawV2);
+      if (parsed && typeof parsed === 'object') {
+        const obj = parsed as Record<string, unknown>;
+        const includeCommon =
+          typeof obj.includeCommon === 'boolean' ? obj.includeCommon : true;
+        const facultyIds = Array.isArray(obj.facultyIds)
+          ? obj.facultyIds.filter(
+              (item): item is string => typeof item === 'string',
+            )
+          : [];
+        return { includeCommon, facultyIds };
+      }
+    }
+    const rawLegacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (rawLegacy !== null) {
+      const parsed: unknown = JSON.parse(rawLegacy);
+      if (Array.isArray(parsed)) {
+        const facultyIds = parsed.filter(
+          (item): item is string => typeof item === 'string',
+        );
+        return { includeCommon: true, facultyIds };
+      }
+    }
+    return null;
   } catch {
     return null;
   }
 }
 
-export function saveStoredFacultyIds(ids: string[]): void {
+export function saveStoredScope(scope: ScopeSelection): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+    window.localStorage.setItem(SCOPE_STORAGE_KEY, JSON.stringify(scope));
   } catch {
     // Ignore private-mode storage failures gracefully.
   }
 }
 
-export function findDefaultFaculty(
+export function resolveInitialScopeSelection(
   faculties: FacultyItem[],
-  defaultFacultyKey: string,
-): FacultyItem | undefined {
-  const target = defaultFacultyKey.toLowerCase();
-  const exact = faculties.find((f) => f.key.toLowerCase() === target);
-  if (exact) return exact;
-  if (target.includes('cntt')) {
-    return faculties.find((f) => {
-      const k = f.key.toLowerCase();
-      return k === 'cntt' || k.endsWith('-cntt');
-    });
-  }
-  return undefined;
-}
-
-export function resolveInitialFacultySelection(
-  faculties: FacultyItem[],
-  defaultFacultyKey: string,
-  stored: string[] | null,
-): string[] {
+  stored: ScopeSelection | null,
+): ScopeSelection {
   const validIds = new Set(faculties.map((f) => f.id));
   if (stored !== null) {
-    return stored.filter((id) => validIds.has(id));
+    return {
+      includeCommon: stored.includeCommon,
+      facultyIds: stored.facultyIds.filter((id) => validIds.has(id)),
+    };
   }
-  const preferred = findDefaultFaculty(faculties, defaultFacultyKey);
-  return preferred ? [preferred.id] : [];
+  return { includeCommon: true, facultyIds: [] };
 }

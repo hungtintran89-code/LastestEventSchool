@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDownIcon, CloseIcon, FilterIcon } from '../../components/Icons';
 import type { FacultyItem } from '../../lib/api/types';
-import { findDefaultFaculty } from '../../lib/storage';
+import type { ScopeSelection } from '../../lib/storage';
 
 interface FacultyPickerProps {
   faculties: FacultyItem[];
+  includeCommon: boolean;
   selectedIds: string[];
-  defaultFacultyKey: string;
-  onChange: (nextIds: string[]) => void;
+  onChange: (next: ScopeSelection) => void;
 }
 
 export function FacultyPicker({
   faculties,
+  includeCommon,
   selectedIds,
-  defaultFacultyKey,
   onChange,
 }: FacultyPickerProps) {
   const [open, setOpen] = useState(false);
@@ -42,22 +42,39 @@ export function FacultyPicker({
     .filter((f) => selectedSet.has(f.id))
     .map((f) => f.name);
 
-  const buttonSummary =
-    selectedNames.length === 0
-      ? 'Chỉ Toàn trường'
-      : selectedNames.length === 1
-        ? `Toàn trường + ${selectedNames[0]}`
-        : `Toàn trường + ${selectedNames.length} khoa`;
+  let buttonSummary: string;
+  if (!includeCommon && selectedNames.length === 0) {
+    buttonSummary = 'Chưa chọn phạm vi';
+  } else if (includeCommon && selectedNames.length === 0) {
+    buttonSummary = 'Toàn trường';
+  } else if (includeCommon && selectedNames.length === 1) {
+    buttonSummary = `Toàn trường + ${selectedNames[0]}`;
+  } else if (includeCommon) {
+    buttonSummary = `Toàn trường + ${selectedNames.length} kênh`;
+  } else if (selectedNames.length === 1) {
+    buttonSummary = selectedNames[0]!;
+  } else {
+    buttonSummary = `${selectedNames.length} kênh đã chọn`;
+  }
 
-  const toggleFaculty = (id: string) => {
-    if (selectedSet.has(id)) {
-      onChange(selectedIds.filter((item) => item !== id));
-    } else {
-      onChange([...selectedIds, id]);
-    }
+  const activeCount = (includeCommon ? 1 : 0) + selectedNames.length;
+
+  const toggleCommon = () => {
+    onChange({
+      includeCommon: !includeCommon,
+      facultyIds: selectedIds,
+    });
   };
 
-  const defaultFaculty = findDefaultFaculty(faculties, defaultFacultyKey);
+  const toggleFaculty = (id: string) => {
+    const nextIds = selectedSet.has(id)
+      ? selectedIds.filter((item) => item !== id)
+      : [...selectedIds, id];
+    onChange({
+      includeCommon,
+      facultyIds: nextIds,
+    });
+  };
 
   return (
     <div className="faculty-picker-wrap" ref={wrapRef}>
@@ -69,10 +86,10 @@ export function FacultyPicker({
         onClick={() => setOpen((prev) => !prev)}
       >
         <FilterIcon size={16} />
-        <span>Chọn khoa: {buttonSummary}</span>
-        {selectedNames.length > 0 && (
+        <span>Chọn khoa / kênh: {buttonSummary}</span>
+        {activeCount > 0 && (
           <span className="picker-count" aria-hidden="true">
-            {selectedNames.length}
+            {activeCount}
           </span>
         )}
         <ChevronDownIcon size={16} />
@@ -82,7 +99,7 @@ export function FacultyPicker({
         <div
           id="faculty-picker-panel"
           role="region"
-          aria-label="Chọn các khoa muốn theo dõi"
+          aria-label="Chọn phạm vi khoa hoặc kênh muốn theo dõi"
           className="picker-panel"
         >
           <div className="picker-panel-head">
@@ -90,21 +107,27 @@ export function FacultyPicker({
             <button
               type="button"
               className="btn-ghost"
-              aria-label="Đóng bảng chọn khoa"
+              aria-label="Đóng bảng chọn phạm vi"
               onClick={() => setOpen(false)}
             >
               <CloseIcon size={16} />
             </button>
           </div>
 
-          <div className="picker-always">
-            <span>Toàn trường — luôn bật (Page trường, CTSV…)</span>
-          </div>
+          <label
+            className={`picker-option picker-option--common${includeCommon ? ' picker-option--active' : ''}`}
+          >
+            <input
+              type="checkbox"
+              checked={includeCommon}
+              onChange={toggleCommon}
+            />
+            <span>Toàn trường (Page trường, CTSV…)</span>
+          </label>
 
           {faculties.length === 0 ? (
             <p className="picker-empty">
-              Chưa có danh mục khoa nào được cấu hình. Hiện đang hiển thị thông
-              báo toàn trường.
+              Chưa có danh mục khoa hoặc kênh riêng nào được cấu hình.
             </p>
           ) : (
             <ul className="picker-list">
@@ -130,17 +153,19 @@ export function FacultyPicker({
             <button
               type="button"
               className="btn-ghost"
-              onClick={() => onChange([])}
+              onClick={() => onChange({ includeCommon: true, facultyIds: [] })}
             >
-              Chỉ Toàn trường
+              Mặc định (Toàn trường)
             </button>
-            {defaultFaculty && (
+            {activeCount > 0 && (
               <button
                 type="button"
                 className="btn-ghost"
-                onClick={() => onChange([defaultFaculty.id])}
+                onClick={() =>
+                  onChange({ includeCommon: false, facultyIds: [] })
+                }
               >
-                Mặc định ({defaultFaculty.name})
+                Bỏ chọn tất cả
               </button>
             )}
           </div>

@@ -268,6 +268,7 @@ export interface SubscriptionRequestPayload {
   scopeMode: SubscriptionScopeMode;
   facultyIds: string[];
   commonOnly: boolean;
+  includeCommon?: boolean;
   website: string;
 }
 

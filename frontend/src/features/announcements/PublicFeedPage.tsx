@@ -19,9 +19,10 @@ import type {
 } from '../../lib/api/types';
 import { formatHeaderTimestamp } from '../../lib/format';
 import {
-  loadStoredFacultyIds,
-  resolveInitialFacultySelection,
-  saveStoredFacultyIds,
+  loadStoredScope,
+  resolveInitialScopeSelection,
+  saveStoredScope,
+  type ScopeSelection,
 } from '../../lib/storage';
 import { FeedbackWidget } from '../feedback/FeedbackWidget';
 import { NotificationSubscribeCard } from '../telegram/NotificationSubscribeCard';
@@ -34,9 +35,7 @@ const PAGE_SIZE = 20;
 export function PublicFeedPage() {
   const [config, setConfig] = useState<PublicConfig | null>(null);
   const [faculties, setFaculties] = useState<FacultyItem[]>([]);
-  const [selectedFacultyIds, setSelectedFacultyIds] = useState<string[] | null>(
-    null,
-  );
+  const [scope, setScope] = useState<ScopeSelection | null>(null);
   const [bootError, setBootError] = useState<string | null>(null);
   const [bootAttempt, setBootAttempt] = useState(0);
 
@@ -73,12 +72,11 @@ export function PublicFeedPage() {
         if (controller.signal.aborted) return;
         setConfig(cfg);
         setFaculties(facultyList);
-        const initial = resolveInitialFacultySelection(
+        const initial = resolveInitialScopeSelection(
           facultyList,
-          cfg.facultyKey,
-          loadStoredFacultyIds(),
+          loadStoredScope(),
         );
-        setSelectedFacultyIds(initial);
+        setScope(initial);
       })
       .catch(() => {
         if (controller.signal.aborted) return;
@@ -91,18 +89,31 @@ export function PublicFeedPage() {
     return () => controller.abort();
   }, [bootAttempt]);
 
-  // Step 2: Whenever selectedFacultyIds changes, reset cursor and reload feed + sources.
+  // Step 2: Whenever scope changes, reset cursor and reload feed + sources.
   useEffect(() => {
-    if (selectedFacultyIds === null) return;
+    if (scope === null) return;
     loadMoreAbort.current?.abort();
     const controller = new AbortController();
     setLoadingMore(false);
     setItems([]);
     setNextCursor(null);
-    const commonOnly = selectedFacultyIds.length === 0;
+
+    if (!scope.includeCommon && scope.facultyIds.length === 0) {
+      setFeedLoading(false);
+      setFeedError(null);
+      setSources([]);
+      setSourcesLoading(false);
+      setSourcesError(null);
+      return () => controller.abort();
+    }
+
+    const commonOnly = scope.includeCommon && scope.facultyIds.length === 0;
     const filter = commonOnly
       ? { commonOnly: true }
-      : { facultyIds: selectedFacultyIds };
+      : {
+          facultyIds: scope.facultyIds,
+          ...(scope.includeCommon ? {} : { includeCommon: false }),
+        };
 
     setFeedLoading(true);
     setFeedError(null);
@@ -138,21 +149,22 @@ export function PublicFeedPage() {
       });
 
     return () => controller.abort();
-  }, [selectedFacultyIds, reloadTick, drlOnly]);
+  }, [scope, reloadTick, drlOnly]);
 
-  const handleFacultyChange = useCallback((nextIds: string[]) => {
-    saveStoredFacultyIds(nextIds);
-    setSelectedFacultyIds(nextIds);
+  const handleScopeChange = useCallback((nextScope: ScopeSelection) => {
+    saveStoredScope(nextScope);
+    setScope(nextScope);
   }, []);
 
   const handleLoadMore = async () => {
-    if (!nextCursor || loadingMore || selectedFacultyIds === null) return;
+    if (!nextCursor || loadingMore || scope === null) return;
+    if (!scope.includeCommon && scope.facultyIds.length === 0) return;
     loadMoreAbort.current?.abort();
     const controller = new AbortController();
     loadMoreAbort.current = controller;
     setLoadingMore(true);
     setFeedError(null);
-    const commonOnly = selectedFacultyIds.length === 0;
+    const commonOnly = scope.includeCommon && scope.facultyIds.length === 0;
     try {
       const page = await fetchFeed(
         {
@@ -161,7 +173,10 @@ export function PublicFeedPage() {
           drlOnly,
           ...(commonOnly
             ? { commonOnly: true }
-            : { facultyIds: selectedFacultyIds }),
+            : {
+                facultyIds: scope.facultyIds,
+                ...(scope.includeCommon ? {} : { includeCommon: false }),
+              }),
         },
         controller.signal,
       );
@@ -191,16 +206,39 @@ export function PublicFeedPage() {
       .at(-1) ?? snapshotAt;
 
   const selectedNames =
-    selectedFacultyIds === null
+    scope === null
       ? []
       : faculties
-          .filter((f) => selectedFacultyIds.includes(f.id))
+          .filter((f) => scope.facultyIds.includes(f.id))
           .map((f) => f.name);
 
-  const scopeHeading =
-    selectedNames.length === 0
-      ? 'Thông báo toàn trường'
-      : `Toàn trường + ${selectedNames.join(', ')}`;
+  const includeCommon = scope?.includeCommon ?? true;
+  const emptyScopeSelected =
+    scope !== null && !scope.includeCommon && scope.facultyIds.length === 0;
+
+  let scopeHeading: string;
+  if (emptyScopeSelected) {
+    scopeHeading = 'Chưa chọn phạm vi theo dõi';
+  } else if (includeCommon && selectedNames.length === 0) {
+    scopeHeading = 'Thông báo toàn trường';
+  } else if (includeCommon) {
+    scopeHeading = `Toàn trường + ${selectedNames.join(', ')}`;
+  } else {
+    scopeHeading = selectedNames.join(', ');
+  }
+
+  let brandSubtitle: string;
+  if (emptyScopeSelected) {
+    brandSubtitle = 'Chưa chọn kênh theo dõi';
+  } else if (selectedNames.length > 0 && includeCommon) {
+    brandSubtitle = `Toàn trường · ${selectedNames.join(' · ')}`;
+  } else if (selectedNames.length > 0) {
+    brandSubtitle = selectedNames.join(' · ');
+  } else if (scope !== null) {
+    brandSubtitle = 'Thông báo toàn trường';
+  } else {
+    brandSubtitle = config?.facultyName ?? 'Thông báo và sự kiện';
+  }
 
   const hasStaleOrErrorSource = sources.some(
     (s) => s.status === 'ERROR' || s.stale,
@@ -220,13 +258,7 @@ export function PublicFeedPage() {
             </span>
             <span>
               <span className="brand-title">Bảng tin sự kiện</span>
-              <span className="brand-subtitle">
-                {selectedNames.length > 0
-                  ? selectedNames.join(' · ')
-                  : selectedFacultyIds !== null
-                    ? 'Tất cả nguồn theo dõi'
-                    : (config?.facultyName ?? 'Thông báo và sự kiện')}
-              </span>
+              <span className="brand-subtitle">{brandSubtitle}</span>
             </span>
           </a>
 
@@ -262,15 +294,6 @@ export function PublicFeedPage() {
               Thông báo và sự kiện — xem nhanh tại một nơi, luôn dẫn về bài gốc.
             </p>
           </div>
-
-          {selectedFacultyIds !== null && (
-            <FacultyPicker
-              faculties={faculties}
-              selectedIds={selectedFacultyIds}
-              defaultFacultyKey={config?.facultyKey ?? 'sgu-cntt'}
-              onChange={handleFacultyChange}
-            />
-          )}
         </section>
 
         {bootError ? (
@@ -290,25 +313,36 @@ export function PublicFeedPage() {
         ) : (
           <>
             <div className="feed-toolbar">
-              <div
-                className="drl-filter"
-                role="group"
-                aria-label="Lọc điểm rèn luyện"
-              >
-                <button
-                  className="btn btn-secondary btn-sm"
-                  aria-pressed={!drlOnly}
-                  onClick={() => setDrlOnly(false)}
+              <div className="feed-toolbar-row">
+                <div
+                  className="drl-filter"
+                  role="group"
+                  aria-label="Lọc điểm rèn luyện"
                 >
-                  Tất cả bài
-                </button>
-                <button
-                  className="btn btn-secondary btn-sm"
-                  aria-pressed={drlOnly}
-                  onClick={() => setDrlOnly(true)}
-                >
-                  Có thông tin cộng ĐRL
-                </button>
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    aria-pressed={!drlOnly}
+                    onClick={() => setDrlOnly(false)}
+                  >
+                    Tất cả bài
+                  </button>
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    aria-pressed={drlOnly}
+                    onClick={() => setDrlOnly(true)}
+                  >
+                    Có thông tin cộng ĐRL
+                  </button>
+                </div>
+
+                {scope !== null && (
+                  <FacultyPicker
+                    faculties={faculties}
+                    includeCommon={scope.includeCommon}
+                    selectedIds={scope.facultyIds}
+                    onChange={handleScopeChange}
+                  />
+                )}
               </div>
               {drlOnly && (
                 <p className="picker-empty">
@@ -376,16 +410,20 @@ export function PublicFeedPage() {
                 ) : items.length === 0 && !feedError ? (
                   <div className="empty-state">
                     <h2>
-                      {drlOnly && sources.length > 0
-                        ? 'Chưa có bài được xác định có thông tin cộng ĐRL'
-                        : sources.length === 0
-                          ? 'Phạm vi đang chọn chưa có nguồn tin được kết nối'
-                          : 'Chưa có thông báo nào trong phạm vi này'}
+                      {emptyScopeSelected
+                        ? 'Bạn đang tắt toàn bộ phạm vi theo dõi'
+                        : drlOnly && sources.length > 0
+                          ? 'Chưa có bài được xác định có thông tin cộng ĐRL'
+                          : sources.length === 0
+                            ? 'Phạm vi đang chọn chưa có nguồn tin được kết nối'
+                            : 'Chưa có thông báo nào trong phạm vi này'}
                     </h2>
                     <p>
-                      {sources.length === 0
-                        ? 'Bạn có thể đổi lựa chọn khoa hoặc gửi góp ý đề xuất thêm nguồn tin ở cột bên cạnh.'
-                        : 'Thông báo mới sẽ xuất hiện ngay sau khi hệ thống đồng bộ từ nguồn chính thức.'}
+                      {emptyScopeSelected
+                        ? 'Hãy bật lại Toàn trường hoặc chọn ít nhất 1 khoa/kênh ở bộ lọc phía trên để xem thông báo.'
+                        : sources.length === 0
+                          ? 'Bạn có thể đổi lựa chọn khoa/kênh hoặc gửi góp ý đề xuất thêm nguồn tin ở cột bên cạnh.'
+                          : 'Thông báo mới sẽ xuất hiện ngay sau khi hệ thống đồng bộ từ nguồn chính thức.'}
                     </p>
                   </div>
                 ) : (
@@ -431,7 +469,8 @@ export function PublicFeedPage() {
                 />
                 <NotificationSubscribeCard
                   faculties={faculties}
-                  selectedFacultyIds={selectedFacultyIds ?? []}
+                  includeCommon={includeCommon}
+                  selectedFacultyIds={scope?.facultyIds ?? []}
                 />
                 <FeedbackWidget />
               </aside>

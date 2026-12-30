@@ -691,6 +691,67 @@ class SubscriptionNotificationIT {
     assertThat(alreadyGone.statusCode()).isEqualTo(404);
   }
 
+  @Test
+  void subscriberWithIncludeCommonFalseReceivesOnlySelectedExternalChannelPosts() throws Exception {
+    UUID extChannelId = UUID.randomUUID();
+    jdbc.update(
+        "INSERT INTO faculties (id, faculty_key, name) VALUES (?, 'ext-it', 'Hỏi Dân IT')",
+        extChannelId);
+    UUID commonSource = insertValidatedSource("src-school-wide", true, null);
+    UUID extSource = insertValidatedSource("src-ext-only", false, extChannelId);
+
+    SubscriptionReceiptView extReq =
+        subService.requestSubscription(
+            new SubscriptionRequestInput(
+                "EMAIL", "ext.only@sgu.example", "ALL", List.of(extChannelId), false, false, ""),
+            "10.0.5.1");
+    String verifyToken = extractQueryToken(SMTP_SENT_DECODED.getLast(), "verifySub");
+    subService.verify(new SubscriptionVerifyInput(null, null, verifyToken));
+    SMTP_SENT_DECODED.clear();
+
+    Instant after = Instant.now().plusSeconds(30);
+    UUID schoolPost = UUID.randomUUID();
+    UUID extPost = UUID.randomUUID();
+    jdbc.update(
+        """
+        INSERT INTO announcements (
+          id, source_id, external_id, title, content_text, content_state,
+          canonical_url, published_at, first_seen_at, last_seen_at, content_hash, publication_precision
+        ) VALUES (?, ?, 'ext-school-1', 'Tin toàn trường', 'Nội dung trường', 'PRESENT',
+          'https://www.facebook.com/src-school-wide/posts/1', ?, ?, ?, ?, 'SECOND')
+        """,
+        schoolPost,
+        commonSource,
+        Timestamp.from(after),
+        Timestamp.from(after),
+        Timestamp.from(after),
+        "b".repeat(64));
+    jdbc.update(
+        """
+        INSERT INTO announcements (
+          id, source_id, external_id, title, content_text, content_state,
+          canonical_url, published_at, first_seen_at, last_seen_at, content_hash, publication_precision
+        ) VALUES (?, ?, 'ext-channel-1', 'Tin kênh ngoài trường', 'Nội dung Hỏi Dân IT', 'PRESENT',
+          'https://www.facebook.com/src-ext-only/posts/2', ?, ?, ?, ?, 'SECOND')
+        """,
+        extPost,
+        extSource,
+        Timestamp.from(after),
+        Timestamp.from(after),
+        Timestamp.from(after),
+        "c".repeat(64));
+
+    assertThat(subRepo.enqueueForNewPost(jdbc, schoolPost, after, Instant.now())).isZero();
+    assertThat(subRepo.enqueueForNewPost(jdbc, extPost, after, Instant.now())).isEqualTo(1);
+
+    TelegramDispatchReport rep = subService.dispatchBatch();
+    assertThat(rep.sent()).isEqualTo(1);
+    assertThat(SMTP_SENT_DECODED).hasSize(1);
+    assertThat(SMTP_SENT_DECODED.getFirst())
+        .contains("Tin kênh ngoài trường")
+        .doesNotContain("Tin toàn trường");
+  }
+
   private UUID insertValidatedSource(String key, boolean universityWide, UUID facultyId) {
     UUID id = UUID.randomUUID();
     jdbc.update(

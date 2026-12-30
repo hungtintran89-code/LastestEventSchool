@@ -56,6 +56,12 @@ public class SourceStatusService {
 
   @Transactional(readOnly = true)
   public List<SourceView> listSources(List<UUID> facultyIds, boolean commonOnly) {
+    return listSources(facultyIds, commonOnly, true);
+  }
+
+  @Transactional(readOnly = true)
+  public List<SourceView> listSources(
+      List<UUID> facultyIds, boolean commonOnly, boolean includeCommon) {
     List<UUID> normalized =
         facultyIds == null
             ? List.of()
@@ -65,7 +71,10 @@ public class SourceStatusService {
     if (commonOnly) {
       sources = sourceRepository.findCommonOnly();
     } else if (!normalized.isEmpty()) {
-      sources = sourceRepository.findForFaculties(normalized);
+      sources =
+          includeCommon
+              ? sourceRepository.findForFaculties(normalized)
+              : sourceRepository.findForFacultiesOnly(normalized);
     } else {
       sources = sourceRepository.findAllByOrderByNameAscIdAsc();
     }

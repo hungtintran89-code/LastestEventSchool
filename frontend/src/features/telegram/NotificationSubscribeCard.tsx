@@ -19,6 +19,7 @@ import type {
 
 interface NotificationSubscribeCardProps {
   faculties: FacultyItem[];
+  includeCommon?: boolean;
   selectedFacultyIds: string[];
 }
 
@@ -100,6 +101,7 @@ function friendlySubError(err: unknown, action?: PendingAction): string {
 
 export function NotificationSubscribeCard({
   faculties,
+  includeCommon = true,
   selectedFacultyIds,
 }: NotificationSubscribeCardProps) {
   const [subConfig, setSubConfig] =
@@ -132,10 +134,17 @@ export function NotificationSubscribeCard({
   const selectedFacultyNames = faculties
     .filter((f) => selectedFacultyIds.includes(f.id))
     .map((f) => f.name);
-  const scopeSummary =
-    selectedFacultyNames.length === 0
-      ? 'Chỉ Toàn trường'
-      : `Toàn trường + ${selectedFacultyNames.join(', ')}`;
+  const hasEmptyScope = !includeCommon && selectedFacultyIds.length === 0;
+  let scopeSummary: string;
+  if (hasEmptyScope) {
+    scopeSummary = 'Chưa chọn phạm vi nào';
+  } else if (includeCommon && selectedFacultyNames.length === 0) {
+    scopeSummary = 'Toàn trường';
+  } else if (includeCommon) {
+    scopeSummary = `Toàn trường + ${selectedFacultyNames.join(', ')}`;
+  } else {
+    scopeSummary = selectedFacultyNames.join(', ');
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -220,6 +229,13 @@ export function NotificationSubscribeCard({
   const handleRequestSubscribe = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!channelReady || busy) return;
+    if (hasEmptyScope) {
+      setFeedback({
+        kind: 'error',
+        text: 'Hãy bật Toàn trường hoặc chọn ít nhất 1 khoa/kênh ở bộ lọc phía trên trước khi đăng ký.',
+      });
+      return;
+    }
     const trimmed = destination.trim();
     if (!trimmed) {
       setFeedback({
@@ -236,7 +252,8 @@ export function NotificationSubscribeCard({
         destination: trimmed,
         scopeMode,
         facultyIds: selectedFacultyIds,
-        commonOnly: selectedFacultyIds.length === 0,
+        commonOnly: includeCommon && selectedFacultyIds.length === 0,
+        includeCommon,
         website,
       });
       setPendingReceipt(receipt);
@@ -465,7 +482,7 @@ export function NotificationSubscribeCard({
             </div>
 
             <p className="sub-scope-note">
-              Phạm vi khoa đang chọn: <strong>{scopeSummary}</strong>
+              Phạm vi đang chọn: <strong>{scopeSummary}</strong>
             </p>
 
             {!channelReady && (
@@ -512,7 +529,7 @@ export function NotificationSubscribeCard({
                   <button
                     type="submit"
                     className="btn btn-primary"
-                    disabled={!channelReady || busy}
+                    disabled={!channelReady || busy || hasEmptyScope}
                   >
                     {!channelReady
                       ? 'Gửi mã nhận (Chưa kích hoạt)'

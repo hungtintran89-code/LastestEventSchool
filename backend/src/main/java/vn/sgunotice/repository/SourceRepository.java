@@ -34,4 +34,14 @@ public interface SourceRepository extends JpaRepository<SourceEntity, UUID> {
           """,
       nativeQuery = true)
   List<SourceEntity> findForFaculties(@Param("facultyIds") Collection<UUID> facultyIds);
+
+  @Query(
+      value =
+          """
+          SELECT s.* FROM sources s WHERE EXISTS
+            (SELECT 1 FROM source_faculties sf WHERE sf.source_id=s.id AND sf.faculty_id IN (:facultyIds))
+          ORDER BY s.name ASC,s.id ASC
+          """,
+      nativeQuery = true)
+  List<SourceEntity> findForFacultiesOnly(@Param("facultyIds") Collection<UUID> facultyIds);
 }

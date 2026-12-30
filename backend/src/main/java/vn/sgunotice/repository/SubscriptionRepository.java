@@ -27,6 +27,7 @@ public class SubscriptionRepository {
       String destinationHash,
       String scopeMode,
       boolean commonOnly,
+      boolean includeCommon,
       String status,
       String verifyCodeHash,
       String verifyTokenHash,
@@ -85,6 +86,7 @@ public class SubscriptionRepository {
       String destinationHash,
       String scopeMode,
       boolean commonOnly,
+      boolean includeCommon,
       List<UUID> facultyIds,
       String verifyCodeHash,
       String verifyTokenHash,
@@ -97,14 +99,15 @@ public class SubscriptionRepository {
         jdbc.queryForObject(
             """
             INSERT INTO notification_subscriptions (
-              id, channel, destination, destination_hash, scope_mode, common_only, status,
+              id, channel, destination, destination_hash, scope_mode, common_only, include_common, status,
               verify_code_hash, verify_token_hash, verify_expires_at, verify_attempts,
               unsubscribe_token, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, 'PENDING_VERIFY', ?, ?, ?, 0, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING_VERIFY', ?, ?, ?, 0, ?, ?, ?)
             ON CONFLICT (channel, destination_hash) DO UPDATE
               SET destination = excluded.destination,
                   scope_mode = excluded.scope_mode,
                   common_only = excluded.common_only,
+                  include_common = excluded.include_common,
                   status = 'PENDING_VERIFY',
                   verify_code_hash = excluded.verify_code_hash,
                   verify_token_hash = excluded.verify_token_hash,
@@ -120,6 +123,7 @@ public class SubscriptionRepository {
             destinationHash,
             scopeMode,
             commonOnly,
+            includeCommon,
             verifyCodeHash,
             verifyTokenHash,
             Timestamp.from(verifyExpiresAt),
@@ -333,7 +337,7 @@ public class SubscriptionRepository {
             OR (a.published_at IS NULL AND a.first_seen_at >= sub.activated_at)
           )
           AND (
-            s.university_wide = true
+            (sub.include_common = true AND s.university_wide = true)
             OR (
               sub.common_only = false
               AND EXISTS (
@@ -390,7 +394,7 @@ public class SubscriptionRepository {
           AND a.drl_status = 'CLASSIFIED'
           AND a.drl_input_hash = a.content_hash
           AND (
-            s.university_wide = true
+            (sub.include_common = true AND s.university_wide = true)
             OR (
               sub.common_only = false
               AND EXISTS (
@@ -710,6 +714,7 @@ public class SubscriptionRepository {
         rs.getString("destination_hash"),
         rs.getString("scope_mode"),
         rs.getBoolean("common_only"),
+        rs.getBoolean("include_common"),
         rs.getString("status"),
         rs.getString("verify_code_hash"),
         rs.getString("verify_token_hash"),

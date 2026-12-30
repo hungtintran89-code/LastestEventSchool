@@ -294,4 +294,84 @@ describe('NotificationSubscribeCard (Locked Telegram + Email Subscribe/Unsubscri
     ).toBeInTheDocument();
     expect(window.location.search).toBe('');
   });
+
+  it('sends includeCommon=false when Toàn trường is disabled and blocks subscribe on empty scope', async () => {
+    let capturedRequest: Record<string, unknown> | null = null;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((input: string | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url === '/api/v1/subscriptions/config') {
+          return Promise.resolve(
+            jsonResponse({
+              telegramEnabled: false,
+              telegramBotUsername: null,
+              emailEnabled: true,
+            }),
+          );
+        }
+        if (url === '/api/v1/subscriptions/request') {
+          capturedRequest = JSON.parse(String(init?.body ?? '{}')) as Record<
+            string,
+            unknown
+          >;
+          return Promise.resolve(
+            jsonResponse(
+              {
+                subscriptionId: '99999999-9999-4999-8999-999999999997',
+                channel: 'EMAIL',
+                maskedDestination: 'ex***@gmail.com',
+                scopeMode: 'ALL',
+                commonOnly: false,
+                status: 'PENDING_VERIFY',
+                expiresAt: '2026-12-30T16:30:00Z',
+              },
+              202,
+            ),
+          );
+        }
+        return Promise.resolve(jsonResponse({}, 404));
+      }),
+    );
+
+    const { rerender } = render(
+      <NotificationSubscribeCard
+        faculties={FACULTIES}
+        includeCommon={false}
+        selectedFacultyIds={[]}
+      />,
+    );
+
+    expect(
+      await screen.findByRole('button', { name: 'Gửi mã hủy' }),
+    ).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Gửi mã nhận' })).toBeDisabled();
+
+    rerender(
+      <NotificationSubscribeCard
+        faculties={FACULTIES}
+        includeCommon={false}
+        selectedFacultyIds={[CNTT_ID]}
+      />,
+    );
+
+    expect(screen.getByText('Khoa Công nghệ Thông tin')).toBeInTheDocument();
+    expect(screen.queryByText(/Toàn trường \+/)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Địa chỉ Email/i), {
+      target: { value: 'ext.user@gmail.com' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Gửi mã nhận' }));
+
+    expect(
+      await screen.findByLabelText(/Nhập mã xác nhận 6 số/i),
+    ).toBeInTheDocument();
+    expect(capturedRequest).toMatchObject({
+      channel: 'EMAIL',
+      destination: 'ext.user@gmail.com',
+      facultyIds: [CNTT_ID],
+      commonOnly: false,
+      includeCommon: false,
+    });
+  });
 });

@@ -74,6 +74,28 @@ final class QueryParameters {
         "Parameter '" + name + "' must be 'true' or 'false'.");
   }
 
+  static boolean optionalBooleanDefaultTrue(String raw, String name, String code) {
+    if (raw == null) return true;
+    if ("true".equals(raw)) return true;
+    if ("false".equals(raw)) return false;
+    throw new InvalidRequestException(
+        code,
+        INVALID_REQUEST_TYPE,
+        "Invalid " + name,
+        "Parameter '" + name + "' must be 'true' or 'false'.");
+  }
+
+  static void validateIncludeCommon(
+      boolean includeCommon, boolean commonOnly, List<UUID> facultyIds) {
+    if (!includeCommon && (commonOnly || facultyIds.isEmpty())) {
+      throw new InvalidRequestException(
+          "CONFLICTING_FACULTY_FILTER",
+          INVALID_REQUEST_TYPE,
+          "Conflicting faculty filter",
+          "Setting 'includeCommon=false' requires at least one facultyId/facultyIds and cannot be combined with 'commonOnly=true'.");
+    }
+  }
+
   static List<UUID> resolveFacultySelection(
       String rawFacultyId, String rawFacultyIds, boolean commonOnly) {
     if (rawFacultyId != null && rawFacultyIds != null) {

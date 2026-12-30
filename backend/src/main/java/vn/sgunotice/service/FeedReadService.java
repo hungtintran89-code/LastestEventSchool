@@ -85,6 +85,19 @@ public class FeedReadService {
       boolean commonOnly,
       boolean drlOnly,
       String rawCursor) {
+    return listAnnouncements(
+        requestedLimit, sourceId, facultyIds, commonOnly, true, drlOnly, rawCursor);
+  }
+
+  @Transactional(readOnly = true)
+  public FeedPage listAnnouncements(
+      Integer requestedLimit,
+      UUID sourceId,
+      List<UUID> facultyIds,
+      boolean commonOnly,
+      boolean includeCommon,
+      boolean drlOnly,
+      String rawCursor) {
     int limit = requestedLimit == null ? DEFAULT_LIMIT : requestedLimit;
     if (limit < MIN_LIMIT || limit > MAX_LIMIT) {
       throw new InvalidRequestException(
@@ -105,12 +118,20 @@ public class FeedReadService {
           "Conflicting faculty filter",
           "Do not combine commonOnly with facultyIds.");
     }
+    if (!includeCommon && (commonOnly || normalizedFaculties.isEmpty())) {
+      throw new InvalidRequestException(
+          "CONFLICTING_FACULTY_FILTER",
+          INVALID_REQUEST_TYPE,
+          "Conflicting faculty filter",
+          "includeCommon=false requires at least one facultyId/facultyIds without commonOnly.");
+    }
 
     faculties.requireAllExist(normalizedFaculties);
     CursorCodec.FeedCursor cursor =
         rawCursor == null
             ? null
-            : cursorCodec.decode(rawCursor, sourceId, normalizedFaculties, commonOnly, drlOnly);
+            : cursorCodec.decode(
+                rawCursor, sourceId, normalizedFaculties, commonOnly, drlOnly, includeCommon);
     Instant snapshotAt =
         cursor != null ? cursor.snapshotAt() : clock.instant().truncatedTo(ChronoUnit.MICROS);
 
@@ -121,13 +142,21 @@ public class FeedReadService {
                 sourceId,
                 snapshotAt,
                 commonOnly,
+                includeCommon,
                 !normalizedFaculties.isEmpty(),
                 normalizedFaculties.isEmpty() ? List.of(new UUID(0, 0)) : normalizedFaculties,
                 cursor != null,
                 cursor == null ? snapshotAt : cursor.displayTime(),
                 cursor == null ? new UUID(0, 0) : cursor.id(),
                 fetchSize)
-            : queryRows(sourceId, normalizedFaculties, commonOnly, snapshotAt, cursor, fetchSize);
+            : queryRows(
+                sourceId,
+                normalizedFaculties,
+                commonOnly,
+                includeCommon,
+                snapshotAt,
+                cursor,
+                fetchSize);
 
     boolean hasMore = fetched.size() > limit;
     List<AnnouncementEntity> pageRows = hasMore ? fetched.subList(0, limit) : fetched;
@@ -154,7 +183,8 @@ public class FeedReadService {
                   sourceId,
                   normalizedFaculties,
                   commonOnly,
-                  drlOnly));
+                  drlOnly,
+                  includeCommon));
     }
 
     return new FeedPage(items, nextCursor, snapshotAt);
@@ -164,6 +194,7 @@ public class FeedReadService {
       UUID sourceId,
       List<UUID> facultyIds,
       boolean commonOnly,
+      boolean includeCommon,
       Instant snapshotAt,
       CursorCodec.FeedCursor cursor,
       int fetchSize) {
@@ -174,6 +205,13 @@ public class FeedReadService {
               sourceId, snapshotAt, cursor.displayTime(), cursor.id(), fetchSize);
     }
     if (!facultyIds.isEmpty()) {
+      if (!includeCommon) {
+        return cursor == null
+            ? announcementRepository.findFirstVisiblePageByFacultiesOnly(
+                facultyIds, sourceId, snapshotAt, fetchSize)
+            : announcementRepository.findNextVisiblePageByFacultiesOnly(
+                facultyIds, sourceId, snapshotAt, cursor.displayTime(), cursor.id(), fetchSize);
+      }
       return cursor == null
           ? announcementRepository.findFirstVisiblePageByFaculties(
               facultyIds, sourceId, snapshotAt, fetchSize)

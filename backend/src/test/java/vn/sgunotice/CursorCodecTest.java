@@ -22,6 +22,24 @@ class CursorCodecTest {
     assertThat(codec.decode(codec.encode(scoped), null, faculty)).isEqualTo(scoped);
     var legacy = new CursorCodec.FeedCursor(Instant.now(), Instant.EPOCH, UUID.randomUUID(), null);
     assertThat(codec.decode(codec.encode(legacy), null, null)).isEqualTo(legacy);
+
+    var excludeCommon =
+        new CursorCodec.FeedCursor(
+            Instant.now(),
+            Instant.EPOCH,
+            UUID.randomUUID(),
+            null,
+            List.of(faculty),
+            false,
+            false,
+            false);
+    String token = codec.encode(excludeCommon);
+    assertThat(codec.decode(token, null, List.of(faculty), false, false, false))
+        .isEqualTo(excludeCommon);
+    assertThatThrownBy(() -> codec.decode(token, null, List.of(faculty), false, false, true))
+        .isInstanceOf(InvalidRequestException.class)
+        .extracting("code")
+        .isEqualTo("INVALID_CURSOR");
   }
 
   private static CursorCodec codec(String secret) {

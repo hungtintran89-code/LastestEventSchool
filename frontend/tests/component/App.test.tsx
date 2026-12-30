@@ -134,7 +134,7 @@ afterEach(() => {
 });
 
 describe('Public Student Feed (/)', () => {
-  it('loads default CNTT + university-wide feed, formats edge cases, shows disabled Telegram, and exposes zero admin hints', async () => {
+  it('loads default Toàn trường feed, formats edge cases, shows disabled Telegram, and exposes zero admin hints', async () => {
     const requestedUrls: string[] = [];
     vi.stubGlobal(
       'fetch',
@@ -161,9 +161,12 @@ describe('Public Student Feed (/)', () => {
       await screen.findByText('Thông báo lịch đăng ký học phần HK2'),
     ).toBeInTheDocument();
 
-    // Default first-visit request uses CNTT faculty ID
+    // Default first-visit request uses Toàn trường only (commonOnly=true)
     expect(
-      requestedUrls.some((u) => u.includes(`facultyIds=${FACULTIES[0]!.id}`)),
+      requestedUrls.some(
+        (u) =>
+          u.includes('/api/v1/announcements') && u.includes('commonOnly=true'),
+      ),
     ).toBe(true);
 
     // Content & precision edge cases
@@ -207,7 +210,7 @@ describe('Public Student Feed (/)', () => {
     ).toBeInTheDocument();
   });
 
-  it('supports multi-faculty selection and unchecking all (commonOnly=true) persisted in localStorage', async () => {
+  it('supports toggling Toàn trường off to follow only selected channels persisted in localStorage', async () => {
     const requestedUrls: string[] = [];
     vi.stubGlobal(
       'fetch',
@@ -229,8 +232,11 @@ describe('Public Student Feed (/)', () => {
     render(<App />);
     await screen.findByText('Thông báo nghỉ lễ 30/4 và 1/5');
 
-    // Open faculty picker and add Khoa Toán - Ứng dụng alongside CNTT
-    fireEvent.click(screen.getByRole('button', { name: /Chọn khoa:/i }));
+    // Open picker and add both CNTT and Khoa Toán alongside Toàn trường
+    fireEvent.click(
+      screen.getByRole('button', { name: /Chọn khoa \/ kênh:/i }),
+    );
+    fireEvent.click(screen.getByLabelText('Khoa Công nghệ Thông tin'));
     fireEvent.click(screen.getByLabelText('Khoa Toán - Ứng dụng'));
 
     await waitFor(() => {
@@ -239,13 +245,34 @@ describe('Public Student Feed (/)', () => {
           (u) =>
             u.includes('/api/v1/announcements') &&
             u.includes(FACULTIES[0]!.id) &&
-            u.includes(FACULTIES[1]!.id),
+            u.includes(FACULTIES[1]!.id) &&
+            !u.includes('includeCommon=false'),
         ),
       ).toBe(true);
     });
 
-    // Switch to University-wide only (uncheck all)
-    fireEvent.click(screen.getByRole('button', { name: 'Chỉ Toàn trường' }));
+    // Turn off Toàn trường -> follows ONLY selected faculties/channels (includeCommon=false)
+    fireEvent.click(screen.getByLabelText(/Toàn trường \(Page trường, CTSV/i));
+    await waitFor(() => {
+      expect(
+        requestedUrls.some(
+          (u) =>
+            u.includes('/api/v1/announcements') &&
+            u.includes('includeCommon=false'),
+        ),
+      ).toBe(true);
+    });
+    expect(window.localStorage.getItem('sgu_notice_scope_v2')).toBe(
+      JSON.stringify({
+        includeCommon: false,
+        facultyIds: [FACULTIES[0]!.id, FACULTIES[1]!.id],
+      }),
+    );
+
+    // Reset back to default (Toàn trường)
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Mặc định (Toàn trường)' }),
+    );
     await waitFor(() => {
       expect(
         requestedUrls.some(
@@ -255,9 +282,9 @@ describe('Public Student Feed (/)', () => {
         ),
       ).toBe(true);
     });
-    expect(
-      window.localStorage.getItem('sgu_notice_selected_faculties_v1'),
-    ).toBe('[]');
+    expect(window.localStorage.getItem('sgu_notice_scope_v2')).toBe(
+      JSON.stringify({ includeCommon: true, facultyIds: [] }),
+    );
   });
 
   it('submits user feedback and surfaces 429 rate-limit message clearly', async () => {

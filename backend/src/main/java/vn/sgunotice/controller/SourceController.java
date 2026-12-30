@@ -25,11 +25,16 @@ public class SourceController {
   public List<SourceView> listSources(
       @RequestParam(name = "facultyId", required = false) String rawFacultyId,
       @RequestParam(name = "facultyIds", required = false) String rawFacultyIds,
-      @RequestParam(name = "commonOnly", required = false) String rawCommonOnly) {
+      @RequestParam(name = "commonOnly", required = false) String rawCommonOnly,
+      @RequestParam(name = "includeCommon", required = false) String rawIncludeCommon) {
     boolean commonOnly =
         QueryParameters.optionalBoolean(rawCommonOnly, "commonOnly", "INVALID_COMMON_ONLY");
+    boolean includeCommon =
+        QueryParameters.optionalBooleanDefaultTrue(
+            rawIncludeCommon, "includeCommon", "INVALID_INCLUDE_COMMON");
     List<UUID> facultyIds =
         QueryParameters.resolveFacultySelection(rawFacultyId, rawFacultyIds, commonOnly);
-    return sourceStatusService.sources(facultyIds, commonOnly);
+    QueryParameters.validateIncludeCommon(includeCommon, commonOnly, facultyIds);
+    return sourceStatusService.sources(facultyIds, commonOnly, includeCommon);
   }
 }
