@@ -1,0 +1,8 @@
+# User crontab (five schedule fields, no username column).
+# Prefer: python3 /opt/latesteventschool/maintenance.py install-cron
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+
+* * * * * /usr/bin/python3 /opt/latesteventschool/maintenance.py heartbeat >/dev/null 2>&1
+0 2 * * * /usr/bin/python3 /opt/latesteventschool/maintenance.py backup >/dev/null 2>&1
+30 3 * * 0 /usr/bin/python3 /opt/latesteventschool/maintenance.py restore-check >/dev/null 2>&1

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:55:04.456779+00:00",
+  "updated_at": "2026-12-30T05:49:27.800294+00:00",
   "active_milestone": "M08",
-  "next_task": "M08-T01",
+  "next_task": "M08-T04",
   "milestones": [
     {
       "id": "M00",
@@ -552,31 +552,44 @@
         {
           "id": "M08-T01",
           "title": "chốt máy bật liên tục/domain/đường CD/backup ngoài máy",
-          "status": "blocked",
+          "status": "in_progress",
           "evidence": [
             "progress/tasks/M08-T01.md",
             "progress/M08_INPUTS.md",
-            "progress/evidence/M08-review.json"
-          ],
-          "reason": "Anh đã chọn Quick Tunnel/link tạm miễn phí và SSH vào VM được; tiếp tục từng bước, hiện chờ kết quả sudo apt update trước khi cài cloudflared. Uptime, hostname production, CD và backup ngoài máy chưa nghiệm thu."
+            "progress/evidence/M08-review.json",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         },
         {
           "id": "M08-T02",
           "title": "viết Compose/images/Nginx/secrets và profile quan sát theo tài nguyên",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M08-T02.md",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         },
         {
           "id": "M08-T03",
           "title": "nối release/CD, health/smoke/rollback và cảnh báo",
-          "status": "planned",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": [
+            "progress/tasks/M08-T03.md",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         },
         {
           "id": "M08-T04",
           "title": "diễn tập backup/restore, Redis mất, restart job và kiểm tra bề mặt public",
-          "status": "planned",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": [
+            "progress/tasks/M08-T04.md",
+            "progress/evidence/M08-vm-operations.json",
+            "ops/prod/README.md"
+          ]
         }
       ]
     },
@@ -624,7 +637,7 @@
       "affects": [
         "M08"
       ],
-      "detail": "Đã chốt server-notice + Quick Tunnel miễn phí để thử + giữ DB + admin internet + CD tự động. Anh tự chạy sudo, đã SSH vào VM; chờ kết quả sudo apt update rồi mới hướng dẫn cloudflared từng bước. Chưa có hostname ổn định/uptime/backup ngoài máy/CD thật được nghiệm thu."
+      "detail": "server-notice đã chạy stack/Quick Tunnel và nạp 148 bài; cron backup/heartbeat/restore thử, Redis fail-open, local alert/recovery và HTTPS surface đã kiểm chứng. Host AC sleep đã tắt; có một bản dump ngoài VM trên host được anh duyệt. Còn hostname cố định, uptime dài ngày, CD/rollback image, cảnh báo ngoài máy và backup tự động trên thiết bị độc lập; không còn chờ sudo apt update như checkpoint cũ."
     },
     {
       "id": "B-02",

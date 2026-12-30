@@ -29,6 +29,7 @@ jobs:
           python3 -B tests/ci/check_project.py
           python3 -B tests/ci/check_application.py
           python3 -B -m unittest discover -s tests/integration -p 'test_facebook_link_recovery.py' -v
+          python3 -B -m unittest discover -s tests/ops -p 'test_*.py' -v
           python3 -B research/documentation/validate_docs.py
 
   frontend:

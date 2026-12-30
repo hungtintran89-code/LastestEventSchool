@@ -67,3 +67,9 @@ không dán secret. chuyển DB có cấu hình tích hợp mã hóa cần lưu 
 ### lịch sử phiên trước
 
 hệ thống báo hết credit khi duyệt lệnh `pg_restore --list` để kiểm tra backup; lệnh đó không được thực thi. tín hiệu này không kết luận lệnh nguy hiểm. đã thu kết quả scan đang chạy trước đó: exact artifact M06 staging qua Defender, nhưng workspace hiện đã có phần M07 tiến triển thêm; **không thay JAR hiện tại bằng artifact M06 cũ**. không đổi state M07, không triển khai M08 hoặc gửi thông báo thật. chờ đầu vào và khả năng thực thi được khôi phục.
+
+## checkpoint hiện hành — 30/12/2026, sau vận hành VM
+
+Docker/Nginx/Quick Tunnel đã chạy trên `server-notice`; đã nạp 148 bài, 5 nguồn, 4 khoa. anh cung cấp URL Quick Tunnel hiện tại và xác nhận mở bằng 4G; log API 200 khớp cửa sổ 12:40. sudo không tương tác vẫn chưa có, nhưng user tin dùng Docker và crontab cá nhân được. không còn chờ cài Docker hoặc apt update như phần checkpoint lịch sử.
+
+đã có cron backup/restore/heartbeat, restore và Redis incident đạt; chọn metrics nhẹ, chưa chuyển Named Tunnel/domain hoặc CD. Windows host AC sleep đã tắt; không có cam kết chống tắt máy/reboot/mất điện. backup được anh duyệt copy một lần ra host, vẫn chung phần cứng. task tiếp tục M08-T04 (ngắt job giữa batch/spool); M08-T03 còn CD/rollback và cảnh báo ngoài máy. [bằng chứng](evidence/M08-vm-operations.json), [runbook](../ops/prod/README.md).

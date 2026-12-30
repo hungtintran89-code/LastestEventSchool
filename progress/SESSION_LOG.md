@@ -236,3 +236,14 @@
 - bổ sung test cùng photo reference nhưng caption khác; siết helper để photo ID không thay thế việc đối chiếu đầy đủ nội dung. sau thay đổi cuối chạy lại 49/49 test liên quan (26 crawler, 23 SyncEngineIT) cùng verify/package trên output cache cô lập: đạt. bộ đầy đủ 200 test thuộc vòng trước, không ghi thành 201 test bản cuối.
 - exact JAR cuối `e03990022153e709fb2e2f13c51f97679c19d9cf5392b78e9a0de715942c2114` qua OSV 90 package/0 finding và Defender exit 0/found no threats; đối chiếu 175 hash nguồn, cập nhật manifest và guard đạt rồi mới thay backend dev. giữ bản artifact đã quét trước trong cache; không nhập lại 4 bài.
 - đọc hash từ container khớp bản cuối; API vẫn đủ 4 PARTIAL/FIRST_SEEN, cursor limit=2 lấy đủ 4 qua 3 trang/0 trùng. evidence cuối tại [M07-T06-validation](evidence/M07-T06-validation.json). đóng T06, quay checkpoint M08-T01 như trước.
+
+## 30/12/2026 — D-34 / M08 VM operations và gom commit M07-T06
+
+- tìm đúng repo `C:/TaiLieuHoc/Project/LatestEventSchool`, SSH alias `server-notice`, VirtualBox + Quick Tunnel. user tin có Docker/crontab, sudo cần mật khẩu. baseline VM đã có stack nhưng feed trống.
+- chạy lại full Java/DB: 49 crawler + 152 backend = 201 test, build SUCCESS; 3 recovery Python test và 14 test ops đạt. commit M07-T06 riêng `29d12f2`.
+- nạp DB từ volume local 148 bài/5 nguồn/4 khoa vào đích rỗng, giữ đủ bốn bài M07 phục hồi. một lỗi stdin đã tự rollback trước khi sửa và retry thành công. backend tiếp tục dùng JAR đã review e039900...; không tự deploy JAR mới build. dispatcher VM tạm dừng, không gửi queue thử cũ.
+- cài cron cá nhân: heartbeat mỗi phút, backup 02:00, restore-check Chủ nhật 03:30. backup atomic/checksum/TOC và restore riêng đạt đủ số lượng; dọn DB thử. chứng minh Redis fail-open API 200/3 bài và alert/recovery cục bộ. public HTTPS smoke 5/5 route đạt.
+- anh xác nhận mở 4G; log thật có chuỗi API 200 trong cửa sổ 12:40. `$uri` bị SPA rewrite, không có marker duy nhất/IP client; lưu giới hạn trong evidence.
+- Windows host trước AC sleep 60 phút, đã đổi 0; hibernate AC vẫn 0, pin/màn hình giữ nguyên. cron ping không chống host power-off.
+- auto-review ban đầu chặn copy dump ngoài VM vì thiếu phê duyệt payload/đích; đã hỏi đúng đường dẫn, anh đồng ý rõ, copy thành công và checksum khớp. dump/secrets không stage. chưa có backup tự động trên phần cứng độc lập.
+- M08-T02 đã có evidence runtime; T01/T03/T04 tiếp tục, không ghi toàn M08 done. còn Named Tunnel/domain, CD/rollback image, alert ngoài máy, uptime dài ngày, ngắt job giữa batch/spool. chi tiết ở [runbook](../ops/prod/README.md) và [M08 evidence](evidence/M08-vm-operations.json).

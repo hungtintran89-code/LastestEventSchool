@@ -146,8 +146,19 @@
       "id": "ops-deployment",
       "introduced_in": "M08",
       "location": "tests/ops",
-      "status": "planned",
-      "command": null,
+      "status": "active",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/ops",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
       "mode": "ci"
     },
     {
