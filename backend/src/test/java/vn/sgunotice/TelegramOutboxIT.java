@@ -31,6 +31,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -45,6 +46,7 @@ import vn.sgunotice.service.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles({"local", "data"})
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class TelegramOutboxIT {
   private static final String ADMIN_USER = "tg-it-admin";
   private static final String ADMIN_PASS = "TelegramAdminPass_2026_Secret";
@@ -145,6 +147,7 @@ class TelegramOutboxIT {
   @Autowired PublicReadCache cache;
   @Autowired TelegramOutboxRepository outboxRepo;
   @Autowired TelegramOutboxService outboxService;
+  @Autowired RuntimeSettingsService runtimeSettings;
   @Autowired JsonMapper mapper;
 
   @BeforeEach
@@ -152,7 +155,8 @@ class TelegramOutboxIT {
     MOCK_MODE.set(200);
     MOCK_CALLS.set(0);
     jdbc.execute(
-        "TRUNCATE TABLE notification_outbox, notification_policies, admin_audit_events, processed_sync_batches, sync_cycle_posts, source_checkpoints, crawl_runs, announcement_revisions, announcements, source_faculties, sources, faculties RESTART IDENTITY CASCADE");
+        "TRUNCATE TABLE runtime_integration_settings, notification_outbox, notification_policies, admin_audit_events, processed_sync_batches, sync_cycle_posts, source_checkpoints, crawl_runs, announcement_revisions, announcements, source_faculties, sources, faculties RESTART IDENTITY CASCADE");
+    runtimeSettings.invalidateCache();
   }
 
   @Test

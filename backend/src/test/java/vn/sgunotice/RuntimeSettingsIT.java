@@ -26,6 +26,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -38,6 +39,7 @@ import vn.sgunotice.service.SubscriptionNotificationService;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles({"local", "data"})
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class RuntimeSettingsIT {
   private static final String ADMIN_USER = "cfg-it-admin";
   private static final String ADMIN_PASS = "CfgAdminPass_2026_SecretVal";

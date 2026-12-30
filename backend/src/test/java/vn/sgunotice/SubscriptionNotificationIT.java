@@ -30,6 +30,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -39,6 +40,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -53,6 +55,7 @@ import vn.sgunotice.service.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles({"local", "data"})
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class SubscriptionNotificationIT {
   private static final String ADMIN_USER = "sub-it-admin";
   private static final String ADMIN_PASS = "SubAdminPass_2026_SecretVal";
@@ -188,10 +191,12 @@ class SubscriptionNotificationIT {
   @Autowired JsonMapper mapper;
 
   @BeforeEach
+  @AfterEach
   void reset() {
     TG_MODE.set(200);
     TG_SENT_BODIES.clear();
     SMTP_SENT_DECODED.clear();
+    subService.resetRateLimitForTests();
     jdbc.execute(
         "TRUNCATE TABLE runtime_integration_settings, subscriber_notification_deliveries, notification_subscription_faculties, notification_subscriptions, notification_outbox, notification_policies, admin_audit_events, processed_sync_batches, sync_cycle_posts, source_checkpoints, crawl_runs, announcement_revisions, announcements, source_faculties, sources, faculties RESTART IDENTITY CASCADE");
     runtimeSettings.invalidateCache();
@@ -720,7 +725,9 @@ class SubscriptionNotificationIT {
   }
 
   private static String extractSixDigits(String text) {
-    Matcher m = Pattern.compile("\\b([0-9]{6})\\b").matcher(text);
+    int sep = text.indexOf("\n\n");
+    String target = sep >= 0 ? text.substring(sep + 2) : text;
+    Matcher m = Pattern.compile("\\b([0-9]{6})\\b").matcher(target);
     assertThat(m.find()).isTrue();
     return m.group(1);
   }
