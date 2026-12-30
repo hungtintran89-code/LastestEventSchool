@@ -49,6 +49,12 @@ public class AdminController {
     return admin.faculty(id, i.key(), i.name(), p.getName());
   }
 
+  @DeleteMapping("/faculties/{id}")
+  public ResponseEntity<Void> deleteFaculty(@PathVariable UUID id, Principal p) {
+    admin.deleteFaculty(id, p.getName());
+    return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+  }
+
   @GetMapping("/sources")
   public List<SourceConfiguration> sources() {
     return admin.list();
@@ -79,6 +85,13 @@ public class AdminController {
   public SourceConfiguration enabled(
       @PathVariable UUID id, @RequestBody EnabledInput i, Principal p) {
     return admin.enabled(id, i.enabled(), i.version(), p.getName());
+  }
+
+  @DeleteMapping("/sources/{id}")
+  public ResponseEntity<Void> deleteSource(
+      @PathVariable UUID id, @RequestParam("version") long version, Principal p) {
+    admin.deleteSource(id, version, p.getName());
+    return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
   }
 
   @PostMapping("/sources/{id}/sync")

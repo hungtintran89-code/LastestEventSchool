@@ -24,7 +24,7 @@ import {
   saveStoredFacultyIds,
 } from '../../lib/storage';
 import { FeedbackWidget } from '../feedback/FeedbackWidget';
-import { TelegramCard } from '../telegram/TelegramCard';
+import { NotificationSubscribeCard } from '../telegram/NotificationSubscribeCard';
 import { AnnouncementCard } from './AnnouncementCard';
 import { FacultyPicker } from './FacultyPicker';
 import { SourceSidebar } from './SourceSidebar';
@@ -51,6 +51,7 @@ export function PublicFeedPage() {
   const [sourcesLoading, setSourcesLoading] = useState(true);
   const [sourcesError, setSourcesError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
+  const [drlOnly, setDrlOnly] = useState(false);
 
   const loadMoreAbort = useRef<AbortController | null>(null);
 
@@ -95,6 +96,9 @@ export function PublicFeedPage() {
     if (selectedFacultyIds === null) return;
     loadMoreAbort.current?.abort();
     const controller = new AbortController();
+    setLoadingMore(false);
+    setItems([]);
+    setNextCursor(null);
     const commonOnly = selectedFacultyIds.length === 0;
     const filter = commonOnly
       ? { commonOnly: true }
@@ -105,7 +109,7 @@ export function PublicFeedPage() {
     setSourcesLoading(true);
     setSourcesError(null);
 
-    fetchFeed({ limit: PAGE_SIZE, ...filter }, controller.signal)
+    fetchFeed({ limit: PAGE_SIZE, ...filter, drlOnly }, controller.signal)
       .then((page) => {
         if (controller.signal.aborted) return;
         setItems(page.items);
@@ -134,7 +138,7 @@ export function PublicFeedPage() {
       });
 
     return () => controller.abort();
-  }, [selectedFacultyIds, reloadTick]);
+  }, [selectedFacultyIds, reloadTick, drlOnly]);
 
   const handleFacultyChange = useCallback((nextIds: string[]) => {
     saveStoredFacultyIds(nextIds);
@@ -154,6 +158,7 @@ export function PublicFeedPage() {
         {
           limit: PAGE_SIZE,
           cursor: nextCursor,
+          drlOnly,
           ...(commonOnly
             ? { commonOnly: true }
             : { facultyIds: selectedFacultyIds }),
@@ -218,7 +223,9 @@ export function PublicFeedPage() {
               <span className="brand-subtitle">
                 {selectedNames.length > 0
                   ? selectedNames.join(' · ')
-                  : (config?.facultyName ?? 'Đại học Sài Gòn')}
+                  : selectedFacultyIds !== null
+                    ? 'Toàn trường · Đại học Sài Gòn'
+                    : (config?.facultyName ?? 'Đại học Sài Gòn')}
               </span>
             </span>
           </a>
@@ -286,6 +293,33 @@ export function PublicFeedPage() {
               className="feed-column"
               aria-label="Danh sách thông báo công khai"
             >
+              <div
+                className="drl-filter"
+                role="group"
+                aria-label="Lọc điểm rèn luyện"
+              >
+                <button
+                  className="btn btn-secondary btn-sm"
+                  aria-pressed={!drlOnly}
+                  onClick={() => setDrlOnly(false)}
+                >
+                  Tất cả bài
+                </button>
+                <button
+                  className="btn btn-secondary btn-sm"
+                  aria-pressed={drlOnly}
+                  onClick={() => setDrlOnly(true)}
+                >
+                  Có thông tin cộng ĐRL
+                </button>
+              </div>
+              {drlOnly && (
+                <p className="picker-empty">
+                  Chỉ hiện bài đã xác định có thông tin cộng/ghi nhận ĐRL. Xem
+                  điều kiện ở bài gốc; bài chưa xác định vẫn nằm trong “Tất cả
+                  bài”.
+                </p>
+              )}
               <div className="section-bar">
                 <h2 className="section-bar-title">{scopeHeading}</h2>
                 <span className="section-bar-meta">
@@ -334,9 +368,11 @@ export function PublicFeedPage() {
               ) : items.length === 0 && !feedError ? (
                 <div className="empty-state">
                   <h2>
-                    {sources.length === 0
-                      ? 'Phạm vi đang chọn chưa có nguồn tin được kết nối'
-                      : 'Chưa có thông báo nào trong phạm vi này'}
+                    {drlOnly && sources.length > 0
+                      ? 'Chưa có bài được xác định có thông tin cộng ĐRL'
+                      : sources.length === 0
+                        ? 'Phạm vi đang chọn chưa có nguồn tin được kết nối'
+                        : 'Chưa có thông báo nào trong phạm vi này'}
                   </h2>
                   <p>
                     {sources.length === 0
@@ -385,7 +421,10 @@ export function PublicFeedPage() {
                 loading={sourcesLoading}
                 error={sourcesError}
               />
-              <TelegramCard config={config} />
+              <NotificationSubscribeCard
+                faculties={faculties}
+                selectedFacultyIds={selectedFacultyIds ?? []}
+              />
               <FeedbackWidget />
             </aside>
           </div>

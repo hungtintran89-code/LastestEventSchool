@@ -61,6 +61,42 @@ app:
     faculty-name: ${APP_FACULTY_NAME:Công nghệ thông tin}
     telegram-enabled: ${APP_TELEGRAM_ENABLED:false}
     telegram-channel-url: ${APP_TELEGRAM_CHANNEL_URL:}
+  telegram:
+    dispatcher-enabled: ${APP_TELEGRAM_DISPATCHER_ENABLED:false}
+    target-key: ${APP_TELEGRAM_TARGET_KEY:sgu-public-channel}
+    bot-token: ${APP_TELEGRAM_BOT_TOKEN:}
+    bot-username: ${APP_TELEGRAM_BOT_USERNAME:}
+    chat-id: ${APP_TELEGRAM_CHAT_ID:}
+    api-base-url: ${APP_TELEGRAM_API_BASE_URL:https://api.telegram.org}
+    allow-local-test-endpoint: false
+    batch-size: ${APP_TELEGRAM_BATCH_SIZE:10}
+    max-attempts: ${APP_TELEGRAM_MAX_ATTEMPTS:5}
+    lease-duration: ${APP_TELEGRAM_LEASE_DURATION:PT2M}
+    connect-timeout: ${APP_TELEGRAM_CONNECT_TIMEOUT:PT5S}
+    request-timeout: ${APP_TELEGRAM_REQUEST_TIMEOUT:PT15S}
+  mail:
+    enabled: ${APP_MAIL_ENABLED:false}
+    host: ${APP_MAIL_SMTP_HOST:}
+    port: ${APP_MAIL_SMTP_PORT:587}
+    username: ${APP_MAIL_SMTP_USERNAME:}
+    password: ${APP_MAIL_SMTP_PASSWORD:}
+    from-address: ${APP_MAIL_FROM_ADDRESS:}
+    from-name: ${APP_MAIL_FROM_NAME:Bảng tin SGU}
+    start-tls: ${APP_MAIL_SMTP_STARTTLS:true}
+    ssl: ${APP_MAIL_SMTP_SSL:false}
+    public-base-url: ${APP_PUBLIC_BASE_URL:http://127.0.0.1:5173}
+    connect-timeout: ${APP_MAIL_CONNECT_TIMEOUT:PT8S}
+    socket-timeout: ${APP_MAIL_SOCKET_TIMEOUT:PT15S}
+  drl-ai:
+    enabled: ${APP_DRL_AI_ENABLED:false}
+    api-key: ${APP_DRL_AI_API_KEY:}
+    model: ${APP_DRL_AI_MODEL:gemini-2.5-flash-lite}
+    api-base-url: ${APP_DRL_AI_API_BASE_URL:https://generativelanguage.googleapis.com}
+    allow-local-test-endpoint: false
+    min-confidence: ${APP_DRL_AI_MIN_CONFIDENCE:0.75}
+    daily-budget: ${APP_DRL_AI_DAILY_BUDGET:30}
+    connect-timeout: ${APP_DRL_AI_CONNECT_TIMEOUT:PT5S}
+    request-timeout: ${APP_DRL_AI_REQUEST_TIMEOUT:PT12S}
   sources:
     stale-after: ${APP_SOURCES_STALE_AFTER:PT2H}
   feed:

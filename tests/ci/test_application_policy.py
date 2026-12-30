@@ -49,7 +49,7 @@ class ApplicationPolicyTest(unittest.TestCase):
             ("java-build", "java-version"),
             ("run: python3 -B ops/local/foundation.py java-build", "# run: python3 -B ops/local/foundation.py java-build\n        run: echo skip"),
             ("frontend-check", "frontend-version"),
-            ("foundation_smoke.py", "other.py"),
+            ("m06_e2e.py", "other.py"),
             ("actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd", "actions/checkout@main"),
         ):
             with self.subTest(before=before):

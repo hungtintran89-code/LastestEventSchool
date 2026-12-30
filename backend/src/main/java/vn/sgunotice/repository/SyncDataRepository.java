@@ -41,6 +41,11 @@ public class SyncDataRepository {
   }
 
   public UUID begin(JdbcTemplate j, UUID source, Instant now, boolean recovery, UUID cycle) {
+    return begin(j, source, now, recovery, false, cycle);
+  }
+
+  public UUID begin(
+      JdbcTemplate j, UUID source, Instant now, boolean recovery, boolean scheduled, UUID cycle) {
     j.update(
         "UPDATE crawl_runs SET status='PARTIAL',finished_at=?,error_code='WORKER_INTERRUPTED' WHERE source_id=? AND status='RUNNING'",
         Timestamp.from(now),
@@ -50,7 +55,7 @@ public class SyncDataRepository {
         "INSERT INTO crawl_runs(id,source_id,mode,status,started_at) VALUES(?,?,?,'RUNNING',?)",
         run,
         source,
-        recovery ? "RECOVERY" : "MANUAL",
+        recovery ? "RECOVERY" : (scheduled ? "SCHEDULED" : "MANUAL"),
         Timestamp.from(now));
     j.update(
         "UPDATE sources SET last_attempt_at=greatest(coalesce(last_attempt_at,?),coalesce(last_success_at,?),?) WHERE id=?",
@@ -100,29 +105,50 @@ public class SyncDataRepository {
     var rows =
         j.query(
             "SELECT * FROM announcements WHERE source_id=? AND external_id=?",
-            (r, n) ->
-                new StoredObservation(
-                    r.getObject("id", UUID.class),
-                    new SourcePost(
-                        r.getString("external_id"),
-                        URI.create(r.getString("canonical_url")),
-                        r.getString("title"),
-                        r.getString("content_text"),
-                        ContentState.valueOf(r.getString("content_state")),
-                        instant(r, "published_at"),
-                        instant(r, "last_seen_at"),
-                        json.readValue(
-                            r.getString("media_references"),
-                            new TypeReference<List<MediaReference>>() {}),
-                        PublicationPrecision.valueOf(r.getString("publication_precision"))),
-                    r.getString("content_hash"),
-                    instant(r, "first_seen_at")),
+            (r, n) -> mapObservation(r),
             source,
             id);
     return rows.isEmpty() ? null : rows.getFirst();
   }
 
-  public void save(
+  public List<StoredObservation> findByPublishedAt(
+      JdbcTemplate j, UUID source, Instant publishedAt) {
+    if (publishedAt == null) return List.of();
+    return j.query(
+        "SELECT * FROM announcements WHERE source_id=? AND published_at=?",
+        (r, n) -> mapObservation(r),
+        source,
+        Timestamp.from(publishedAt));
+  }
+
+  public void upgradeExternalIdentity(
+      JdbcTemplate j, UUID id, String externalId, URI canonicalUrl) {
+    j.update(
+        "UPDATE announcements SET external_id=?, canonical_url=? WHERE id=?",
+        externalId,
+        canonicalUrl.toString(),
+        id);
+  }
+
+  private StoredObservation mapObservation(ResultSet r) throws SQLException {
+    return new StoredObservation(
+        r.getObject("id", UUID.class),
+        new SourcePost(
+            r.getString("external_id"),
+            URI.create(r.getString("canonical_url")),
+            r.getString("title"),
+            r.getString("content_text"),
+            ContentState.valueOf(r.getString("content_state")),
+            instant(r, "published_at"),
+            instant(r, "last_seen_at"),
+            json.readValue(
+                r.getString("media_references"), new TypeReference<List<MediaReference>>() {}),
+            PublicationPrecision.valueOf(r.getString("publication_precision"))),
+        r.getString("content_hash"),
+        instant(r, "first_seen_at"));
+  }
+
+  public UUID save(
       JdbcTemplate j,
       UUID source,
       StoredObservation old,
@@ -131,9 +157,10 @@ public class SyncDataRepository {
       boolean revision,
       Instant now) {
     if (old == null) {
+      UUID id = UUID.randomUUID();
       j.update(
           "INSERT INTO announcements(id,source_id,external_id,canonical_url,title,content_text,media_references,content_state,content_hash,published_at,first_seen_at,last_seen_at,publication_precision) VALUES(?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?)",
-          UUID.randomUUID(),
+          id,
           source,
           p.externalId(),
           p.originalUrl().toString(),
@@ -146,6 +173,7 @@ public class SyncDataRepository {
           ts(now),
           ts(p.observedAt().isBefore(now) ? now : p.observedAt()),
           p.publicationPrecision().name());
+      return id;
     } else {
       if (revision)
         j.update(
@@ -165,6 +193,7 @@ public class SyncDataRepository {
           p.publicationPrecision().name(),
           ts(p.observedAt()),
           old.id());
+      return old.id();
     }
   }
 

@@ -68,9 +68,27 @@ def validate_workflow(text):
             if not any(re.search(r"^\s*persist-credentials:\s*false\s*$", b) for b in step_block):
                 errors.append("Every actions/checkout step must set persist-credentials: false")
 
-    run_lines = [line for line in active_lines if re.search(r"^\s*(?:-\s*)?run:\s*", line)]
-    run_text = "\n".join(run_lines)
-    for command in ("frontend-install", "frontend-audit", "frontend-check", "wrapper-check", "java-build", "audit_maven.py", "foundation_smoke.py", "check_fixtures.py", "database_checks.py", "read_api_smoke.py", "m06_e2e.py"):
+    # Collect both inline `run: ...` and multiline `run: |` command bodies.
+    run_chunks = []
+    for idx, line in enumerate(active_lines):
+        m = re.match(r"^(\s*(?:-\s*)?)run:\s*(.*)$", line)
+        if not m:
+            continue
+        body = m.group(2).strip()
+        if body in {"|", "|-", ">", ">-"}:
+            base_indent = len(line) - len(line.lstrip())
+            if line.lstrip().startswith("- "):
+                base_indent += 2
+            for follow in active_lines[idx + 1:]:
+                if not follow.strip():
+                    continue
+                if len(follow) - len(follow.lstrip()) <= base_indent:
+                    break
+                run_chunks.append(follow.strip())
+        else:
+            run_chunks.append(body)
+    run_text = "\n".join(run_chunks)
+    for command in ("review_npm_lock.py", "frontend-install", "frontend-audit", "frontend-check", "wrapper-bootstrap", "wrapper-check", "java-build", "audit_maven.py", "check_fixtures.py", "database_checks.py", "foundation_smoke.py", "read_api_smoke.py", "m06_e2e.py"):
         if command not in run_text:
             errors.append("Missing active application gate: " + command)
 

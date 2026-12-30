@@ -19,7 +19,8 @@ public record ScanProgress(
     boolean introduced =
         date == null
             || (previousDate != null && date.isAfter(previousDate))
-            || (boundary && !wasKnown);
+            || (boundary && !wasKnown)
+            || (known > 0 && !wasKnown);
     boolean u = uncertain || introduced;
     // Once two known groups established an uncertain boundary, extra KNOWN rows with missing
     // dates do not revoke it. An unseen ID always revokes it, including a batch extra.

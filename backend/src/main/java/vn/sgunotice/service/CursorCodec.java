@@ -60,7 +60,18 @@ public class CursorCodec {
       UUID id,
       UUID sourceId,
       List<UUID> facultyIds,
-      boolean commonOnly) {
+      boolean commonOnly,
+      boolean drlOnly) {
+    public FeedCursor(
+        Instant snapshotAt,
+        Instant displayTime,
+        UUID id,
+        UUID sourceId,
+        List<UUID> facultyIds,
+        boolean commonOnly) {
+      this(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly, false);
+    }
+
     public FeedCursor(Instant snapshotAt, Instant displayTime, UUID id, UUID sourceId) {
       this(snapshotAt, displayTime, id, sourceId, List.of(), false);
     }
@@ -106,7 +117,8 @@ public class CursorCodec {
             cursor.sourceId() == null ? null : cursor.sourceId().toString(),
             singleFaculty,
             multiFaculties,
-            cursor.commonOnly() ? Boolean.TRUE : null);
+            cursor.commonOnly() ? Boolean.TRUE : null,
+            cursor.drlOnly() ? Boolean.TRUE : null);
     byte[] jsonBytes = strictMapper.writeValueAsBytes(payload);
     if (jsonBytes.length > MAX_PAYLOAD_BYTES) {
       throw new IllegalStateException("Encoded cursor payload exceeds limit");
@@ -137,6 +149,15 @@ public class CursorCodec {
       UUID expectedSourceId,
       List<UUID> expectedFacultyIds,
       boolean expectedCommonOnly) {
+    return decode(rawCursor, expectedSourceId, expectedFacultyIds, expectedCommonOnly, false);
+  }
+
+  public FeedCursor decode(
+      String rawCursor,
+      UUID expectedSourceId,
+      List<UUID> expectedFacultyIds,
+      boolean expectedCommonOnly,
+      boolean expectedDrlOnly) {
     if (rawCursor == null || rawCursor.isBlank() || rawCursor.length() > MAX_CURSOR_LENGTH) {
       throw invalidCursor("Cursor is missing, empty, or exceeds maximum length.");
     }
@@ -219,7 +240,10 @@ public class CursorCodec {
     if (commonOnly != expectedCommonOnly || !Objects.equals(facultyIds, expectedNormalized)) {
       throw invalidCursor("Cursor does not match the requested faculty filter.");
     }
-    return new FeedCursor(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly);
+    boolean drlOnly = Boolean.TRUE.equals(parsed.dr());
+    if (drlOnly != expectedDrlOnly)
+      throw invalidCursor("Cursor does not match requested DRL filter.");
+    return new FeedCursor(snapshotAt, displayTime, id, sourceId, facultyIds, commonOnly, drlOnly);
   }
 
   private static List<UUID> normalizeFaculties(List<UUID> input) {
@@ -278,5 +302,13 @@ public class CursorCodec {
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private record CursorPayload(
-      Integer v, String s, String d, String i, String f, String c, List<String> cs, Boolean co) {}
+      Integer v,
+      String s,
+      String d,
+      String i,
+      String f,
+      String c,
+      List<String> cs,
+      Boolean co,
+      Boolean dr) {}
 }

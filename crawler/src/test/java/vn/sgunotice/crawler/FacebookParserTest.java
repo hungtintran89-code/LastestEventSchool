@@ -183,4 +183,39 @@ class FacebookParserTest {
         SourceAccessException.class,
         () -> FacebookParser.documents(" ".repeat(5 * 1024 * 1024 + 1)));
   }
+
+  @Test
+  void parsePagePluginExtractsMissingPostsWithPhotoLinkAndAttachedStoryInertly() {
+    String pluginHtml =
+        """
+        <html><body><script>
+        {"pageName":"Demo","timelinePosts":[
+          {"message":"Bài 1 có ảnh","createdTime":1797924619,"attachmentType":"photo",
+           "photoURL":"https://scontent.fna.fbcdn.net/v/t39.30808-6/981176353_1694878352425710_44854411350489_n.jpg",
+           "albumPhotoURLs":null,"attachedStory":null},
+          {"message":"Lời dẫn share","createdTime":1797924000,"attachmentType":"none",
+           "photoURL":null,"albumPhotoURLs":null,
+           "attachedStory":{"message":"Nội dung gốc được chia sẻ"}},
+          {"message":"","createdTime":1797923000,"attachmentType":"photo",
+           "photoURL":null,"albumPhotoURLs":["https://scontent.fna.fbcdn.net/v/t39.30808-6/111111_1834784288651894_999999_n.jpg"],
+           "attachedStory":null}
+        ]}
+        </script></body></html>
+        """;
+    var pageUrl = java.net.URI.create("https://www.facebook.com/Fixture.Page");
+    var posts = FacebookParser.parsePagePlugin(pluginHtml, pageUrl, NOW);
+    assertEquals(3, posts.size());
+    assertEquals("plugin-1797924619", posts.get(0).externalId());
+    assertEquals(
+        "https://www.facebook.com/photo/?fbid=1694878352425710",
+        posts.get(0).originalUrl().toString());
+    assertEquals(ContentState.PRESENT, posts.get(0).contentState());
+    assertTrue(posts.get(1).content().contains("[nội dung bài được chia sẻ]"));
+    assertEquals(pageUrl, posts.get(1).originalUrl());
+    assertEquals(ContentState.NO_CAPTION, posts.get(2).contentState());
+    assertEquals(
+        "https://www.facebook.com/photo/?fbid=1834784288651894",
+        posts.get(2).originalUrl().toString());
+    assertTrue(FacebookParser.parsePagePlugin("<html>no plugin</html>", pageUrl, NOW).isEmpty());
+  }
 }

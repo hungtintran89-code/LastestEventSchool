@@ -33,7 +33,7 @@ class SyncSchedulerIT {
   @Test
   void realScheduledCoordinatorRunsOnlyTwoAtATimeAndAdvancesNextDue() throws Exception {
     jdbc.execute(
-        "TRUNCATE processed_sync_batches,sync_cycle_posts,admin_audit_events,notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties");
+        "TRUNCATE processed_sync_batches,sync_cycle_posts,admin_audit_events,notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties CASCADE");
     List<UUID> ids = new ArrayList<>();
     for (String name : List.of("SchedulerOne", "SchedulerTwo", "SchedulerThree")) {
       var s =

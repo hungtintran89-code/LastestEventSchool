@@ -27,6 +27,22 @@ export function saveStoredFacultyIds(ids: string[]): void {
   }
 }
 
+export function findDefaultFaculty(
+  faculties: FacultyItem[],
+  defaultFacultyKey: string,
+): FacultyItem | undefined {
+  const target = defaultFacultyKey.toLowerCase();
+  const exact = faculties.find((f) => f.key.toLowerCase() === target);
+  if (exact) return exact;
+  if (target.includes('cntt')) {
+    return faculties.find((f) => {
+      const k = f.key.toLowerCase();
+      return k === 'cntt' || k.endsWith('-cntt');
+    });
+  }
+  return undefined;
+}
+
 export function resolveInitialFacultySelection(
   faculties: FacultyItem[],
   defaultFacultyKey: string,
@@ -36,8 +52,6 @@ export function resolveInitialFacultySelection(
   if (stored !== null) {
     return stored.filter((id) => validIds.has(id));
   }
-  const preferred = faculties.find(
-    (f) => f.key.toLowerCase() === defaultFacultyKey.toLowerCase(),
-  );
+  const preferred = findDefaultFaculty(faculties, defaultFacultyKey);
   return preferred ? [preferred.id] : [];
 }

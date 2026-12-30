@@ -38,6 +38,10 @@ export default defineConfig({
     : {}),
   server: {
     host: '127.0.0.1',
+    // Windows Docker bind mounts can miss filesystem events; opt in only for local Compose.
+    ...(process.env.VITE_USE_POLLING === 'true'
+      ? { watch: { usePolling: true, interval: 750 } }
+      : {}),
     proxy: {
       '/actuator/health': {
         target: resolveProxyTarget(process.env.BACKEND_PROXY_TARGET),

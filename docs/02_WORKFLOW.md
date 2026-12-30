@@ -4,6 +4,8 @@
 
 ## toàn hệ thống
 
+nhánh bổ sung D-26 sau lưu bài: DB → job phân loại ĐRL → nhãn/bằng chứng hoặc hàng chờ admin → bộ lọc public. lỗi nhánh này không được làm mất bài/dừng crawler; bài thay nội dung phải đánh giá lại và không dùng nhãn cũ. [thiết kế chi tiết](13_DRL_FILTER.md).
+
 ```mermaid
 flowchart LR
     S["nguồn SGU công khai"] --> C["bộ lấy tin theo lịch"]

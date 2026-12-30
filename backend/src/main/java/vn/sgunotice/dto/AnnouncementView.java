@@ -23,7 +23,41 @@ public record AnnouncementView(
     Instant displayTime,
     DateBasis dateBasis,
     ContentState contentState,
-    PublicationPrecision publicationPrecision) {
+    PublicationPrecision publicationPrecision,
+    Boolean hasDrl,
+    String drlStatus) {
+  public AnnouncementView(
+      UUID id,
+      UUID sourceId,
+      String sourceName,
+      SourceKind sourceKind,
+      String label,
+      String excerpt,
+      URI originalUrl,
+      Instant publishedAt,
+      Instant firstSeenAt,
+      Instant displayTime,
+      DateBasis dateBasis,
+      ContentState contentState,
+      PublicationPrecision precision) {
+    this(
+        id,
+        sourceId,
+        sourceName,
+        sourceKind,
+        label,
+        excerpt,
+        originalUrl,
+        publishedAt,
+        firstSeenAt,
+        displayTime,
+        dateBasis,
+        contentState,
+        precision,
+        null,
+        "PENDING");
+  }
+
   public AnnouncementView(
       UUID id,
       UUID sourceId,

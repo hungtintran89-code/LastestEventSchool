@@ -27,7 +27,7 @@ class FacultyReadApiIT {
   @BeforeEach
   void setup() {
     jdbc.execute(
-        "TRUNCATE processed_sync_batches, sync_cycle_posts, admin_audit_events, notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties");
+        "TRUNCATE processed_sync_batches, sync_cycle_posts, admin_audit_events, notification_outbox,notification_policies,source_checkpoints,crawl_runs,announcement_revisions,announcements,source_faculties,sources,faculties CASCADE");
     a = UUID.randomUUID();
     b = UUID.randomUUID();
     common = UUID.randomUUID();

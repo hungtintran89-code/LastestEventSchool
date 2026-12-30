@@ -7,7 +7,10 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
+import redis.clients.jedis.DefaultJedisClientConfig;
+import redis.clients.jedis.HostAndPort;
 import redis.clients.jedis.Jedis;
+import redis.clients.jedis.RedisProtocol;
 import tools.jackson.databind.json.JsonMapper;
 import vn.sgunotice.config.CacheProperties;
 
@@ -78,14 +81,15 @@ public class PublicReadCache {
   }
 
   private Jedis connect() {
-    Jedis j = new Jedis(props.host(), props.port(), props.timeoutMillis());
-    try {
-      if (props.password() != null && !props.password().isEmpty()) j.auth(props.password());
-      return j;
-    } catch (RuntimeException e) {
-      j.close();
-      throw e;
+    var cfg =
+        DefaultJedisClientConfig.builder()
+            .protocol(RedisProtocol.RESP2)
+            .connectionTimeoutMillis(props.timeoutMillis())
+            .socketTimeoutMillis(props.timeoutMillis());
+    if (props.password() != null && !props.password().isEmpty()) {
+      cfg.password(props.password());
     }
+    return new Jedis(new HostAndPort(props.host(), props.port()), cfg.build());
   }
 
   private static String digest(String text) {

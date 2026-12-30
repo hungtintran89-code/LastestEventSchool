@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "milestone": "M08",
+  "task": "M08-T01",
+  "checkedAt": "2026-12-29T19:54:12.611135+00:00",
+  "status": "blocked_awaiting_infrastructure_inputs",
+  "scope": "Repository overview and deployment input review; no application build, runtime inspection or deployment",
+  "reviewed": [
+    "AGENTS.md",
+    "progress/STATUS.md",
+    "progress/state.json",
+    "progress/milestones/M07_telegram.md",
+    "progress/milestones/M08_deployment.md",
+    "progress/tasks/M07-T04.md",
+    "progress/tasks/M07-T05.md",
+    "progress/SESSION_LOG.md",
+    "progress/M08_INPUTS.md",
+    "README.md",
+    "docs/01_PRODUCT.md",
+    "docs/02_WORKFLOW.md",
+    "docs/03_TECHNICAL_PLAN.md",
+    "docs/04_OPERATIONS.md",
+    "docs/06_DECISIONS.md",
+    "docs/07_ARCHITECTURE.md",
+    "docs/08_MILESTONES.md",
+    "ops/local/dev.compose.yml",
+    "ops/local/preview.compose.yml",
+    "backend/src/main/resources/application.yml",
+    "backend/src/main/resources/application-prod.yml",
+    "backend/src/main/resources/application-data.yml",
+    "backend/src/main/java/vn/sgunotice/service/SecretBox.java",
+    "backend/src/main/java/vn/sgunotice/config/AdminSecurityConfig.java",
+    ".github/workflows/application-checks.yml",
+    "tests/test-matrix.json"
+  ],
+  "applicationBuilt": false,
+  "applicationTestsRun": false,
+  "liveMessagesSent": false,
+  "deployed": false,
+  "checks": [
+    {
+      "command": "python -B tests/ci/check_project.py",
+      "exitCode": 0,
+      "passed": true,
+      "report": "tests/reports/project-checks.json"
+    },
+    {
+      "command": "python -B research/documentation/validate_docs.py",
+      "exitCode": 0,
+      "passed": true,
+      "markdownFiles": 144,
+      "localLinks": 669,
+      "brokenLinks": 0,
+      "report": "research/documentation/validation_report.json"
+    },
+    {
+      "command": "python -B -m unittest discover -s tests/ci -p test_*.py -v",
+      "exitCode": 0,
+      "passed": true,
+      "tests": 31,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "latestUpdateAt": "2026-12-29T20:02:23.508960+00:00",
+  "latestStatus": "step_by_step_cloudflare_domain_pending",
+  "serverInspection": {
+    "sshAlias": "server-notice",
+    "os": "Debian GNU/Linux 13.8",
+    "architecture": "x86_64",
+    "cpus": 2,
+    "memoryMiB": 3921,
+    "swapMiB": 3168,
+    "diskAvailableApproxGiB": 52,
+    "dockerInstalled": false,
+    "nginxInstalled": false,
+    "cloudflaredInstalled": false,
+    "noninteractiveSudo": false,
+    "mutated": false
+  },
+  "interruptedChecks": [
+    {
+      "command": "python -B ops/local/foundation.py java-check",
+      "exitCode": 1,
+      "reason": "Stopped on user request to work step by step; full gate incomplete",
+      "crawlerPassed": 41,
+      "backendCompleted": false
+    },
+    {
+      "command": "python -B ops/local/foundation.py frontend-check",
+      "exitCode": 1,
+      "reason": "Stopped on user request to work step by step; full gate incomplete",
+      "formatPassed": true,
+      "lintPassed": true,
+      "testAndBuildCompleted": false
+    }
+  ]
+}

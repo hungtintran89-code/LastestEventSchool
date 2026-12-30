@@ -23,17 +23,15 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - name: Test project and CI policy guards
-        run: python3 -B -m unittest discover -s tests/ci -p 'test_*.py' -v
-      - name: Validate milestones and handoff
-        run: python3 -B tests/ci/check_project.py
-      - name: Validate application boundaries and CI policy
-        run: python3 -B tests/ci/check_application.py
-      - name: Validate documentation and retained evidence
-        run: python3 -B research/documentation/validate_docs.py
+      - name: Run project, CI policy and documentation checks
+        run: |
+          python3 -B -m unittest discover -s tests/ci -p 'test_*.py' -v
+          python3 -B tests/ci/check_project.py
+          python3 -B tests/ci/check_application.py
+          python3 -B research/documentation/validate_docs.py
 
   frontend:
-    name: Frontend build & tests
+    name: Frontend build, audit & tests
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -43,11 +41,11 @@ jobs:
           persist-credentials: false
       - name: Review locked npm origins and integrity
         run: python3 -B research/m01/review_npm_lock.py
-      - name: Install frontend without lifecycle scripts
-        run: python3 -B ops/local/foundation.py frontend-install
-      - name: Check npm advisories
-        run: python3 -B ops/local/foundation.py frontend-audit
-      - name: Check formatting, lint, component tests and production build
+      - name: Install frontend without lifecycle scripts and audit advisories
+        run: |
+          python3 -B ops/local/foundation.py frontend-install
+          python3 -B ops/local/foundation.py frontend-audit
+      - name: Check formatting, lint, Vitest tests and production build
         run: python3 -B ops/local/foundation.py frontend-check
       - name: Upload built frontend dist
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -58,7 +56,7 @@ jobs:
           if-no-files-found: error
 
   backend:
-    name: Backend build, DB, Redis & API
+    name: Backend wrapper, build, OSV, DB & Redis
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -66,20 +64,18 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - name: Verify checksum-pinned Maven wrapper bootstrap
-        run: python3 -B ops/local/foundation.py wrapper-bootstrap
-      - name: Verify wrapper works without network
-        run: python3 -B ops/local/foundation.py wrapper-check
-      - name: Build Maven reactor and run real HTTP health tests
+      - name: Verify checksum-pinned Maven wrapper bootstrap and offline execution
+        run: |
+          python3 -B ops/local/foundation.py wrapper-bootstrap
+          python3 -B ops/local/foundation.py wrapper-check
+      - name: Build Maven reactor and package backend JAR
         run: python3 -B ops/local/foundation.py java-build
       - name: Audit packaged Maven runtime dependencies against OSV
         run: python3 -B ops/security/audit_maven.py
       - name: Validate public contract fixtures
         run: python3 -B tests/contract/check_fixtures.py
-      - name: Test migrations, sync recovery, admin HTTP and cache on isolated PostgreSQL and Redis
+      - name: Test migrations, sync, DRL, notifications, admin HTTP and Redis
         run: python3 -B ops/local/database_checks.py
-      - name: Test packaged M03 CLI importer, live read API and 503 outage handling
-        run: python3 -B tests/integration/read_api_smoke.py
       - name: Upload packaged backend JAR
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -88,8 +84,30 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  e2e:
-    name: Integration & Chromium E2E
+  integration-smoke:
+    name: Packaged API, CLI & proxy smoke
+    needs: [backend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout reviewed revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Download packaged backend JAR
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: backend-jar
+          path: backend/target
+      - name: Install frontend dependencies for Vite proxy smoke
+        run: python3 -B ops/local/foundation.py frontend-install
+      - name: Test frontend dev-proxy to packaged backend health integration
+        run: python3 -B tests/integration/foundation_smoke.py
+      - name: Test packaged CLI importer, live read API and 503 outage handling
+        run: python3 -B tests/integration/read_api_smoke.py
+
+  e2e-chromium:
+    name: Chromium E2E (desktop & mobile)
     needs: [frontend, backend]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -108,11 +126,7 @@ jobs:
         with:
           name: backend-jar
           path: backend/target
-      - name: Install frontend dependencies for Vite proxy smoke
-        run: python3 -B ops/local/foundation.py frontend-install
-      - name: Test frontend proxy to packaged backend on internal network
-        run: python3 -B tests/integration/foundation_smoke.py
-      - name: Run M06 real Chromium E2E across built frontend, packaged backend and PostgreSQL
+      - name: Run real Chromium E2E across built frontend, packaged backend and PostgreSQL
         run: python3 -B tests/e2e/m06_e2e.py
 
   # Single merge gate job referenced by GitHub Ruleset.
@@ -121,7 +135,7 @@ jobs:
   application-checks:
     name: application-checks
     if: always()
-    needs: [project-guards, frontend, backend, e2e]
+    needs: [project-guards, frontend, backend, integration-smoke, e2e-chromium]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -130,9 +144,10 @@ jobs:
           RES_PROJECT_GUARDS: ${{ needs.project-guards.result }}
           RES_FRONTEND: ${{ needs.frontend.result }}
           RES_BACKEND: ${{ needs.backend.result }}
-          RES_E2E: ${{ needs.e2e.result }}
+          RES_INTEGRATION_SMOKE: ${{ needs.integration-smoke.result }}
+          RES_E2E_CHROMIUM: ${{ needs.e2e-chromium.result }}
         run: |
-          for key in RES_PROJECT_GUARDS RES_FRONTEND RES_BACKEND RES_E2E; do
+          for key in RES_PROJECT_GUARDS RES_FRONTEND RES_BACKEND RES_INTEGRATION_SMOKE RES_E2E_CHROMIUM; do
             val="${!key}"
             echo "$key=$val"
             if [ "$val" != "success" ]; then

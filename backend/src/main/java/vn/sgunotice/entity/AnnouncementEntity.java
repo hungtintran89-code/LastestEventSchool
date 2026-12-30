@@ -160,6 +160,25 @@ public class AnnouncementEntity {
     return contentHash;
   }
 
+  @Column(name = "has_drl", insertable = false, updatable = false)
+  private Boolean hasDrl;
+
+  @Column(name = "drl_status", nullable = false, insertable = false, updatable = false)
+  private String drlStatus = "PENDING";
+
+  @Column(name = "drl_input_hash", insertable = false, updatable = false)
+  private String drlInputHash;
+
+  public String getDrlStatus() {
+    return Objects.equals(contentHash, drlInputHash)
+        ? drlStatus
+        : drlInputHash == null ? "PENDING" : "REVIEW";
+  }
+
+  public Boolean getHasDrl() {
+    return "CLASSIFIED".equals(getDrlStatus()) ? hasDrl : null;
+  }
+
   public List<MediaReference> getMediaReferences() {
     return List.copyOf(mediaReferences);
   }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:48:00+00:00",
-  "active_milestone": "M07",
-  "next_task": "M07-T01",
+  "updated_at": "2026-12-29T20:56:00+00:00",
+  "active_milestone": "M08",
+  "next_task": "M08-T01",
   "milestones": [
     {
       "id": "M00",
@@ -427,13 +427,33 @@
             "frontend/tests/component/App.test.tsx",
             "progress/evidence/M06-validation.json"
           ]
+        },
+        {
+          "id": "M06-T06",
+          "title": "sửa luồng admin cho nguồn import và nghiệm thu web local đang chạy",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M06-T06.md",
+            "progress/evidence/M06-T06-validation.json"
+          ],
+          "reason": "Accepted with the actual account, current Vite UI and existing dev DB: both Pages SUCCESS, CNTT recovery plus normal duplicate-free poll, source/faculty controls and feedback lifecycle/mobile/logout passed. Source warnings and production limits retained in evidence."
+        },
+        {
+          "id": "M06-T07",
+          "title": "D-26: co va bo loc co hoi cong DRL, admin review va kiem thu",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M06-T07.md",
+            "docs/13_DRL_FILTER.md",
+            "progress/evidence/M06-T07-validation.json"
+          ]
         }
       ]
     },
     {
       "id": "M07",
       "title": "Telegram và outbox bền",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M05",
         "M06"
@@ -443,33 +463,74 @@
         {
           "id": "M07-T01",
           "title": "chốt hành vi CTA, channel/chat, mốc bật gửi và cung cấp secret an toàn",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M07-T01.md",
+            "ops/local/telegram_credentials.py",
+            "backend/src/main/java/vn/sgunotice/config/TelegramProperties.java",
+            "progress/evidence/M07-validation.json"
+          ]
         },
         {
           "id": "M07-T02",
           "title": "ghi outbox cùng transaction, dispatcher claim/retry và message status",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M07-T02.md",
+            "backend/src/main/java/vn/sgunotice/repository/TelegramOutboxRepository.java",
+            "backend/src/main/java/vn/sgunotice/service/TelegramBotClient.java",
+            "backend/src/main/java/vn/sgunotice/service/TelegramOutboxService.java",
+            "backend/src/main/java/vn/sgunotice/controller/TelegramAdminController.java",
+            "progress/evidence/M07-validation.json"
+          ]
         },
         {
           "id": "M07-T03",
           "title": "test không spam lịch sử, token redaction, timeout không chắc và idempotence",
-          "status": "planned",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M07-T03.md",
+            "backend/src/test/java/vn/sgunotice/TelegramBotClientTest.java",
+            "backend/src/test/java/vn/sgunotice/TelegramOutboxIT.java",
+            "frontend/tests/component/TelegramAdminPanel.test.tsx",
+            "test/M07/run.py",
+            "test/M07/TEST_CASES.md",
+            "progress/evidence/M07-validation.json"
+          ]
         },
         {
           "id": "M07-T04",
           "title": "nối CTA và kiểm chứng test message tới đích được phép",
-          "status": "planned",
-          "evidence": []
+          "status": "blocked",
+          "reason": "Email SMTP gửi tức thì (0.08s) và Telegram Bot @Noti_SGU_bot (getMe) đã kiểm chứng thật; chỉ còn chờ anh nhập 1 Chat ID Telegram sau khi bấm /start để gửi xác nhận 1 tin [TEST] thật (B-02).",
+          "evidence": [
+            "progress/tasks/M07-T04.md",
+            "frontend/src/features/admin/TelegramAdminPanel.tsx",
+            "progress/evidence/M07-validation.json",
+            "progress/evidence/M07-T05-validation.json"
+          ]
+        },
+        {
+          "id": "M07-T05",
+          "title": "D-28..D-30, D-32: đăng ký thông báo cá nhân tức thì, cấu hình động /admin và bộ đọc Facebook lai",
+          "status": "done",
+          "evidence": [
+            "progress/tasks/M07-T05.md",
+            "progress/evidence/M07-T05-validation.json",
+            "backend/src/main/resources/db/migration/V6__notification_subscriptions.sql",
+            "backend/src/main/resources/db/migration/V7__runtime_integration_settings.sql",
+            "backend/src/main/java/vn/sgunotice/service/SmtpMailClient.java",
+            "backend/src/main/java/vn/sgunotice/service/SubscriptionNotificationService.java",
+            "crawler/src/main/java/vn/sgunotice/crawler/facebook/FacebookAdapter.java",
+            "frontend/src/features/telegram/NotificationSubscribeCard.tsx"
+          ]
         }
       ]
     },
     {
       "id": "M08",
       "title": "deploy, CD, quan sát và phục hồi",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "M05",
         "M06"
@@ -479,8 +540,13 @@
         {
           "id": "M08-T01",
           "title": "chốt máy bật liên tục/domain/đường CD/backup ngoài máy",
-          "status": "planned",
-          "evidence": []
+          "status": "blocked",
+          "evidence": [
+            "progress/tasks/M08-T01.md",
+            "progress/M08_INPUTS.md",
+            "progress/evidence/M08-review.json"
+          ],
+          "reason": "Theo chỉ đạo mới: làm từng bước Cloudflare trước, chờ anh cho biết tên miền hiện có; máy server-notice đã xác nhận. Anh tự chạy sudo; chưa chốt uptime/Tunnel/backup ngoài máy."
         },
         {
           "id": "M08-T02",
@@ -546,7 +612,7 @@
       "affects": [
         "M08"
       ],
-      "detail": "chưa biết máy/server sẵn có, cấu hình, thời gian bật, domain/URL ổn định, đường CD và đích backup ngoài máy; không chặn scaffold local."
+      "detail": "Đã chốt server-notice + Cloudflare + giữ DB + admin internet + CD tự động. SSH đọc được Debian 13.8/2 CPU/~4 GB RAM/~52 GB trống; sudo cần anh tự chạy. Bước hiện tại chỉ hỏi tên miền Cloudflare, làm xong từng bước mới vào VM/Nginx. Uptime, Tunnel, backup ngoài máy và cảnh báo còn mở."
     },
     {
       "id": "B-02",
@@ -554,7 +620,7 @@
       "affects": [
         "M07"
       ],
-      "detail": "chưa chốt hành vi CTA Telegram và chưa có đích test/secret được cấp; dùng HTTP mock trước, không gửi tin thật."
+      "detail": "M07-T05 đã hoàn tất kiểm chứng đầy đủ (193/193 JUnit, 44/44 Vitest, Chromium E2E, OSV/Defender, Gmail SMTP gửi thật tức thì 0.08s, @Noti_SGU_bot getMe ok); chỉ còn chờ anh điền 1 Chat ID Telegram thật (sau khi /start @Noti_SGU_bot) để xác nhận 1 tin [TEST] thật và đóng M07-T04."
     },
     {
       "id": "B-03",
