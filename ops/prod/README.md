@@ -147,3 +147,25 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now sgu-notice-cd.timer
 systemctl list-timers sgu-notice-cd.timer
 ```
+
+## điều khiển bật/tắt 1 lệnh trên VM (`ctl.sh` / `sgu`)
+
+`ops/prod/ctl.sh` gộp thao tác bật stack (`docker compose up -d` + Nginx + CD timer), kiểm tra health cục bộ, mở Cloudflare Quick Tunnel (IPv4 + HTTP/2) chạy ngầm, chờ DNS và in ra link công khai để chia sẻ; khi tắt chỉ dừng sạch mà tuyệt đối không dùng `down -v` (giữ nguyên dữ liệu PostgreSQL).
+
+cài đặt 1 lần trên VM:
+
+```bash
+chmod +x /opt/latesteventschool/ctl.sh
+sudo ln -sf /opt/latesteventschool/ctl.sh /usr/local/bin/sgu
+```
+
+sử dụng hằng ngày:
+
+```bash
+sgu start          # bật toàn bộ + mở tunnel + in link gửi người khác
+sgu status         # xem trạng thái container, Nginx, RAM và link hiện tại
+sgu url            # in riêng link HTTPS hiện tại
+sgu stop-tunnel    # chỉ ngắt link Internet (hệ thống vẫn cào ngầm trong VM)
+sgu stop           # tắt toàn bộ dự án (giữ nguyên database)
+sgu poweroff       # ngắt tunnel + tắt êm cả máy ảo VM
+```
