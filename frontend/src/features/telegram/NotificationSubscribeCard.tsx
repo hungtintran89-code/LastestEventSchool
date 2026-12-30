@@ -4,8 +4,10 @@ import { ApiError } from '../../lib/api/client';
 import {
   fetchSubscriptionConfig,
   requestSubscription,
+  requestUnsubscribe,
   unsubscribeNotification,
   verifySubscription,
+  verifyUnsubscribe,
 } from '../../lib/api/publicApi';
 import type {
   FacultyItem,
@@ -26,6 +28,8 @@ interface StoredActiveSub {
   scopeMode: SubscriptionScopeMode;
   scopeSummary: string;
 }
+
+type PendingAction = 'SUBSCRIBE' | 'UNSUBSCRIBE';
 
 const STORAGE_KEY = 'sgu_notice_active_subs_v1';
 
@@ -60,7 +64,7 @@ function saveStoredSubs(
   }
 }
 
-function friendlySubError(err: unknown): string {
+function friendlySubError(err: unknown, action?: PendingAction): string {
   if (err instanceof ApiError) {
     switch (err.code) {
       case 'INVALID_TELEGRAM_CHAT_ID':
@@ -82,7 +86,9 @@ function friendlySubError(err: unknown): string {
       case 'VERIFICATION_ATTEMPTS_EXCEEDED':
         return 'Bạn đã nhập sai quá số lần cho phép. Hãy yêu cầu mã mới.';
       case 'SUBSCRIPTION_NOT_FOUND':
-        return 'Không tìm thấy đăng ký hoặc liên kết hủy không còn hợp lệ.';
+        return action === 'UNSUBSCRIBE'
+          ? 'Email này hiện chưa đăng ký nhận thông báo.'
+          : 'Không tìm thấy đăng ký hoặc liên kết hủy không còn hợp lệ.';
       default:
         return (
           err.message || 'Không thể xử lý yêu cầu lúc này. Vui lòng thử lại.'
@@ -98,22 +104,30 @@ export function NotificationSubscribeCard({
 }: NotificationSubscribeCardProps) {
   const [subConfig, setSubConfig] =
     useState<SubscriptionConfig>(DEFAULT_CONFIG);
-  const [channel, setChannel] = useState<SubscriptionChannel>('TELEGRAM');
+  // Telegram tab is temporarily locked; Email is the active default channel.
+  const channel: SubscriptionChannel = 'EMAIL';
   const [scopeMode, setScopeMode] = useState<SubscriptionScopeMode>('ALL');
   const [destination, setDestination] = useState('');
   const [website, setWebsite] = useState('');
   const [pendingReceipt, setPendingReceipt] =
     useState<SubscriptionReceipt | null>(null);
+  const [pendingAction, setPendingAction] = useState<PendingAction | null>(
+    null,
+  );
   const [activeSubs, setActiveSubs] = useState<
     Partial<Record<SubscriptionChannel, StoredActiveSub>>
   >(() => loadStoredSubs());
   const [editingActive, setEditingActive] = useState(false);
   const [verifyCode, setVerifyCode] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busyAction, setBusyAction] = useState<PendingAction | 'VERIFY' | null>(
+    null,
+  );
   const [feedback, setFeedback] = useState<{
     kind: 'success' | 'error';
     text: string;
   } | null>(null);
+
+  const busy = busyAction !== null;
 
   const selectedFacultyNames = faculties
     .filter((f) => selectedFacultyIds.includes(f.id))
@@ -129,9 +143,6 @@ export function NotificationSubscribeCard({
       .then((cfg) => {
         if (controller.signal.aborted) return;
         setSubConfig(cfg);
-        if (!cfg.telegramEnabled && cfg.emailEnabled) {
-          setChannel('EMAIL');
-        }
       })
       .catch(() => {
         // Fallback safely to unconfigured state when endpoint is absent in isolated mocks.
@@ -150,11 +161,11 @@ export function NotificationSubscribeCard({
     window.history.replaceState({}, '', cleanUrl);
 
     if (verifyToken) {
-      setBusy(true);
+      setBusyAction('VERIFY');
       verifySubscription({ token: verifyToken })
         .then((res) => {
-          setChannel(res.channel);
           setPendingReceipt(null);
+          setPendingAction(null);
           setEditingActive(false);
           const entry: StoredActiveSub = {
             channel: res.channel,
@@ -171,19 +182,19 @@ export function NotificationSubscribeCard({
           });
           setFeedback({
             kind: 'success',
-            text: `Đã xác nhận nhận thông báo qua ${res.channel === 'EMAIL' ? 'Email' : 'Telegram'} (${res.maskedDestination}) — mục: ${res.scopeMode === 'DRL_ONLY' ? 'Chỉ +ĐRL' : 'Toàn bộ thông báo'}.`,
+            text: `Đã xác nhận nhận thông báo qua Email (${res.maskedDestination}) — mục: ${res.scopeMode === 'DRL_ONLY' ? 'Chỉ +ĐRL' : 'Toàn bộ thông báo'}.`,
           });
         })
         .catch((err) => {
           setFeedback({ kind: 'error', text: friendlySubError(err) });
         })
-        .finally(() => setBusy(false));
+        .finally(() => setBusyAction(null));
     } else if (unsubToken) {
-      setBusy(true);
+      setBusyAction('VERIFY');
       unsubscribeNotification(unsubToken)
         .then((res) => {
-          setChannel(res.channel);
           setPendingReceipt(null);
+          setPendingAction(null);
           setEditingActive(false);
           setActiveSubs((prev) => {
             const next = { ...prev };
@@ -199,77 +210,149 @@ export function NotificationSubscribeCard({
         .catch((err) => {
           setFeedback({ kind: 'error', text: friendlySubError(err) });
         })
-        .finally(() => setBusy(false));
+        .finally(() => setBusyAction(null));
     }
   }, []);
 
-  const channelReady =
-    channel === 'TELEGRAM' ? subConfig.telegramEnabled : subConfig.emailEnabled;
+  const channelReady = subConfig.emailEnabled;
   const activeForChannel = activeSubs[channel] ?? null;
 
-  const handleRequest = async (event: React.FormEvent) => {
+  const handleRequestSubscribe = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!channelReady || busy) return;
-    setBusy(true);
+    const trimmed = destination.trim();
+    if (!trimmed) {
+      setFeedback({
+        kind: 'error',
+        text: 'Vui lòng nhập địa chỉ email trước khi gửi mã.',
+      });
+      return;
+    }
+    setBusyAction('SUBSCRIBE');
     setFeedback(null);
     try {
       const receipt = await requestSubscription({
         channel,
-        destination: destination.trim(),
+        destination: trimmed,
         scopeMode,
         facultyIds: selectedFacultyIds,
         commonOnly: selectedFacultyIds.length === 0,
         website,
       });
       setPendingReceipt(receipt);
+      setPendingAction('SUBSCRIBE');
       setVerifyCode('');
       setFeedback({
         kind: 'success',
-        text:
-          channel === 'TELEGRAM'
-            ? `Đã gửi mã 6 số tới Telegram (${receipt.maskedDestination}). Nhập mã bên dưới để kích hoạt.`
-            : `Đã gửi mã 6 số và liên kết xác nhận tới ${receipt.maskedDestination}. Nhập mã bên dưới hoặc bấm link trong thư.`,
+        text: `Đã gửi mã 6 số và liên kết kích hoạt tới ${receipt.maskedDestination}. Nhập mã bên dưới hoặc bấm link trong thư.`,
       });
     } catch (err) {
-      setFeedback({ kind: 'error', text: friendlySubError(err) });
+      setFeedback({
+        kind: 'error',
+        text: friendlySubError(err, 'SUBSCRIBE'),
+      });
     } finally {
-      setBusy(false);
+      setBusyAction(null);
+    }
+  };
+
+  const handleRequestUnsubscribe = async () => {
+    if (!channelReady || busy) return;
+    const trimmed = destination.trim();
+    if (!trimmed) {
+      setFeedback({
+        kind: 'error',
+        text: 'Vui lòng nhập địa chỉ email cần hủy trước khi gửi mã.',
+      });
+      return;
+    }
+    setBusyAction('UNSUBSCRIBE');
+    setFeedback(null);
+    try {
+      const receipt = await requestUnsubscribe({
+        channel,
+        destination: trimmed,
+        scopeMode,
+        facultyIds: selectedFacultyIds,
+        commonOnly: selectedFacultyIds.length === 0,
+        website,
+      });
+      setPendingReceipt(receipt);
+      setPendingAction('UNSUBSCRIBE');
+      setVerifyCode('');
+      setFeedback({
+        kind: 'success',
+        text: `Đã gửi mã xác nhận HỦY 6 số tới ${receipt.maskedDestination}. Nhập mã bên dưới hoặc bấm link trong thư để hủy.`,
+      });
+    } catch (err) {
+      setFeedback({
+        kind: 'error',
+        text: friendlySubError(err, 'UNSUBSCRIBE'),
+      });
+    } finally {
+      setBusyAction(null);
     }
   };
 
   const handleVerify = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!pendingReceipt || busy) return;
-    setBusy(true);
+    if (!pendingReceipt || !pendingAction || busy) return;
+    setBusyAction('VERIFY');
     setFeedback(null);
     try {
-      const activated = await verifySubscription({
-        subscriptionId: pendingReceipt.subscriptionId,
-        code: verifyCode.trim(),
-      });
-      const entry: StoredActiveSub = {
-        channel: activated.channel,
-        maskedDestination: activated.maskedDestination,
-        scopeMode: activated.scopeMode,
-        scopeSummary,
-      };
-      setActiveSubs((prev) => {
-        const next = { ...prev, [activated.channel]: entry };
-        saveStoredSubs(next);
-        return next;
-      });
-      setPendingReceipt(null);
-      setEditingActive(false);
-      setVerifyCode('');
-      setDestination('');
-      setFeedback({
-        kind: 'success',
-        text: `Kích hoạt thành công! Tin mới (${activated.scopeMode === 'DRL_ONLY' ? 'Chỉ thông báo +ĐRL' : 'Toàn bộ thông báo'}) sẽ tự động gửi về ${activated.maskedDestination}.`,
-      });
+      if (pendingAction === 'UNSUBSCRIBE') {
+        const unsubscribed = await verifyUnsubscribe({
+          subscriptionId: pendingReceipt.subscriptionId,
+          code: verifyCode.trim(),
+        });
+        setActiveSubs((prev) => {
+          const next = { ...prev };
+          delete next[unsubscribed.channel];
+          saveStoredSubs(next);
+          return next;
+        });
+        setPendingReceipt(null);
+        setPendingAction(null);
+        setEditingActive(false);
+        setVerifyCode('');
+        setDestination('');
+        setFeedback({
+          kind: 'success',
+          text: `Đã hủy nhận thông báo cho ${unsubscribed.maskedDestination}.`,
+        });
+      } else {
+        const activated = await verifySubscription({
+          subscriptionId: pendingReceipt.subscriptionId,
+          code: verifyCode.trim(),
+        });
+        const entry: StoredActiveSub = {
+          channel: activated.channel,
+          maskedDestination: activated.maskedDestination,
+          scopeMode: activated.scopeMode,
+          scopeSummary,
+        };
+        setActiveSubs((prev) => {
+          const next = { ...prev, [activated.channel]: entry };
+          saveStoredSubs(next);
+          return next;
+        });
+        setPendingReceipt(null);
+        setPendingAction(null);
+        setEditingActive(false);
+        setVerifyCode('');
+        setDestination('');
+        setFeedback({
+          kind: 'success',
+          text: `Kích hoạt thành công! Tin mới (${activated.scopeMode === 'DRL_ONLY' ? 'Chỉ thông báo +ĐRL' : 'Toàn bộ thông báo'}) sẽ tự động gửi về ${activated.maskedDestination}.`,
+        });
+      }
     } catch (err) {
-      setFeedback({ kind: 'error', text: friendlySubError(err) });
+      setFeedback({
+        kind: 'error',
+        text: friendlySubError(err, pendingAction),
+      });
     } finally {
-      setBusy(false);
+      setBusyAction(null);
     }
   };
 
@@ -277,11 +360,7 @@ export function NotificationSubscribeCard({
     <section className="side-card" aria-labelledby="notify-subscribe-heading">
       <div className="side-card-head side-card-head--subtle">
         <h2 id="notify-subscribe-heading" className="side-card-title">
-          {channel === 'TELEGRAM' ? (
-            <SendIcon size={16} />
-          ) : (
-            <MailIcon size={16} />
-          )}
+          <MailIcon size={16} />
           <span>Nhận thông báo mới</span>
         </h2>
       </div>
@@ -295,29 +374,20 @@ export function NotificationSubscribeCard({
           <button
             type="button"
             role="tab"
-            aria-selected={channel === 'TELEGRAM'}
-            className={`sub-tab${channel === 'TELEGRAM' ? ' sub-tab--active' : ''}`}
-            onClick={() => {
-              setChannel('TELEGRAM');
-              setPendingReceipt(null);
-              setEditingActive(false);
-              setFeedback(null);
-            }}
+            aria-selected={false}
+            aria-disabled={true}
+            disabled
+            title="Kênh Telegram đang tạm khóa"
+            className="sub-tab sub-tab--locked"
           >
             <SendIcon size={14} />
-            <span>Telegram</span>
+            <span>Telegram (Khóa)</span>
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={channel === 'EMAIL'}
-            className={`sub-tab${channel === 'EMAIL' ? ' sub-tab--active' : ''}`}
-            onClick={() => {
-              setChannel('EMAIL');
-              setPendingReceipt(null);
-              setEditingActive(false);
-              setFeedback(null);
-            }}
+            aria-selected={true}
+            className="sub-tab sub-tab--active"
           >
             <MailIcon size={14} />
             <span>Email</span>
@@ -353,8 +423,9 @@ export function NotificationSubscribeCard({
               · {activeForChannel.scopeSummary}
             </p>
             <p className="sub-helper">
-              Tin mới từ bây giờ sẽ tự động gửi tới địa chỉ trên (không cần nhập
-              lại). Bấm link ở cuối mỗi tin để hủy bất kỳ lúc nào.
+              Tin mới từ bây giờ sẽ tự động gửi tới địa chỉ trên. Bấm link ở
+              cuối mỗi email hoặc dùng nút bên dưới để đổi mục nhận / hủy đăng
+              ký.
             </p>
             <button
               type="button"
@@ -365,7 +436,7 @@ export function NotificationSubscribeCard({
                 setFeedback(null);
               }}
             >
-              Đổi mục nhận hoặc địa chỉ khác
+              Đổi mục nhận hoặc hủy đăng ký
             </button>
           </div>
         ) : (
@@ -404,53 +475,27 @@ export function NotificationSubscribeCard({
             )}
 
             {!pendingReceipt ? (
-              <form className="form-stack" onSubmit={handleRequest}>
+              <form className="form-stack" onSubmit={handleRequestSubscribe}>
                 <div className="field">
                   <label htmlFor="sub-destination">
-                    {channel === 'TELEGRAM'
-                      ? 'Telegram Chat ID (số)'
-                      : 'Địa chỉ Email nhận thông báo'}
+                    Địa chỉ Email nhận thông báo
                   </label>
                   <input
                     id="sub-destination"
-                    type={channel === 'TELEGRAM' ? 'text' : 'email'}
-                    inputMode={channel === 'TELEGRAM' ? 'numeric' : 'email'}
+                    type="email"
+                    inputMode="email"
                     required
                     disabled={!channelReady || busy}
-                    placeholder={
-                      channel === 'TELEGRAM'
-                        ? 'Ví dụ: 123456789'
-                        : 'Ví dụ: sinhvien@gmail.com'
-                    }
+                    placeholder="Ví dụ: sinhvien@gmail.com"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                   />
                 </div>
 
-                {channel === 'TELEGRAM' ? (
-                  <p className="sub-helper">
-                    1. Mở Bot{' '}
-                    {subConfig.telegramBotUsername ? (
-                      <a
-                        href={`https://t.me/${subConfig.telegramBotUsername}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        @{subConfig.telegramBotUsername}
-                      </a>
-                    ) : (
-                      'Telegram của hệ thống'
-                    )}{' '}
-                    bấm <strong>Start</strong>. 2. Lấy Chat ID số (ví dụ nhắn{' '}
-                    <code>/start</code> cho <code>@userinfobot</code>) rồi dán
-                    vào đây để nhận mã 6 số.
-                  </p>
-                ) : (
-                  <p className="sub-helper">
-                    Hệ thống gửi 1 mã xác nhận về email trước khi bật thông báo.
-                    Mọi email đều có nút hủy đăng ký 1 chạm.
-                  </p>
-                )}
+                <p className="sub-helper">
+                  Hệ thống gửi mã xác nhận 6 số về email để bật hoặc hủy nhận
+                  thông báo. Mọi email đều có nút hủy đăng ký 1 chạm.
+                </p>
 
                 <input
                   type="text"
@@ -463,17 +508,28 @@ export function NotificationSubscribeCard({
                   onChange={(e) => setWebsite(e.target.value)}
                 />
 
-                <button
-                  type="submit"
-                  className="btn btn-primary btn-block"
-                  disabled={!channelReady || busy}
-                >
-                  {!channelReady
-                    ? 'Đăng ký nhận tin (Chưa kích hoạt)'
-                    : busy
-                      ? 'Đang gửi mã…'
-                      : 'Gửi mã xác nhận'}
-                </button>
+                <div className="sub-action-row">
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={!channelReady || busy}
+                  >
+                    {!channelReady
+                      ? 'Gửi mã nhận (Chưa kích hoạt)'
+                      : busyAction === 'SUBSCRIBE'
+                        ? 'Đang gửi…'
+                        : 'Gửi mã nhận'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    disabled={!channelReady || busy}
+                    onClick={handleRequestUnsubscribe}
+                  >
+                    {busyAction === 'UNSUBSCRIBE' ? 'Đang gửi…' : 'Gửi mã hủy'}
+                  </button>
+                </div>
+
                 {editingActive && activeForChannel && (
                   <button
                     type="button"
@@ -489,7 +545,9 @@ export function NotificationSubscribeCard({
               <form className="form-stack" onSubmit={handleVerify}>
                 <div className="field">
                   <label htmlFor="sub-verify-code">
-                    Nhập mã xác nhận 6 số ({pendingReceipt.maskedDestination})
+                    {pendingAction === 'UNSUBSCRIBE'
+                      ? `Nhập mã xác nhận HỦY 6 số (${pendingReceipt.maskedDestination})`
+                      : `Nhập mã xác nhận 6 số (${pendingReceipt.maskedDestination})`}
                   </label>
                   <input
                     id="sub-verify-code"
@@ -506,10 +564,14 @@ export function NotificationSubscribeCard({
                 <div className="sub-code-row">
                   <button
                     type="submit"
-                    className="btn btn-primary btn-sm"
+                    className={`btn ${pendingAction === 'UNSUBSCRIBE' ? 'btn-danger' : 'btn-primary'} btn-sm`}
                     disabled={busy}
                   >
-                    {busy ? 'Đang xác nhận…' : 'Xác nhận kích hoạt'}
+                    {busy
+                      ? 'Đang xác nhận…'
+                      : pendingAction === 'UNSUBSCRIBE'
+                        ? 'Xác nhận hủy tin'
+                        : 'Xác nhận kích hoạt'}
                   </button>
                   <button
                     type="button"
@@ -517,6 +579,7 @@ export function NotificationSubscribeCard({
                     disabled={busy}
                     onClick={() => {
                       setPendingReceipt(null);
+                      setPendingAction(null);
                       setVerifyCode('');
                       setFeedback(null);
                     }}

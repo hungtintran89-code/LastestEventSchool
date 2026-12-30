@@ -597,7 +597,7 @@ export function AdminPage() {
           }}
         >
           <div>
-            <h1 className="modal-title">Quản trị Bảng tin SGU</h1>
+            <h1 className="modal-title">Quản trị Bảng tin sự kiện</h1>
             <p className="picker-empty" style={{ margin: '4px 0 0' }}>
               Đang đăng nhập với tài khoản{' '}
               <span className="code-chip">{session.username}</span>
@@ -706,7 +706,7 @@ export function AdminPage() {
                       id="src-name"
                       type="text"
                       required
-                      placeholder="Ví dụ: Khoa Công nghệ Thông tin SGU"
+                      placeholder="Ví dụ: Khoa Công nghệ Thông tin"
                       value={sourceName}
                       onChange={(e) => setSourceName(e.target.value)}
                     />
@@ -1160,7 +1160,7 @@ export function AdminPage() {
                       id="fac-key"
                       type="text"
                       required
-                      placeholder="sgu-cntt"
+                      placeholder="cong-nghe-thong-tin"
                       value={facultyKey}
                       onChange={(e) => setFacultyKey(e.target.value)}
                     />

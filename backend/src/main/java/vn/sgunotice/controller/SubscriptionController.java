@@ -52,6 +52,24 @@ public class SubscriptionController {
   }
 
   @PostMapping(
+      value = "/unsubscribe-request",
+      consumes = MediaType.APPLICATION_JSON_VALUE,
+      produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<SubscriptionReceiptView> requestUnsubscribe(
+      @RequestBody SubscriptionRequestInput input, HttpServletRequest request) {
+    SubscriptionReceiptView receipt = service.requestUnsubscribe(input, request.getRemoteAddr());
+    return ResponseEntity.status(HttpStatus.ACCEPTED).body(receipt);
+  }
+
+  @PostMapping(
+      value = "/unsubscribe-verify",
+      consumes = MediaType.APPLICATION_JSON_VALUE,
+      produces = MediaType.APPLICATION_JSON_VALUE)
+  public SubscriptionReceiptView verifyUnsubscribe(@RequestBody SubscriptionVerifyInput input) {
+    return service.verifyUnsubscribe(input);
+  }
+
+  @PostMapping(
       value = "/unsubscribe",
       consumes = MediaType.APPLICATION_JSON_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)

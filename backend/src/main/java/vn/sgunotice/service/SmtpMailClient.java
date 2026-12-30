@@ -84,7 +84,7 @@ public class SmtpMailClient {
     if (cleanTo == null || cleanFrom == null) {
       return SendResult.permanent("MAIL_INVALID_ADDRESS");
     }
-    String cleanSubject = stripCrLf(subject == null ? "Thông báo từ Bảng tin SGU" : subject);
+    String cleanSubject = stripCrLf(subject == null ? "Thông báo từ Bảng tin sự kiện" : subject);
     String cleanFromName = stripCrLf(props.fromName());
     String messageId = "<" + UUID.randomUUID() + "@sgunotice.local>";
 

@@ -16,21 +16,21 @@ function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
-describe('NotificationSubscribeCard (Telegram Chat ID & Email + ALL/DRL_ONLY)', () => {
+describe('NotificationSubscribeCard (Locked Telegram + Email Subscribe/Unsubscribe 6-digit code)', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     window.localStorage.clear();
     window.history.replaceState({}, '', '/');
   });
 
-  it('shows Chưa kích hoạt and disabled submit when channels are not configured', async () => {
+  it('locks Telegram tab, defaults to Email, and disables actions when SMTP is not configured', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(() =>
         Promise.resolve(
           jsonResponse({
-            telegramEnabled: false,
-            telegramBotUsername: null,
+            telegramEnabled: true,
+            telegramBotUsername: 'sgunotice_bot',
             emailEnabled: false,
           }),
         ),
@@ -45,12 +45,16 @@ describe('NotificationSubscribeCard (Telegram Chat ID & Email + ALL/DRL_ONLY)', 
     );
 
     expect(await screen.findByText('Chưa kích hoạt')).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /Chưa kích hoạt/i }),
-    ).toBeDisabled();
+    expect(screen.getByRole('tab', { name: /Telegram/i })).toBeDisabled();
+    expect(screen.getByRole('tab', { name: /Email/i })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: /Gửi mã nhận/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Gửi mã hủy/i })).toBeDisabled();
   });
 
-  it('lets user pick Email + Chỉ thông báo +ĐRL, requests code with selected faculties, and verifies 6-digit code', async () => {
+  it('supports symmetrical Gửi mã nhận and 6-digit activation flow', async () => {
     let capturedRequest: Record<string, unknown> | null = null;
     vi.stubGlobal(
       'fetch',
@@ -109,18 +113,16 @@ describe('NotificationSubscribeCard (Telegram Chat ID & Email + ALL/DRL_ONLY)', 
       />,
     );
 
-    // Wait for config to activate
     expect(
-      await screen.findByRole('button', { name: 'Gửi mã xác nhận' }),
+      await screen.findByRole('button', { name: 'Gửi mã nhận' }),
     ).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Gửi mã hủy' })).toBeEnabled();
 
-    // Switch to Email tab and choose Chỉ thông báo +ĐRL
-    fireEvent.click(screen.getByRole('tab', { name: /Email/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Chỉ thông báo +ĐRL' }));
     fireEvent.change(screen.getByLabelText(/Địa chỉ Email/i), {
       target: { value: 'sv.cntt@gmail.com' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Gửi mã xác nhận' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Gửi mã nhận' }));
 
     expect(
       await screen.findByLabelText(/Nhập mã xác nhận 6 số/i),
@@ -144,9 +146,108 @@ describe('NotificationSubscribeCard (Telegram Chat ID & Email + ALL/DRL_ONLY)', 
     expect(screen.queryByLabelText(/Địa chỉ Email/i)).not.toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole('button', { name: 'Đổi mục nhận hoặc địa chỉ khác' }),
+      screen.getByRole('button', { name: 'Đổi mục nhận hoặc hủy đăng ký' }),
     );
     expect(screen.getByLabelText(/Địa chỉ Email/i)).toBeInTheDocument();
+  });
+
+  it('supports symmetrical Gửi mã hủy: reports unregistered email clearly and confirms 6-digit unsubscribe code', async () => {
+    let unsubAttempt = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((input: string | URL) => {
+        const url = String(input);
+        if (url === '/api/v1/subscriptions/config') {
+          return Promise.resolve(
+            jsonResponse({
+              telegramEnabled: false,
+              telegramBotUsername: null,
+              emailEnabled: true,
+            }),
+          );
+        }
+        if (url === '/api/v1/subscriptions/unsubscribe-request') {
+          unsubAttempt++;
+          if (unsubAttempt === 1) {
+            return Promise.resolve(
+              jsonResponse(
+                {
+                  code: 'SUBSCRIPTION_NOT_FOUND',
+                  title: 'Not found',
+                  detail: 'Subscription not found',
+                },
+                404,
+              ),
+            );
+          }
+          return Promise.resolve(
+            jsonResponse(
+              {
+                subscriptionId: '99999999-9999-4999-8999-999999999999',
+                channel: 'EMAIL',
+                maskedDestination: 'sv***@gmail.com',
+                scopeMode: 'ALL',
+                commonOnly: false,
+                status: 'PENDING_UNSUBSCRIBE',
+                expiresAt: '2026-12-30T15:00:00Z',
+              },
+              202,
+            ),
+          );
+        }
+        if (url === '/api/v1/subscriptions/unsubscribe-verify') {
+          return Promise.resolve(
+            jsonResponse({
+              subscriptionId: '99999999-9999-4999-8999-999999999999',
+              channel: 'EMAIL',
+              maskedDestination: 'sv***@gmail.com',
+              scopeMode: 'ALL',
+              commonOnly: false,
+              status: 'UNSUBSCRIBED',
+              expiresAt: null,
+            }),
+          );
+        }
+        return Promise.resolve(jsonResponse({}, 404));
+      }),
+    );
+
+    render(
+      <NotificationSubscribeCard
+        faculties={FACULTIES}
+        selectedFacultyIds={[CNTT_ID]}
+      />,
+    );
+
+    expect(
+      await screen.findByRole('button', { name: 'Gửi mã hủy' }),
+    ).toBeEnabled();
+
+    // 1. Unregistered email -> clear Vietnamese message
+    fireEvent.change(screen.getByLabelText(/Địa chỉ Email/i), {
+      target: { value: 'chua.dki@gmail.com' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Gửi mã hủy' }));
+    expect(
+      await screen.findByText('Email này hiện chưa đăng ký nhận thông báo.'),
+    ).toBeInTheDocument();
+
+    // 2. Registered email -> sends 6-digit code and verifies unsubscribe
+    fireEvent.change(screen.getByLabelText(/Địa chỉ Email/i), {
+      target: { value: 'sv.cntt@gmail.com' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Gửi mã hủy' }));
+    expect(
+      await screen.findByLabelText(/Nhập mã xác nhận HỦY 6 số/i),
+    ).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Nhập mã xác nhận HỦY 6 số/i), {
+      target: { value: '654321' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Xác nhận hủy tin' }));
+    expect(
+      await screen.findByText(/Đã hủy nhận thông báo cho sv\*\*\*@gmail\.com/i),
+    ).toBeInTheDocument();
   });
 
   it('automatically handles ?unsub= token from email link and clears query string', async () => {
@@ -192,34 +293,5 @@ describe('NotificationSubscribeCard (Telegram Chat ID & Email + ALL/DRL_ONLY)', 
       await screen.findByText(/Đã hủy nhận thông báo cho sv\*\*\*@gmail\.com/i),
     ).toBeInTheDocument();
     expect(window.location.search).toBe('');
-  });
-
-  it('auto-selects Email tab when only Email is enabled on the server', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(() =>
-        Promise.resolve(
-          jsonResponse({
-            telegramEnabled: false,
-            telegramBotUsername: null,
-            emailEnabled: true,
-          }),
-        ),
-      ),
-    );
-
-    render(
-      <NotificationSubscribeCard
-        faculties={FACULTIES}
-        selectedFacultyIds={[CNTT_ID]}
-      />,
-    );
-
-    expect(
-      await screen.findByLabelText(/Địa chỉ Email nhận thông báo/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'Gửi mã xác nhận' }),
-    ).toBeEnabled();
   });
 });

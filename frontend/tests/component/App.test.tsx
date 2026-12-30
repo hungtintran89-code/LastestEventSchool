@@ -447,7 +447,7 @@ describe('Hidden Admin UI (/admin)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Đăng nhập' }));
 
     expect(
-      await screen.findByRole('heading', { name: 'Quản trị Bảng tin SGU' }),
+      await screen.findByRole('heading', { name: 'Quản trị Bảng tin sự kiện' }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: /Góp ý người dùng/i }));

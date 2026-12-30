@@ -263,7 +263,7 @@ class RuntimeSettingsIT {
                 .PUT(
                     HttpRequest.BodyPublishers.ofString(
                         """
-                        {"enabled":true,"host":"smtp.gmail.com","port":587,"username":"sender@gmail.com","password":"%s","clearPassword":false,"fromAddress":"sender@gmail.com","fromName":"Bảng tin SGU","startTls":true,"ssl":false,"publicBaseUrl":"http://127.0.0.1:5173"}
+                        {"enabled":true,"host":"smtp.gmail.com","port":587,"username":"sender@gmail.com","password":"%s","clearPassword":false,"fromAddress":"sender@gmail.com","fromName":"Bảng tin sự kiện","startTls":true,"ssl":false,"publicBaseUrl":"http://127.0.0.1:5173"}
                         """
                             .formatted(rawSmtpPass)))
                 .build(),

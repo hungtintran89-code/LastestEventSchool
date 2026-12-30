@@ -42,7 +42,7 @@ public final class TelegramMessageFormatter {
   }
 
   public static String formatTestMessage(Instant now) {
-    return "[TEST] Bảng tin SGU — Kiểm tra kết nối kênh Telegram thành công lúc "
+    return "[TEST] Bảng tin sự kiện — Kiểm tra kết nối kênh Telegram thành công lúc "
         + SECOND_FMT.format(now)
         + " (giờ VN).";
   }
@@ -67,7 +67,7 @@ public final class TelegramMessageFormatter {
 
   private static String cleanInline(String raw) {
     if (raw == null) {
-      return "Bảng tin SGU";
+      return "Bảng tin sự kiện";
     }
     return raw.replaceAll("[\\p{Cntrl}\\s]+", " ").trim();
   }
